@@ -25,7 +25,8 @@ instead, set `ANTHROPIC_API_KEY` (or run `ant auth login` and set `PHENOTYPE_PRO
 - **Lab notes** shows what each round is testing, what's been learned, and what it has cost.
 - **I like where this is going** shows your direction: the favorite design, your learned taste profile,
   extracted tokens, a mood board, and a design brief you can hand to a coding agent. Rate it 1-5.
-- Start a **Naive baseline** exploration to compare against simple "iterate on the winner".
+- Phenotype keeps a pool of designs, shows the most informative pair, and breeds new designs in the
+  background from what you pick.
 
 ## Other commands
 

@@ -9,6 +9,7 @@ import {
   observeLiked,
   observePreference,
   priorPosterior,
+  traitInsights,
 } from '@/lib/preference'
 import {
   BRIEF_SYSTEM,
@@ -30,14 +31,9 @@ import {
   updateSession,
   writeDesignHtml,
 } from '@/lib/session/store'
-import type {
-  Choice,
-  Design,
-  Mode,
-  Session,
-  UsageEvent,
-} from '@/lib/session/types'
-import {applyPlan, planNextRound, rankDesigns} from '@/lib/strategy'
+import type {Choice, Design, Session, UsageEvent} from '@/lib/session/types'
+import {designFeatures, nextRound, rankDesigns} from '@/lib/strategy'
+import {observeTraits, steering} from '@/lib/traits'
 
 type Runtime = {
   contentJobs: Map<string, Promise<boolean>>
@@ -78,17 +74,13 @@ export async function getOwnedSession(id: string) {
   return loadOwnedSession(id, await requireUser())
 }
 
-export async function createSession(
-  prompt: string,
-  mode: Mode,
-): Promise<Session> {
+export async function createSession(prompt: string): Promise<Session> {
   const userId = await requireUser()
   await deleteStaleSessions(userId)
   const session: Session = {
     createdAt: new Date().toISOString(),
     designs: [],
     id: nanoid(12),
-    mode,
     model: config.model,
     posterior: priorPosterior(),
     prompt,
@@ -97,13 +89,12 @@ export async function createSession(
     usage: [],
     userId,
   }
-  applyPlan(session, planNextRound(session))
+  nextRound(session)
   await insertSession(session)
   console.log({
     action: 'session.create',
     status: 'ok',
     sessionId: session.id,
-    mode,
   })
   return session
 }
@@ -173,6 +164,8 @@ async function generateDesign(sessionId: string, designId: string) {
       if (!html || !genome) throw new Error('Parent design is missing')
       return {genome, html}
     }
+    // Steer new designs toward the traits the person keeps choosing.
+    const steer = steering(traitInsights(session.posterior))
     let prompt: string
     if (design.op.kind === 'mutate') {
       const p = await parent(design.op.parentId)
@@ -181,15 +174,24 @@ async function generateDesign(sessionId: string, designId: string) {
         p.html,
         p.genome,
         design.genome,
+        steer,
       )
     } else if (design.op.kind === 'crossover') {
       const [a, b] = await Promise.all(design.op.parentIds.map(parent))
-      prompt = crossoverDesignPrompt(session.content, a, b, design.genome)
+      prompt = crossoverDesignPrompt(
+        session.content,
+        a,
+        b,
+        design.genome,
+        steer,
+      )
     } else {
       prompt = freshDesignPrompt(
         session.content,
         design.genome,
+        // Novel designs deliberately ignore what's been learned.
         design.op.influence,
+        design.op.influence ? undefined : steer,
       )
     }
     const {text, usage} = await getProvider(session.provider).complete({
@@ -207,6 +209,7 @@ async function generateDesign(sessionId: string, designId: string) {
     await updateSession(sessionId, (s) => {
       const d = s.designs.find((x) => x.id === designId)!
       d.status = 'ready'
+      d.traits = observeTraits(html)
       s.usage.push(usageEvent(usage, 'design', {designId, round: d.round}))
     })
   } catch (error) {
@@ -278,23 +281,23 @@ export async function choose(
       if (winner.id !== choice.winnerId) throw new Error('Unknown design')
       session.posterior = observePreference(
         session.posterior,
-        winner.genome,
-        loser.genome,
+        designFeatures(winner),
+        designFeatures(loser),
       )
     } else if (choice.kind === 'both') {
       session.posterior = observeLiked(
-        observeLiked(session.posterior, a.genome),
-        b.genome,
+        observeLiked(session.posterior, designFeatures(a)),
+        designFeatures(b),
       )
     } else {
       session.posterior = observeDisliked(
-        observeDisliked(session.posterior, a.genome),
-        b.genome,
+        observeDisliked(session.posterior, designFeatures(a)),
+        designFeatures(b),
       )
     }
     round.choice = choice
     round.decidedAt = new Date().toISOString()
-    applyPlan(session, planNextRound(session))
+    nextRound(session)
     console.log({
       action: 'session.choose',
       status: 'ok',

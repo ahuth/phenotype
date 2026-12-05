@@ -367,16 +367,6 @@ export function randomInfluence(): string {
   return pick(INFLUENCES)
 }
 
-/** A genome that differs from `other` on every gene. */
-export function oppositeGenome(other: Genome): Genome {
-  return Object.fromEntries(
-    GENE_KEYS.map((gene) => [
-      gene,
-      pick(levelsOf(gene).filter((l) => l !== other[gene])),
-    ]),
-  ) as Genome
-}
-
 /** Change `count` genes (or exactly the given genes) to a different random level. */
 export function mutate(
   genome: Genome,

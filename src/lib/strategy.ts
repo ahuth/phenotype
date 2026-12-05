@@ -1,61 +1,59 @@
 /**
- * Chooses the next comparison. This is the "intelligence" of Phenotype, and it is entirely
+ * Chooses what to show next. This is the "intelligence" of Phenotype, and it is entirely
  * conventional code: no AI is involved in deciding what to show, only in rendering it.
  *
- * Every round is champion vs. challenger whenever possible, which means one generation per round
- * instead of two (the champion's HTML is reused), like an eye exam's "1 or 2?".
+ * There is no champion. A pool of designs is kept alive; each round shows the pair whose
+ * outcome would teach the preference model the most, among promising designs. New designs are bred
+ * in the background from what has been learned (Thompson samples, guided crossovers, pushes along
+ * promising genes) plus deliberately novel ones, so the pool never collapses into one style.
+ *
+ * Comparing two existing designs costs nothing, and breeding runs while the user compares, so most
+ * rounds don't wait for a generation.
  */
 
 import {nanoid} from 'nanoid'
 import {
   GENES,
   GENE_KEYS,
-  levelsOf,
   crossover,
-  describeChange,
   diffGenes,
+  featuresOf,
   genomeKey,
+  levelsOf,
   mutate,
-  oppositeGenome,
   randomGenome,
   randomInfluence,
   type GeneKey,
   type Genome,
 } from '@/lib/genome'
-import {
-  probabilityPrefers,
-  thompsonGenome,
-  utility,
-  utilityDifference,
-} from '@/lib/preference'
+import {cdf, thompsonGenome, utility, utilityDifference} from '@/lib/preference'
 import type {Design, Operation, Session, Strategy} from '@/lib/session/types'
 
-type NewDesign = {genome: Genome; op: Operation}
-
-export type Slot = {existingId: string} | NewDesign
-
-export type Plan = {a: Slot; b: Slot; rationale: string; strategy: Strategy}
-
-/**
- * Knobs, tuned with the synthetic-user simulation (simulate.test.ts). Disambiguation and wildcards
- * cost a little in simulation, but the simulation can't see what they're for: attributing a
- * preference after a highly confounded pick, and escaping the generic aesthetic.
- */
+/** Knobs, tuned with the synthetic-user simulation (simulate.test.ts). */
 export const tuning = {
-  disambiguate: true,
-  /** Only disambiguate a pick between designs that differed on at least this many genes. */
-  disambiguateMinGenes: 5,
-  kappaDecay: 0.12,
-  kappaMin: 0.4,
-  kappaStart: 1.6,
-  optimistic: true,
-  optimisticKappa: 1,
-  wildcardEvery: 8,
-  /** Extra rank for designs by their own win record, beyond what their genes predict. */
-  winBonus: 0,
+  /** Designs bred up front. The first round compares the two most different. */
+  seeds: 4,
+  /** Keep at least this many never-shown designs ready or breeding. */
+  buffer: 4,
+  /** Never breed more than this many at once. */
+  maxPending: 4,
+  /** Active designs; beyond this the least promising shown design is retired. */
+  size: 8,
+  /** Pair score: weight of the pair's expected utility (compare promising designs). */
+  quality: 1,
+  /** Pair score: bonus per ready, never-shown design in the pair. */
+  freshness: 2,
+  /** Pair score: penalty per design still being generated (the user would have to wait). */
+  pending: 3,
+  /** Breeding: weight of a candidate's uncertainty (optimism in the face of the unknown). */
+  optimism: 0.5,
+  /** Breeding: bonus per gene of distance from the nearest active design. */
+  diversity: 0.1,
+  /** Every nth bred design is deliberately far from the whole population. */
+  noveltyEvery: 5,
 }
 
-/** Wins minus losses for each design, from decided rounds. Design-specific evidence the genome misses. */
+/** Every round a design took part in, as wins minus losses. Includes designs with no wins. */
 function record(session: Session): Map<string, number> {
   const out = new Map<string, number>()
   const bump = (id: string, n: number) => out.set(id, (out.get(id) ?? 0) + n)
@@ -74,21 +72,41 @@ function record(session: Session): Map<string, number> {
   return out
 }
 
-/** Shown designs ranked by posterior utility plus their own win record. */
-export function rankDesigns(session: Session): Design[] {
-  const wins = record(session)
-  const shown = session.designs.filter(
-    (d) => d.status === 'ready' && wins.has(d.id),
-  )
-  const score = (d: Design) =>
-    utility(session.posterior, d.genome).mean +
-    tuning.winBonus * wins.get(d.id)!
-  return shown.sort((a, b) => score(b) - score(a))
+/** What the preference model knows about a design: the genes we asked for, plus observed traits. */
+export function designFeatures(design: Design): string[] {
+  return [
+    ...featuresOf(design.genome),
+    ...(design.traits ?? []),
+    ...lineage(design).map((id) => `design:${id}`),
+  ]
 }
 
-function fresh(genome: Genome, influence?: string): NewDesign {
-  return {genome, op: {kind: 'fresh', influence}}
+/**
+ * A design and its parents. Each design has its own weight for everything the genes and traits
+ * miss: execution quality, and interactions ("serif, but only on dark"). Children inherit their
+ * parents' weights, since mutations and crossovers are made from the parents' HTML.
+ */
+function lineage(design: Design): string[] {
+  if (design.op.kind === 'mutate') return [design.id, design.op.parentId]
+  if (design.op.kind === 'crossover') return [design.id, ...design.op.parentIds]
+  return [design.id]
 }
+
+/** Designs the user has judged, best first by posterior utility. */
+export function rankDesigns(session: Session): Design[] {
+  const judged = record(session)
+  const score = (d: Design) =>
+    utility(session.posterior, designFeatures(d)).mean
+  return session.designs
+    .filter((d) => d.status === 'ready' && judged.has(d.id))
+    .sort((a, b) => score(b) - score(a))
+}
+
+export function strategyLabel(strategy: Strategy): string {
+  return {compare: 'Compare', opening: 'Opening'}[strategy]
+}
+
+type Bred = {genome: Genome; note: string; op: Operation}
 
 function geneList(genes: GeneKey[]) {
   const labels = genes.map((g) => GENES[g].label.toLowerCase())
@@ -96,279 +114,334 @@ function geneList(genes: GeneKey[]) {
   return `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}`
 }
 
-function opening(): Plan {
-  const a = randomGenome()
-  return {
-    a: fresh(a),
-    b: fresh(oppositeGenome(a)),
-    rationale:
-      'Opening: two interpretations that differ on every gene, to find out roughly where in the design space you live.',
-    strategy: 'opening',
-  }
+function active(session: Session) {
+  return session.designs.filter((d) => d.status !== 'error' && !d.retired)
 }
 
-function explore(session: Session): Plan {
-  const a = thompsonGenome(session.posterior)
-  return {
-    a: fresh(a),
-    b: fresh(oppositeGenome(a), randomInfluence()),
-    rationale:
-      'You rejected both, so this round starts over: one design drawn from what we think you like, one deliberately far from it.',
-    strategy: 'explore',
-  }
+function shownIds(session: Session) {
+  return new Set(session.rounds.flatMap((r) => [r.aId, r.bId]))
 }
 
-function naive(session: Session, last: Session['rounds'][number]): Plan {
-  const choice = last.choice!
-  if (choice.kind === 'neither') return {...opening(), strategy: 'naive'}
-  const champion = choice.kind === 'pick' ? choice.winnerId : last.aId
-  const genome = session.designs.find((d) => d.id === champion)!.genome
-  const child = mutate(genome, 1 + Math.floor(Math.random() * 3))
-  return {
-    a: {existingId: champion},
-    b: {genome: child, op: {kind: 'mutate', parentId: champion}},
-    rationale: `Baseline mode: a random variation of your last pick (${geneList(diffGenes(genome, child))}).`,
-    strategy: 'naive',
-  }
+function pairKey(a: string, b: string) {
+  return a < b ? `${a}:${b}` : `${b}:${a}`
 }
 
-function disambiguate(
+function gaussian() {
+  const u = 1 - Math.random()
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random())
+}
+
+/** The genome among `count` random ones that is farthest from every existing genome. */
+function farthestGenome(existing: Genome[], count = 60): Genome {
+  let best = randomGenome()
+  let bestDistance = -1
+  for (let i = 0; i < count; i++) {
+    const genome = randomGenome()
+    const distance = Math.min(
+      ...existing.map((g) => diffGenes(g, genome).length),
+      GENE_KEYS.length,
+    )
+    if (distance > bestDistance) {
+      best = genome
+      bestDistance = distance
+    }
+  }
+  return best
+}
+
+/** Crossover that, for each gene the parents disagree on, takes the level a sampled taste prefers. */
+function guidedCrossover(
   session: Session,
-  winner: Design,
-  loser: Design,
-): Plan | null {
-  const differing = diffGenes(winner.genome, loser.genome)
-  if (differing.length < tuning.disambiguateMinGenes) return null
-  // Swap back the gene whose influence we are least sure about: the single-gene swap whose outcome
-  // is closest to a coin flip, weighted by how uncertain the weights are.
-  let best: {gene: GeneKey; score: number; genome: Genome} | null = null
+  a: Design,
+  b: Design,
+): Genome | null {
+  const differing = diffGenes(a.genome, b.genome)
+  if (differing.length < 2) return null
+  const child = {...a.genome}
+  const {mu, v} = session.posterior
+  const sample = (f: string) => (mu[f] ?? 0) + Math.sqrt(v[f] ?? 1) * gaussian()
   for (const gene of differing) {
-    const genome = {...winner.genome, [gene]: loser.genome[gene]}
-    const p = probabilityPrefers(session.posterior, winner.genome, genome)
-    const {sd} = utilityDifference(session.posterior, winner.genome, genome)
-    const score = sd * (1 - Math.abs(2 * p - 1))
-    if (!best || score > best.score) best = {gene, score, genome}
+    if (
+      sample(`${gene}:${b.genome[gene]}`) > sample(`${gene}:${a.genome[gene]}`)
+    )
+      child[gene] = b.genome[gene]
   }
-  if (!best) return null
-  return {
-    a: {existingId: winner.id},
-    b: {genome: best.genome, op: {kind: 'mutate', parentId: winner.id}},
-    rationale: `Your last pick differed in ${differing.length} ways. Was it the ${GENES[best.gene].label.toLowerCase()}? Same design, only ${describeChange(best.gene, winner.genome[best.gene], loser.genome[best.gene])}.`,
-    strategy: 'disambiguate',
-  }
+  const fromB = diffGenes(a.genome, child).length
+  return fromB === 0 || fromB === differing.length
+    ? crossover(a.genome, b.genome)
+    : child
 }
 
-function hybrid(session: Session, a: Design, b: Design): Plan | null {
-  const child = crossover(a.genome, b.genome)
-  if (!child) return null
-  const [keep, other] =
-    utility(session.posterior, a.genome).mean >=
-    utility(session.posterior, b.genome).mean
-      ? [a, b]
-      : [b, a]
-  const fromOther = diffGenes(keep.genome, child)
-  return {
-    a: {existingId: keep.id},
-    b: {genome: child, op: {kind: 'crossover', parentIds: [keep.id, other.id]}},
-    rationale: `You liked both, so this is a hybrid: the stronger one, borrowing ${geneList(fromOther)} from the other.`,
-    strategy: 'crossover',
-  }
+/** Push a design toward the most promising level of its k most promising genes (optimistic UCB). */
+function push(session: Session, design: Design, k: number): Genome {
+  const {mu, v} = session.posterior
+  const steps = GENE_KEYS.map((gene) => {
+    const current = mu[`${gene}:${design.genome[gene]}`] ?? 0
+    let level = design.genome[gene]
+    let gain = -Infinity
+    for (const lvl of levelsOf(gene)) {
+      if (lvl === design.genome[gene]) continue
+      const f = `${gene}:${lvl}`
+      const g = (mu[f] ?? 0) + Math.sqrt(v[f] ?? 1) - current
+      if (g > gain) {
+        gain = g
+        level = lvl
+      }
+    }
+    return {gain, gene, level}
+  }).sort((a, b) => b.gain - a.gain)
+  const genome = {...design.genome}
+  for (const step of steps.slice(0, k)) genome[step.gene] = step.level
+  return genome
 }
 
-function wildcard(session: Session, champion: Design): Plan {
-  const genome = mutate(thompsonGenome(session.posterior), 3)
-  const influence = randomInfluence()
-  return {
-    a: {existingId: champion.id},
-    b: fresh(genome, influence),
-    rationale: `Wildcard: challenging the current favorite with something you probably wouldn't have asked for, loosely inspired by ${influence}.`,
-    strategy: 'wildcard',
+function nearest(designs: Design[], genome: Genome) {
+  let best: {design: Design; distance: number} | null = null
+  for (const design of designs) {
+    const distance = diffGenes(design.genome, genome).length
+    if (!best || distance < best.distance) best = {design, distance}
   }
+  return best
 }
 
-function evolve(session: Session, ranked: Design[]): Plan {
-  const champion = ranked[0]
-  const runnerUp = ranked[1]
-  const shown = new Set(session.designs.map((d) => genomeKey(d.genome)))
-  const candidates: NewDesign[] = []
-  const fromChampion = (genome: Genome): NewDesign => ({
-    genome,
-    op: {kind: 'mutate', parentId: champion.id},
-  })
-  for (let i = 0; i < 12; i++)
-    candidates.push(fromChampion(mutate(champion.genome, 1)))
-  for (let i = 0; i < 12; i++)
-    candidates.push(fromChampion(mutate(champion.genome, 2)))
-  for (let i = 0; i < 6; i++)
-    candidates.push(fromChampion(mutate(champion.genome, 3)))
-  for (let i = 0; i < 10; i++) {
+/** One new design for the population. */
+function breed(session: Session, hint?: 'both' | 'neither'): Bred {
+  const ranked = rankDesigns(session).filter((d) => !d.retired)
+  const parents = active(session).filter((d) => d.status === 'ready')
+  const bredSoFar = session.designs.length - tuning.seeds
+  const existing = session.designs.map((d) => d.genome)
+
+  const novel = (): Bred => {
+    const influence = randomInfluence()
+    return {
+      genome: farthestGenome(existing),
+      note: `Something different, loosely inspired by ${influence}`,
+      op: {kind: 'fresh', influence},
+    }
+  }
+  const sampled = (): Bred => {
     const genome = thompsonGenome(session.posterior)
-    candidates.push(
-      diffGenes(champion.genome, genome).length <= 4
-        ? fromChampion(genome)
-        : fresh(genome),
-    )
-  }
-  if (tuning.optimistic) {
-    // Optimistic steps: move the champion toward the most promising level of its k most promising
-    // genes (coordinate-wise upper confidence bound).
-    const kappaStep = tuning.optimisticKappa
-    const steps = GENE_KEYS.map((gene) => {
-      const current = session.posterior.mu[`${gene}:${champion.genome[gene]}`]
-      let bestLevel = champion.genome[gene]
-      let bestGain = -Infinity
-      for (const lvl of levelsOf(gene)) {
-        if (lvl === champion.genome[gene]) continue
-        const f = `${gene}:${lvl}`
-        const gain =
-          session.posterior.mu[f] +
-          kappaStep * Math.sqrt(session.posterior.v[f]) -
-          current
-        if (gain > bestGain) {
-          bestGain = gain
-          bestLevel = lvl
-        }
+    const near = nearest(parents, genome)
+    if (near && near.distance <= 3 && near.distance > 0) {
+      return {
+        genome,
+        note: `A plausible version of your taste, adapted from an earlier design (${geneList(diffGenes(near.design.genome, genome))})`,
+        op: {kind: 'mutate', parentId: near.design.id},
       }
-      return {gain: bestGain, gene, level: bestLevel}
-    }).sort((a, b) => b.gain - a.gain)
-    for (let k = 1; k <= 3; k++) {
-      const genome = {...champion.genome}
-      for (const step of steps.slice(0, k)) genome[step.gene] = step.level
-      candidates.push(fromChampion(genome))
+    }
+    return {
+      genome,
+      note: 'A plausible version of your taste so far',
+      op: {kind: 'fresh'},
     }
   }
-  if (runnerUp) {
-    for (let i = 0; i < 4; i++) {
-      const child = crossover(champion.genome, runnerUp.genome)
-      if (child) {
-        candidates.push({
-          genome: child,
-          op: {kind: 'crossover', parentIds: [champion.id, runnerUp.id]},
-        })
-      }
+  const crossed = (a: Design, b: Design, note: string): Bred | null => {
+    const genome = guidedCrossover(session, a, b)
+    return genome
+      ? {genome, note, op: {kind: 'crossover', parentIds: [a.id, b.id]}}
+      : null
+  }
+  const pushed = (): Bred | null => {
+    const top = ranked[0]
+    if (!top) return null
+    const genome = push(session, top, 1 + Math.floor(Math.random() * 2))
+    return {
+      genome,
+      note: `A promising design, pushed further on ${geneList(diffGenes(top.genome, genome))}`,
+      op: {kind: 'mutate', parentId: top.id},
     }
   }
 
-  // Upper confidence bound on beating the champion. Early on we favor uncertain challengers
-  // (learning); later we favor likely improvements (refinement).
-  const decided = session.rounds.filter((r) => r.choice).length
-  const kappa = Math.max(
-    tuning.kappaMin,
-    tuning.kappaStart - tuning.kappaDecay * decided,
-  )
-  let best: {slot: NewDesign; score: number} | null = null
-  for (const slot of candidates) {
-    if (shown.has(genomeKey(slot.genome))) continue
-    if (diffGenes(champion.genome, slot.genome).length === 0) continue
-    const {mean, sd} = utilityDifference(
-      session.posterior,
-      slot.genome,
-      champion.genome,
+  if (hint === 'neither') return novel()
+  if (hint === 'both') {
+    const last = session.rounds.at(-1)!
+    const [a, b] = [last.aId, last.bId].map((id) =>
+      session.designs.find((d) => d.id === id)!,
     )
-    const score = mean + kappa * sd
-    if (!best || score > best.score) best = {slot, score}
+    const child = crossed(a, b, 'A hybrid of two designs you liked')
+    if (child) return child
   }
-  if (!best) return wildcard(session, champion)
+  if (bredSoFar % tuning.noveltyEvery === tuning.noveltyEvery - 1)
+    return novel()
 
-  const changed = diffGenes(champion.genome, best.slot.genome)
-  const p = Math.round(
-    probabilityPrefers(session.posterior, best.slot.genome, champion.genome) *
-      100,
-  )
-  const strategy: Strategy =
-    best.slot.op.kind === 'crossover'
-      ? 'crossover'
-      : changed.length === 1
-        ? 'refine'
-        : 'evolve'
-  const what =
-    changed.length === 1
-      ? describeChange(
-          changed[0],
-          champion.genome[changed[0]],
-          best.slot.genome[changed[0]],
-        )
-      : `changing ${geneList(changed)}`
-  return {
-    a: {existingId: champion.id},
-    b: best.slot,
-    rationale: `${strategy === 'crossover' ? 'Crossing your two favorites' : 'Challenging your favorite'}: ${what}. The model gives the challenger a ${p}% chance.`,
-    strategy,
+  // Propose many offspring with every operator, then render only the most promising one:
+  // optimistic about what we don't know yet, and rewarded for being unlike the population.
+  const candidates: Bred[] = []
+  for (let i = 0; i < 12; i++) candidates.push(sampled())
+  const top = ranked.slice(0, 4)
+  for (let i = 0; i < top.length; i++) {
+    for (let j = i + 1; j < top.length; j++) {
+      const child = crossed(top[i], top[j], 'Crossing two of your favorites')
+      if (child) candidates.push(child)
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    const child = pushed()
+    if (child) candidates.push(child)
+  }
+  const taken = new Set(existing.map(genomeKey))
+  const pool = active(session).map((d) => d.genome)
+  const t = tuning
+  let best: {bred: Bred; score: number} | null = null
+  for (const bred of candidates) {
+    if (taken.has(genomeKey(bred.genome))) continue
+    const {mean, variance} = utility(session.posterior, featuresOf(bred.genome))
+    const distance = Math.min(
+      ...pool.map((g) => diffGenes(g, bred.genome).length),
+      GENE_KEYS.length,
+    )
+    const score =
+      mean + t.optimism * Math.sqrt(variance) + t.diversity * distance
+    if (!best || score > best.score) best = {bred, score}
+  }
+  return best?.bred ?? novel()
+}
+
+function addDesign(session: Session, bred: Bred): Design {
+  const taken = new Set(session.designs.map((d) => genomeKey(d.genome)))
+  let genome = bred.genome
+  for (let i = 0; taken.has(genomeKey(genome)) && i < 20; i++)
+    genome = mutate(genome, 1)
+  const design: Design = {
+    createdAt: new Date().toISOString(),
+    genome,
+    id: nanoid(10),
+    note: bred.note,
+    op: bred.op,
+    round: session.rounds.length,
+    status: 'pending',
+  }
+  session.designs.push(design)
+  return design
+}
+
+type Pair = {a: Design; b: Design; p: number; score: number}
+
+/** The most informative comparison among promising designs that haven't been compared yet. */
+function bestPair(session: Session): Pair | null {
+  const pool = active(session)
+  const shown = shownIds(session)
+  const compared = new Set(session.rounds.map((r) => pairKey(r.aId, r.bId)))
+  const t = tuning
+  let best: Pair | null = null
+  for (let i = 0; i < pool.length; i++) {
+    for (let j = i + 1; j < pool.length; j++) {
+      const [a, b] = [pool[i], pool[j]]
+      if (compared.has(pairKey(a.id, b.id))) continue
+      const fa = designFeatures(a)
+      const fb = designFeatures(b)
+      const {mean, sd} = utilityDifference(session.posterior, fa, fb)
+      const p = cdf(mean / sd)
+      // Expected information: large when the outcome is uncertain and the weights are too.
+      const info = sd * (1 - Math.abs(2 * p - 1))
+      const quality =
+        (utility(session.posterior, fa).mean +
+          utility(session.posterior, fb).mean) /
+        2
+      const isFresh = (d: Design) => d.status === 'ready' && !shown.has(d.id)
+      const fresh = Number(isFresh(a)) + Number(isFresh(b))
+      const pending =
+        Number(a.status === 'pending') + Number(b.status === 'pending')
+      const score =
+        info + t.quality * quality + t.freshness * fresh - t.pending * pending
+      if (!best || score > best.score) best = {a, b, p, score}
+    }
+  }
+  return best
+}
+
+/** Retire the least promising shown designs beyond the population size. */
+function cull(session: Session, keep: Set<string>) {
+  const ranked = rankDesigns(session).filter((d) => !d.retired)
+  while (active(session).length > tuning.size) {
+    const victim = ranked.filter((d) => !keep.has(d.id)).pop()
+    if (!victim) return
+    victim.retired = true
+    ranked.splice(ranked.indexOf(victim), 1)
   }
 }
 
-/** Turn a plan into a round, creating pending designs for anything that needs generating. */
-export function applyPlan(session: Session, plan: Plan) {
-  const index = session.rounds.length
-  const resolve = (slot: Plan['a']) => {
-    if ('existingId' in slot) return slot.existingId
-    const design: Design = {
-      createdAt: new Date().toISOString(),
-      genome: slot.genome,
-      id: nanoid(10),
-      op: slot.op,
-      round: index,
-      status: 'pending',
-    }
-    session.designs.push(design)
-    return design.id
+function rationale(session: Session, pair: Pair): string {
+  const differing = diffGenes(pair.a.genome, pair.b.genome)
+  const shown = shownIds(session)
+  const odds = Math.round(Math.max(pair.p, 1 - pair.p) * 100)
+  const parts = [
+    `These differ in ${geneList(differing)}. The model's best guess is only ${odds}/${100 - odds}, so your pick will teach it the most.`,
+  ]
+  for (const d of [pair.a, pair.b]) {
+    if (!shown.has(d.id) && d.note) parts.push(`New: ${d.note}.`)
   }
+  return parts.join(' ')
+}
+
+/** Choose the next pair, then breed so the population stays stocked. Mutates the session. */
+export function nextRound(session: Session) {
+  const t = tuning
+  const last = session.rounds.at(-1)
+  const hint =
+    last?.choice?.kind === 'both' || last?.choice?.kind === 'neither'
+      ? last.choice.kind
+      : undefined
+
+  if (!last) {
+    const genomes: Genome[] = []
+    for (let i = 0; i < t.seeds; i++) genomes.push(farthestGenome(genomes))
+    const seeds = genomes.map((genome, i) =>
+      addDesign(session, {
+        genome,
+        note: 'An opening direction, deliberately unlike the others',
+        op:
+          i === t.seeds - 1
+            ? {kind: 'fresh', influence: randomInfluence()}
+            : {kind: 'fresh'},
+      }),
+    )
+    pushRound(session, {a: seeds[0], b: seeds[1], p: 0.5, score: 0}, 'opening')
+    return
+  }
+
+  if (hint === 'neither') {
+    for (const id of [last.aId, last.bId]) {
+      const d = session.designs.find((x) => x.id === id)
+      if (d) d.retired = true
+    }
+  }
+  if (hint) addDesign(session, breed(session, hint))
+
+  let pair = bestPair(session)
+  // Everything has been compared: breed until there's something new to show.
+  while (!pair) {
+    addDesign(session, breed(session))
+    pair = bestPair(session)
+  }
+
+  const inPair = new Set([pair.a.id, pair.b.id])
+  const shown = shownIds(session)
+  const pendingCount = () =>
+    session.designs.filter((d) => d.status === 'pending').length
+  const unshown = () =>
+    active(session).filter((d) => !shown.has(d.id) && !inPair.has(d.id)).length
+  while (unshown() < t.buffer && pendingCount() < t.maxPending)
+    addDesign(session, breed(session))
+  cull(session, inPair)
+  pushRound(session, pair, 'compare')
+}
+
+function pushRound(
+  session: Session,
+  pair: Pair,
+  strategy: 'compare' | 'opening',
+) {
   session.rounds.push({
-    aId: resolve(plan.a),
-    bId: resolve(plan.b),
+    aId: pair.a.id,
+    bId: pair.b.id,
     flip: Math.random() < 0.5,
-    index,
-    rationale: plan.rationale,
+    index: session.rounds.length,
+    rationale:
+      strategy === 'opening'
+        ? 'Opening: four directions that are as different from each other as possible. Two are shown now; the others are being made.'
+        : rationale(session, pair),
     startedAt: new Date().toISOString(),
-    strategy: plan.strategy,
+    strategy,
   })
-}
-
-export function planNextRound(session: Session): Plan {
-  const decided = session.rounds.filter((r) => r.choice)
-  const last = decided.at(-1)
-  if (!last) return opening()
-  if (session.mode === 'naive') return naive(session, last)
-
-  const choice = last.choice!
-  const ranked = rankDesigns(session)
-  if (choice.kind === 'neither' || ranked.length === 0) return explore(session)
-
-  const a = session.designs.find((d) => d.id === last.aId)!
-  const b = session.designs.find((d) => d.id === last.bId)!
-  if (choice.kind === 'both') {
-    const plan = hybrid(session, a, b)
-    if (plan) return plan
-  }
-  if (
-    tuning.wildcardEvery > 0 &&
-    decided.length % tuning.wildcardEvery === tuning.wildcardEvery - 1
-  )
-    return wildcard(session, ranked[0])
-  if (
-    tuning.disambiguate &&
-    choice.kind === 'pick' &&
-    last.strategy !== 'disambiguate'
-  ) {
-    const [winner, loser] = choice.winnerId === a.id ? [a, b] : [b, a]
-    // Only worth it if the winner is still the frontrunner; otherwise we'd be studying a has-been.
-    if (winner.id === ranked[0].id) {
-      const plan = disambiguate(session, winner, loser)
-      if (plan) return plan
-    }
-  }
-  return evolve(session, ranked)
-}
-
-export function strategyLabel(strategy: Strategy): string {
-  return {
-    crossover: 'Crossover',
-    disambiguate: 'Disambiguate',
-    evolve: 'Evolve',
-    explore: 'Explore',
-    naive: 'Baseline',
-    opening: 'Opening',
-    refine: 'Refine',
-    wildcard: 'Wildcard',
-  }[strategy]
 }

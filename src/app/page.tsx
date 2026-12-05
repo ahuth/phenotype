@@ -3,8 +3,8 @@ import Link from 'next/link'
 import {connection} from 'next/server'
 import SubmitButton from '@/components/SubmitButton'
 import {config} from '@/lib/ai'
-import {startExploration} from '@/lib/session/actions'
 import {requireUser} from '@/lib/auth'
+import {startExploration} from '@/lib/session/actions'
 import {listSessions} from '@/lib/session/store'
 import {formatUsd, summarizeUsage} from '@/lib/usage'
 import {paths} from '@/paths'
@@ -34,19 +34,7 @@ export default async function Home() {
           required
         />
         <div className="flex items-center gap-4">
-          <fieldset className="text-muted flex items-center gap-3">
-            <label className="flex items-center gap-1.5">
-              <input defaultChecked name="mode" type="radio" value="adaptive" />{' '}
-              Adaptive
-            </label>
-            <label
-              className="flex items-center gap-1.5"
-              title="Naive baseline: each round is a random variation of your last pick. Use it to compare against adaptive."
-            >
-              <input name="mode" type="radio" value="naive" /> Naive baseline
-            </label>
-          </fieldset>
-          <span className="text-muted flex-1 text-right text-xs">
+          <span className="text-muted flex-1 text-xs">
             {config.provider} · {config.model}
           </span>
           <SubmitButton>Start exploring</SubmitButton>
@@ -71,7 +59,6 @@ export default async function Home() {
                       {session.prompt}
                     </span>
                     <span className="text-muted text-xs tabular-nums">
-                      {session.mode === 'naive' ? 'baseline · ' : ''}
                       {cost.comparisons} picks · {formatUsd(cost.totalUsd)}
                       {session.rating ? ` · ${'★'.repeat(session.rating)}` : ''}
                     </span>

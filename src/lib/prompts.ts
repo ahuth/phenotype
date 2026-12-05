@@ -6,6 +6,10 @@ import {
 } from '@/lib/genome'
 import type {GeneInsight} from '@/lib/preference'
 import type {ContentSpec} from '@/lib/session/types'
+import {TRAIT_WORDS} from '@/lib/traits'
+
+/** What has been learned about the person's taste in observed traits, to lean into. */
+export type Steering = {away: string[]; toward: string[]}
 
 export const CONTENT_SYSTEM = `You prepare content for a design exploration tool. Designers will render many visually different interpretations of the same screen, so the content must be fixed, realistic and completely free of visual or stylistic direction.`
 
@@ -44,7 +48,18 @@ Technical rules:
 - No JavaScript. No external images. Use inline SVG for icons, illustrations and charts.
 - You may load fonts from Google Fonts with a <link> tag.
 - Design for a 1440×900 desktop viewport. The page may scroll, but the first 900px must be the strongest.
-- Be economical: concise CSS, no unused rules, no comments.`
+- Be economical: concise CSS, no unused rules, no comments except the one below.
+- Immediately before </html>, add one comment describing the finished design honestly with 4-8 words from this list, most fitting first: <!-- traits: word, word, ... -->
+  Words: ${TRAIT_WORDS.join(', ')}`
+
+function steeringBlock(steering?: Steering) {
+  if (!steering || (!steering.toward.length && !steering.away.length)) return ''
+  const lines = [
+    steering.toward.length && `- Drawn to: ${steering.toward.join(', ')}`,
+    steering.away.length && `- Not drawn to: ${steering.away.join(', ')}`,
+  ].filter(Boolean)
+  return `\nWhat this person's choices suggest so far. Where the genes leave room, lean this way:\n${lines.join('\n')}\n`
+}
 
 function contentBlock(content: ContentSpec) {
   return `<screen>
@@ -60,12 +75,13 @@ export function freshDesignPrompt(
   content: ContentSpec,
   genome: Genome,
   influence?: string,
+  steering?: Steering,
 ) {
   return `${contentBlock(content)}
 
 Design this screen with these genes:
 ${describeGenome(genome)}
-${influence ? `\nAlso draw unexpected inspiration from ${influence}. Translate it into software UI; don't make a pastiche.\n` : ''}
+${influence ? `\nAlso draw unexpected inspiration from ${influence}. Translate it into software UI; don't make a pastiche.\n` : ''}${steeringBlock(steering)}
 Output the HTML document.`
 }
 
@@ -74,6 +90,7 @@ export function mutateDesignPrompt(
   parentHtml: string,
   parent: Genome,
   child: Genome,
+  steering?: Steering,
 ) {
   const changes = diffGenes(parent, child).map(
     (gene) => `- ${describeChange(gene, parent[gene], child[gene])}`,
@@ -93,7 +110,7 @@ Everything else should stay recognizably the same: structure, content and all ot
 
 The complete target genes, for reference:
 ${describeGenome(child)}
-
+${steeringBlock(steering)}
 Output the full HTML document.`
 }
 
@@ -102,6 +119,7 @@ export function crossoverDesignPrompt(
   parentA: {genome: Genome; html: string},
   parentB: {genome: Genome; html: string},
   child: Genome,
+  steering?: Steering,
 ) {
   const fromB = diffGenes(parentA.genome, child)
   return `${contentBlock(content)}
@@ -121,7 +139,7 @@ ${fromB.map((gene) => `- ${describeChange(gene, parentA.genome[gene], child[gene
 
 It must feel like one coherent design, not a collage. Target genes:
 ${describeGenome(child)}
-
+${steeringBlock(steering)}
 Output the full HTML document.`
 }
 

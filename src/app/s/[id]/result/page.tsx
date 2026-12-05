@@ -6,6 +6,7 @@ import RatingControl from '@/components/RatingControl'
 import {insights} from '@/lib/preference'
 import {champion, getOwnedSession, likedDesigns} from '@/lib/session'
 import {readDesignHtml} from '@/lib/session/store'
+import {traitViews} from '@/lib/session/view'
 import {strategyLabel} from '@/lib/strategy'
 import {extractTokens} from '@/lib/tokens'
 import {formatTokens, formatUsd, summarizeUsage} from '@/lib/usage'
@@ -25,6 +26,7 @@ export default async function ResultPage({
   const liked = likedDesigns(session).filter((d) => d.id !== best?.id)
   const cost = summarizeUsage(session)
   const profile = insights(session.posterior)
+  const traits = traitViews(session, 12)
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-10">
@@ -96,6 +98,32 @@ export default async function ResultPage({
             are the model's confidence that you prefer the leading option over
             the runner-up.
           </p>
+          {traits.length > 0 && (
+            <>
+              <h3 className="text-muted pt-4 text-xs font-medium tracking-wide uppercase">
+                In what you saw
+              </h3>
+              <ul className="flex flex-col gap-1.5">
+                {traits.map((t) => (
+                  <li className="flex items-center gap-3" key={t.label}>
+                    <span className="flex-1">
+                      {t.mean > 0 ? 'Drawn to' : 'Not drawn to'}{' '}
+                      <span className="font-medium">
+                        {t.label.toLowerCase()}
+                      </span>
+                    </span>
+                    <span className="text-muted w-10 text-right text-xs tabular-nums">
+                      {Math.round(t.confidence * 100)}%
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-muted text-xs">
+                Traits measured from the rendered designs' CSS, or described by
+                the generator, rather than what was asked for.
+              </p>
+            </>
+          )}
         </section>
 
         <section className="flex flex-col gap-3">
@@ -182,7 +210,7 @@ export default async function ResultPage({
             </dd>
             <dt className="text-muted">Setup</dt>
             <dd>
-              {session.mode} · {session.provider} · {session.model}
+              {session.provider} · {session.model}
             </dd>
           </dl>
         </div>

@@ -1,7 +1,9 @@
 /**
- * A Bayesian Bradley-Terry (probit) preference model over genes.
+ * A Bayesian Bradley-Terry (probit) preference model over design features.
  *
- * Utility of a design is additive over its gene levels: u(x) = Σ w[gene:level]. Each weight has an
+ * A design's features are its gene levels ("typography:serif", what we asked for) plus traits
+ * observed in the rendered result ("measured:theme:dark", "trait:playful", what we got). Utility is
+ * additive over features: u(x) = Σ w[feature]. Each weight has an
  * independent Gaussian posterior, updated after every comparison with assumed density filtering
  * (the same update TrueSkill uses). This gives us, cheaply and without any AI:
  * - a posterior mean (what the user seems to like),
@@ -11,7 +13,6 @@
 import {
   GENE_KEYS,
   GENES,
-  featuresOf,
   levelsOf,
   type GeneKey,
   type Genome,
@@ -39,8 +40,11 @@ export function priorPosterior(): Posterior {
 
 type Vector = Record<string, number>
 
-function oneHot(genome: Genome): Vector {
-  return Object.fromEntries(featuresOf(genome).map((f) => [f, 1]))
+const mean = (post: Posterior, f: string) => post.mu[f] ?? 0
+const variance = (post: Posterior, f: string) => post.v[f] ?? PRIOR_VAR
+
+function oneHot(features: string[]): Vector {
+  return Object.fromEntries(features.map((f) => [f, 1]))
 }
 
 /** The "average design": every level of a gene equally weighted. */
@@ -82,8 +86,8 @@ function observe(post: Posterior, d: Vector, noise: number): Posterior {
   let m = 0
   let s2 = noise
   for (const [k, dk] of Object.entries(d)) {
-    m += post.mu[k] * dk
-    s2 += post.v[k] * dk * dk
+    m += mean(post, k) * dk
+    s2 += variance(post, k) * dk * dk
   }
   const s = Math.sqrt(s2)
   const t = m / s
@@ -93,16 +97,17 @@ function observe(post: Posterior, d: Vector, noise: number): Posterior {
   const v = {...post.v}
   for (const [k, dk] of Object.entries(d)) {
     if (dk === 0) continue
-    mu[k] += ((post.v[k] * dk) / s) * vf
-    v[k] *= Math.max(1 - ((post.v[k] * dk * dk) / s2) * wf, 0.05)
+    const vk = variance(post, k)
+    mu[k] = mean(post, k) + ((vk * dk) / s) * vf
+    v[k] = vk * Math.max(1 - ((vk * dk * dk) / s2) * wf, 0.05)
   }
   return {mu, v}
 }
 
 export function observePreference(
   post: Posterior,
-  winner: Genome,
-  loser: Genome,
+  winner: string[],
+  loser: string[],
 ): Posterior {
   return observe(
     post,
@@ -111,48 +116,56 @@ export function observePreference(
   )
 }
 
-export function observeLiked(post: Posterior, genome: Genome): Posterior {
-  return observe(post, subtract(oneHot(genome), baseline()), BASELINE_NOISE_VAR)
+// Observed traits are compared against "absent": the average design is assumed not to have them.
+export function observeLiked(post: Posterior, features: string[]): Posterior {
+  return observe(
+    post,
+    subtract(oneHot(features), baseline()),
+    BASELINE_NOISE_VAR,
+  )
 }
 
-export function observeDisliked(post: Posterior, genome: Genome): Posterior {
-  return observe(post, subtract(baseline(), oneHot(genome)), BASELINE_NOISE_VAR)
+export function observeDisliked(
+  post: Posterior,
+  features: string[],
+): Posterior {
+  return observe(
+    post,
+    subtract(baseline(), oneHot(features)),
+    BASELINE_NOISE_VAR,
+  )
 }
 
 export function utility(
   post: Posterior,
-  genome: Genome,
+  features: string[],
 ): {mean: number; variance: number} {
-  let mean = 0
-  let variance = 0
-  for (const f of featuresOf(genome)) {
-    mean += post.mu[f]
-    variance += post.v[f]
+  let m = 0
+  let v = 0
+  for (const f of features) {
+    m += mean(post, f)
+    v += variance(post, f)
   }
-  return {mean, variance}
+  return {mean: m, variance: v}
 }
 
-/** Mean and std-dev of u(a) - u(b). Shared genes cancel out. */
-export function utilityDifference(post: Posterior, a: Genome, b: Genome) {
-  let mean = 0
-  let variance = 0
-  for (const gene of GENE_KEYS) {
-    if (a[gene] === b[gene]) continue
-    const fa = `${gene}:${a[gene]}`
-    const fb = `${gene}:${b[gene]}`
-    mean += post.mu[fa] - post.mu[fb]
-    variance += post.v[fa] + post.v[fb]
+/** Mean and std-dev of u(a) - u(b). Shared features cancel out. */
+export function utilityDifference(post: Posterior, a: string[], b: string[]) {
+  const inA = new Set(a)
+  const inB = new Set(b)
+  let m = 0
+  let v = 0
+  for (const f of inA) {
+    if (inB.has(f)) continue
+    m += mean(post, f)
+    v += variance(post, f)
   }
-  return {mean, sd: Math.sqrt(variance + noise.comparison)}
-}
-
-export function probabilityPrefers(
-  post: Posterior,
-  a: Genome,
-  b: Genome,
-): number {
-  const {mean, sd} = utilityDifference(post, a, b)
-  return cdf(mean / sd)
+  for (const f of inB) {
+    if (inA.has(f)) continue
+    m -= mean(post, f)
+    v += variance(post, f)
+  }
+  return {mean: m, sd: Math.sqrt(v + noise.comparison)}
 }
 
 function gaussian() {
@@ -215,4 +228,26 @@ export function insights(post: Posterior): GeneInsight[] {
       strength: first.mu - ranked[ranked.length - 1].mu,
     }
   }).sort((a, b) => b.strength - a.strength)
+}
+
+export type TraitInsight = {
+  /** P(the weight has the sign of its mean): how sure we are of the direction. */
+  confidence: number
+  feature: string
+  mean: number
+}
+
+/** What the user seems drawn to or away from among observed traits, strongest first. */
+export function traitInsights(post: Posterior): TraitInsight[] {
+  return Object.keys(post.mu)
+    .filter((f) => f.startsWith('trait:') || f.startsWith('measured:'))
+    .map((feature) => {
+      const m = mean(post, feature)
+      return {
+        confidence: cdf(Math.abs(m) / Math.sqrt(variance(post, feature))),
+        feature,
+        mean: m,
+      }
+    })
+    .sort((a, b) => Math.abs(b.mean) - Math.abs(a.mean))
 }

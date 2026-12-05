@@ -20,20 +20,18 @@ async function requireOwned(sessionId: string) {
 }
 
 const StartSchema = z.object({
-  mode: z.enum(['adaptive', 'naive']),
   prompt: z.string().trim().min(3).max(4000),
 })
 
 export async function startExploration(formData: FormData) {
   const parsed = StartSchema.safeParse({
-    mode: formData.get('mode'),
     prompt: formData.get('prompt'),
   })
   if (!parsed.success) {
     console.log({action: 'startExploration', status: 'invalid'})
     return
   }
-  const session = await createSession(parsed.data.prompt, parsed.data.mode)
+  const session = await createSession(parsed.data.prompt)
   after(() => runPending(session.id))
   console.log({action: 'startExploration', status: 'ok', sessionId: session.id})
   redirect(paths.session(session.id))

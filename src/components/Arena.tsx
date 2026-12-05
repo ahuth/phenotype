@@ -11,7 +11,7 @@ import {
 } from 'react'
 import DesignFrame from '@/components/DesignFrame'
 import {retryFailed, submitChoice} from '@/lib/session/actions'
-import type {ArenaState, DesignView} from '@/lib/session/view'
+import type {ArenaState, DesignView, TraitView} from '@/lib/session/view'
 import {formatTokens, formatUsd} from '@/lib/usage'
 import {paths} from '@/paths'
 
@@ -296,6 +296,12 @@ function LabNotes({state}: {state: ArenaState}) {
           Differs in:{' '}
           {state.differing.join(', ') || 'nothing encoded (same genes)'}
         </p>
+        <p className="text-muted text-xs">
+          Pool: {state.population.active} designs ready
+          {state.population.breeding > 0 &&
+            `, ${state.population.breeding} being made`}
+          .
+        </p>
       </div>
       <div className="flex flex-col gap-2">
         <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
@@ -323,6 +329,7 @@ function LabNotes({state}: {state: ArenaState}) {
             </li>
           ))}
         </ul>
+        {state.traits.length > 0 && <TraitList traits={state.traits} />}
       </div>
       <div className="flex flex-col gap-2">
         <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
@@ -392,5 +399,26 @@ function Kbd({children, inverted}: {children: ReactNode; inverted?: boolean}) {
     >
       {children}
     </kbd>
+  )
+}
+
+function TraitList({traits}: {traits: TraitView[]}) {
+  return (
+    <ul className="flex flex-wrap gap-1.5 pt-1">
+      {traits.map((t) => (
+        <li
+          className={clsx(
+            'rounded-full border px-2 py-0.5 text-xs',
+            t.mean > 0
+              ? 'border-accent'
+              : 'border-border text-muted line-through',
+          )}
+          key={t.label}
+          title={`${Math.round(t.confidence * 100)}% sure you're ${t.mean > 0 ? 'drawn to' : 'not drawn to'} this`}
+        >
+          {t.label}
+        </li>
+      ))}
+    </ul>
   )
 }

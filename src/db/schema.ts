@@ -1,6 +1,6 @@
 import {index, integer, sqliteTable, text} from 'drizzle-orm/sqlite-core'
 import {nanoid} from 'nanoid'
-import type {Mode, SessionState} from '@/lib/session/types'
+import type {SessionState} from '@/lib/session/types'
 
 const timestamps = {
   createdAt: integer('created_at', {mode: 'timestamp'})
@@ -24,7 +24,6 @@ export const sessions = sqliteTable(
       .$defaultFn(() => nanoid()),
     clerkUserId: text('clerk_user_id').notNull(),
     prompt: text('prompt').notNull(),
-    mode: text('mode').$type<Mode>().notNull(),
     provider: text('provider').notNull(),
     model: text('model').notNull(),
     /** 1-5, the user's own verdict at the end. */

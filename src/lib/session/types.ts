@@ -1,8 +1,6 @@
 import type {Genome} from '@/lib/genome'
 import type {Posterior} from '@/lib/preference'
 
-export type Mode = 'adaptive' | 'naive'
-
 /** How a design's HTML was (or will be) produced from its parents. */
 export type Operation =
   | {kind: 'fresh'; influence?: string}
@@ -14,20 +12,18 @@ export type Design = {
   error?: string
   genome: Genome
   id: string
+  /** Why this design exists, in plain language ("Crossing your two favorites"). */
+  note?: string
   op: Operation
+  /** Dropped from the population: no longer paired or bred from. */
+  retired?: boolean
   round: number
   status: 'pending' | 'ready' | 'error'
+  /** Features observed in the rendered HTML, e.g. "measured:theme:dark", "trait:playful". */
+  traits?: string[]
 }
 
-export type Strategy =
-  | 'opening'
-  | 'evolve'
-  | 'refine'
-  | 'disambiguate'
-  | 'crossover'
-  | 'wildcard'
-  | 'explore'
-  | 'naive'
+export type Strategy = 'opening' | 'compare'
 
 export type Choice =
   {kind: 'pick'; winnerId: string} | {kind: 'both'} | {kind: 'neither'}
@@ -76,7 +72,6 @@ export type Session = {
   createdAt: string
   designs: Design[]
   id: string
-  mode: Mode
   model: string
   posterior: Posterior
   prompt: string
