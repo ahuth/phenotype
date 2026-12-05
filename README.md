@@ -7,13 +7,13 @@ Design through selection. Describe what you want to design, then keep answering 
 
 ```sh
 npm install
-cp .env.example .env.local   # optional
-npm run db:migrate           # create the local database (after `npm run db:generate`)
+cp .env.example .env
+npm run db:migrate   # create the local database (after `npm run db:generate`)
 npm run dev
 ```
 
 Sign-in uses Clerk. With no Clerk keys, development runs in Clerk's keyless mode. Data is stored in
-SQLite: `.data/phenotype.db` locally, or Turso when `DB_FILE_NAME` and `DB_AUTH_TOKEN` are set.
+SQLite at `DB_FILE_NAME`: `sqlite.db` locally, or Turso with `DB_AUTH_TOKEN`.
 
 With no `ANTHROPIC_API_KEY`, Phenotype uses your logged-in Claude Code (`claude -p`). To use the API
 instead, set `ANTHROPIC_API_KEY` (or run `ant auth login` and set `PHENOTYPE_PROVIDER=anthropic`).

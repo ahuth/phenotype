@@ -31,7 +31,7 @@ Code organization (same conventions as ~/workspace/prism):
   logic lives in `src/lib`. Internal URLs go in `src/paths.ts`.
 - Prefer server components; use client components only for interactivity, at the lowest level possible.
 - Use structured logging in server actions: `console.log({action, status, error?})` before returning.
-- Data lives in SQLite via Drizzle (`src/db`): Turso in production, `.data/phenotype.db` locally.
+- Data lives in SQLite via Drizzle (`src/db`): Turso in production, `sqlite.db` locally.
   See [src/db/AGENTS.md](src/db/AGENTS.md).
 - Every user is signed in with Clerk. Check ownership at every entry point (`getOwnedSession`).
 - Generation state (in-flight designs, streamed partial HTML) is in memory, so generation assumes

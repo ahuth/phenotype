@@ -2,7 +2,9 @@ import {clerkMiddleware} from '@clerk/nextjs/server'
 
 // No contentSecurityPolicy option: Clerk would set a CSP on every response, and the design route
 // sets its own sandboxing CSP for untrusted HTML.
-export default clerkMiddleware()
+export default clerkMiddleware({
+  authorizedParties: [process.env.APP_URL || 'http://localhost:3000'],
+})
 
 export const config = {
   matcher: [

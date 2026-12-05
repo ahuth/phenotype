@@ -12,8 +12,9 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Exploration sessions (designs, choices, usage logs)
-/.data/
+# database
+*.db
+*.db-journal
 
 # Clerk keyless-mode credentials
 /.clerk/
