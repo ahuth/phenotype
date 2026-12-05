@@ -1,7 +1,6 @@
 import 'server-only'
 import {GENES, diffGenes, type GeneKey} from '@/lib/genome'
 import {insights, traitInsights, type GeneInsight} from '@/lib/preference'
-import {partialHtml} from '@/lib/session'
 import type {Design, Session} from '@/lib/session/types'
 import {strategyLabel} from '@/lib/strategy'
 import {traitLabel} from '@/lib/traits'
@@ -10,8 +9,6 @@ import {summarizeUsage, type CostSummary} from '@/lib/usage'
 export type DesignView = {
   error?: string
   id: string
-  /** Partial HTML streamed so far while pending. */
-  partial?: string
   status: Design['status']
 }
 
@@ -60,7 +57,6 @@ function designView(session: Session, id: string): DesignView {
   return {
     error: design.error,
     id: design.id,
-    partial: design.status === 'pending' ? partialHtml(design.id) : undefined,
     status: design.status,
   }
 }

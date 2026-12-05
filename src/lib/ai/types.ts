@@ -4,8 +4,6 @@ export type CompletionRequest = {
   effort: Effort
   maxTokens: number
   model: string
-  /** Called with the accumulated text as it streams, where the provider supports streaming. */
-  onText?: (text: string) => void
   prompt: string
   system: string
 }

@@ -1,5 +1,4 @@
 import 'server-only'
-import {anthropicProvider} from '@/lib/ai/anthropic'
 import {claudeCliProvider} from '@/lib/ai/claude-cli'
 import type {Effort, Provider} from '@/lib/ai/types'
 
@@ -7,16 +6,13 @@ export const config = {
   designEffort:
     (process.env.PHENOTYPE_DESIGN_EFFORT as Effort | undefined) || 'medium',
   model: process.env.PHENOTYPE_MODEL || 'claude-opus-5-5',
-  // Use the API when a key is configured, otherwise the locally logged-in Claude Code.
-  provider:
-    process.env.PHENOTYPE_PROVIDER ||
-    (process.env.ANTHROPIC_API_KEY ? 'anthropic' : 'claude-cli'),
 }
 
-export function getProvider(name: string = config.provider): Provider {
-  if (name === 'claude-cli') return claudeCliProvider
-  return anthropicProvider
-}
+/**
+ * The only provider for now: the locally logged-in Claude Code. A deployed version will need a
+ * different one behind the same `complete()` call.
+ */
+export const provider: Provider = claudeCliProvider
 
 /** Pull the first JSON object out of a model response (tolerates code fences and preamble). */
 export function extractJson(text: string): unknown {

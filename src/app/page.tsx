@@ -2,7 +2,7 @@ import {UserButton} from '@clerk/nextjs'
 import Link from 'next/link'
 import {connection} from 'next/server'
 import SubmitButton from '@/components/SubmitButton'
-import {config} from '@/lib/ai'
+import {config, provider} from '@/lib/ai'
 import {requireUser} from '@/lib/auth'
 import {startExploration} from '@/lib/session/actions'
 import {listSessions} from '@/lib/session/store'
@@ -35,7 +35,7 @@ export default async function Home() {
         />
         <div className="flex items-center gap-4">
           <span className="text-muted flex-1 text-xs">
-            {config.provider} · {config.model}
+            {provider.name} · {config.model}
           </span>
           <SubmitButton>Start exploring</SubmitButton>
         </div>

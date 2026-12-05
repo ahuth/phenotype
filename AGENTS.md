@@ -19,7 +19,8 @@ Technical principles:
 
 - Use AI only to render designs and write prose. Choosing comparisons, learning preferences, mutation,
   crossover and token extraction are conventional code.
-- Keep the model integration replaceable (`src/lib/ai`). Providers implement one `complete()` call.
+- Models run through the local, logged-in Claude Code (`claude -p`). No API keys. Keep the integration
+  replaceable (`src/lib/ai`): a provider implements one `complete()` call.
 - Generated HTML is untrusted: always render it sandboxed (no scripts) and serve it with a restrictive CSP.
 - Tune the selection strategy with `npm run simulate` (synthetic user, no AI cost) before trying it live.
 - Channel YAGNI. Fight for the smallest system that makes the behavior unsurprising.
@@ -34,7 +35,7 @@ Code organization (same conventions as ~/workspace/prism):
 - Data lives in SQLite via Drizzle (`src/db`): Turso in production, `sqlite.db` locally.
   See [src/db/AGENTS.md](src/db/AGENTS.md).
 - Every user is signed in with Clerk. Check ownership at every entry point (`getOwnedSession`).
-- Generation state (in-flight designs, streamed partial HTML) is in memory, so generation assumes
+- Generation state (in-flight designs) is in memory, so generation assumes
   one server process.
 
 <!-- BEGIN:nextjs-agent-rules -->

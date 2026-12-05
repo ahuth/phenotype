@@ -237,14 +237,9 @@ function Candidate({
         )}
         {view.status === 'pending' && (
           <>
-            {view.partial ? (
-              <DesignFrame srcDoc={view.partial} title="Design in progress" />
-            ) : (
-              <div className="bg-panel aspect-[1440/900] animate-pulse" />
-            )}
-            <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white tabular-nums">
-              Designing…{' '}
-              {view.partial ? `${formatTokens(view.partial.length)} chars` : ''}
+            <div className="bg-panel aspect-[1440/900] animate-pulse" />
+            <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white">
+              Designing…
             </div>
           </>
         )}

@@ -15,9 +15,9 @@ npm run dev
 Sign-in uses Clerk. With no Clerk keys, development runs in Clerk's keyless mode. Data is stored in
 SQLite at `DB_FILE_NAME`: `sqlite.db` locally, or Turso with `DB_AUTH_TOKEN`.
 
-With no `ANTHROPIC_API_KEY`, Phenotype uses your logged-in Claude Code (`claude -p`). To use the API
-instead, set `ANTHROPIC_API_KEY` (or run `ant auth login` and set `PHENOTYPE_PROVIDER=anthropic`).
-`PHENOTYPE_MODEL` picks the model (default `claude-opus-5-5`; `claude-sonnet-5-5` is about half the cost).
+Designs are rendered by your logged-in Claude Code (`claude -p`), so usage counts against your Claude
+plan. There's no API key support. `PHENOTYPE_MODEL` picks the model (`claude-sonnet-5-5` in
+`.env.example`; `claude-opus-5-5` is about twice the cost).
 
 ## Using it
 

@@ -1,7 +1,7 @@
 import 'server-only'
 import {nanoid} from 'nanoid'
 import {z} from 'zod'
-import {config, extractHtml, extractJson, getProvider} from '@/lib/ai'
+import {config, extractHtml, extractJson, provider} from '@/lib/ai'
 import {CompletionError, type CompletionUsage} from '@/lib/ai/types'
 import {
   insights,
@@ -38,7 +38,6 @@ import {observeTraits, steering} from '@/lib/traits'
 type Runtime = {
   contentJobs: Map<string, Promise<boolean>>
   inflight: Set<string>
-  partial: Map<string, string>
 }
 
 // In-memory generation state, on globalThis so dev-mode module reloads share it.
@@ -47,12 +46,7 @@ const runtime: Runtime = ((
 ).__phenotypeRuntime ??= {
   contentJobs: new Map(),
   inflight: new Set(),
-  partial: new Map(),
 })
-
-export function partialHtml(designId: string) {
-  return runtime.partial.get(designId)
-}
 
 function usageEvent(
   usage: CompletionUsage,
@@ -84,7 +78,7 @@ export async function createSession(prompt: string): Promise<Session> {
     model: config.model,
     posterior: priorPosterior(),
     prompt,
-    provider: config.provider,
+    provider: provider.name,
     rounds: [],
     usage: [],
     userId,
@@ -124,7 +118,7 @@ async function prepareContent(sessionId: string): Promise<boolean> {
   if (session.content) return true
   if (session.contentError) return false
   try {
-    const {text, usage} = await getProvider(session.provider).complete({
+    const {text, usage} = await provider.complete({
       effort: 'low',
       maxTokens: 8000,
       model: session.model,
@@ -194,11 +188,10 @@ async function generateDesign(sessionId: string, designId: string) {
         design.op.influence ? undefined : steer,
       )
     }
-    const {text, usage} = await getProvider(session.provider).complete({
+    const {text, usage} = await provider.complete({
       effort: config.designEffort,
       maxTokens: 48000,
       model: session.model,
-      onText: (t) => runtime.partial.set(designId, extractHtml(t)),
       prompt,
       system: DESIGN_SYSTEM,
     })
@@ -238,7 +231,6 @@ async function generateDesign(sessionId: string, designId: string) {
     })
   } finally {
     runtime.inflight.delete(designId)
-    runtime.partial.delete(designId)
   }
 }
 
@@ -354,7 +346,7 @@ export async function writeBrief(sessionId: string) {
   if (!html) throw new Error('Design is missing')
   const liked = likedDesigns(session).filter((d) => d.id !== best.id)
   try {
-    const {text, usage} = await getProvider(session.provider).complete({
+    const {text, usage} = await provider.complete({
       effort: 'medium',
       maxTokens: 16000,
       model: session.model,

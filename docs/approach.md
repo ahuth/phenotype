@@ -139,8 +139,7 @@ First measured run (Claude Opus 5.5, medium effort, via `claude -p`):
 That's about $0.35-0.50 per comparison, so a 15-comparison exploration costs roughly $6-7 on Opus.
 Sonnet 5.5 would be about half that, and Haiku 5.5 far less, if the quality holds up.
 
-**Latency is the biggest UX risk**: about 100 seconds per design. With the API provider, designs stream
-into the frame as they're generated (`claude -p` doesn't stream). Phenotype hides most of it by
+**Latency is the biggest UX risk**: about 100 seconds per design. Phenotype hides most of it by
 breeding up to 4 designs in parallel while you compare existing ones. The next levers are a faster model
 for mutations, lower effort and shorter HTML.
 
@@ -166,4 +165,5 @@ for mutations, lower effort and shorter HTML.
 - **Gene vocabulary**: let the model propose new genes from what the user keeps picking.
 - **Multiple screens**: apply the winning direction to a second screen to check it generalizes.
 - **Hosting**: accounts (Clerk) and a database (Turso) are in place. Before hosting, generation needs
-  to survive multiple server instances (it's tracked in memory), and API usage needs a per-user cap.
+  to survive multiple server instances (it's tracked in memory), and it needs a hosted model provider
+  (e.g. Vercel's AI integration) with strict per-user limits, since `claude -p` only works locally.

@@ -8,9 +8,8 @@ import {
 } from '@/lib/ai/types'
 
 /**
- * Uses the locally installed, logged-in Claude Code (`claude -p`) so a personal demo can run on an
- * existing subscription instead of an API key. No streaming; reported cost is Claude Code's
- * API-equivalent estimate.
+ * Uses the locally installed, logged-in Claude Code (`claude -p`), so the prototype runs on an
+ * existing subscription. No streaming; reported cost is Claude Code's API-equivalent estimate.
  */
 export const claudeCliProvider: Provider = {
   name: 'claude-cli',
@@ -95,7 +94,6 @@ export const claudeCliProvider: Provider = {
           )
           return
         }
-        request.onText?.(result.result)
         resolve({text: result.result, usage})
       })
       child.stdin.end(request.prompt)

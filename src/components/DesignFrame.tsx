@@ -8,8 +8,7 @@ const VIEWPORT_HEIGHT = 900
 type Props = {
   /** Render at real size, filling the container, instead of a scaled-down 1440×900 preview. */
   actualSize?: boolean
-  src?: string
-  srcDoc?: string
+  src: string
   title: string
 }
 
@@ -17,7 +16,7 @@ type Props = {
  * Renders untrusted generated HTML in a fully sandboxed iframe (no scripts, opaque origin), scaled
  * down so a 1440px-wide desktop design fits its container.
  */
-export default function DesignFrame({actualSize, src, srcDoc, title}: Props) {
+export default function DesignFrame({actualSize, src, title}: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
 
@@ -38,7 +37,6 @@ export default function DesignFrame({actualSize, src, srcDoc, title}: Props) {
         className="size-full bg-white"
         sandbox=""
         src={src}
-        srcDoc={srcDoc}
         title={title}
       />
     )
@@ -56,7 +54,6 @@ export default function DesignFrame({actualSize, src, srcDoc, title}: Props) {
           loading="lazy"
           sandbox=""
           src={src}
-          srcDoc={srcDoc}
           style={{
             height: VIEWPORT_HEIGHT,
             transform: `scale(${scale})`,

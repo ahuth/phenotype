@@ -21,7 +21,6 @@
     "validate": "npm run format:check && npm run lint && npm run types && npm run test"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
     "@clerk/nextjs": "^7.10.13",
     "@libsql/client": "^0.18.0",
     "clsx": "^2.1.1",
