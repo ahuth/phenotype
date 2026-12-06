@@ -34,9 +34,11 @@ function toSession(row: SessionRow): Session {
 function toState(session: Session): SessionState {
   return {
     brief: session.brief,
+    chosenConceptId: session.chosenConceptId,
+    concepts: session.concepts,
     content: session.content,
     contentError: session.contentError,
-    designs: session.designs,
+    formFactor: session.formFactor,
     posterior: session.posterior,
     rounds: session.rounds,
     usage: session.usage,

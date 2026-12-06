@@ -3,6 +3,8 @@ import {nanoid} from 'nanoid'
 import {z} from 'zod'
 import {config, extractHtml, extractJson, provider} from '@/lib/ai'
 import {CompletionError, type CompletionUsage} from '@/lib/ai/types'
+import type {FormFactor} from '@/lib/form-factors'
+import {loadLibrary} from '@/lib/library'
 import {
   insights,
   observeDisliked,
@@ -14,12 +16,10 @@ import {
 import {
   BRIEF_SYSTEM,
   CONTENT_SYSTEM,
-  DESIGN_SYSTEM,
   briefPrompt,
+  conceptPrompt,
   contentPrompt,
-  crossoverDesignPrompt,
-  freshDesignPrompt,
-  mutateDesignPrompt,
+  designSystem,
 } from '@/lib/prompts'
 import {requireUser} from '@/lib/auth'
 import {
@@ -31,9 +31,15 @@ import {
   updateSession,
   writeDesignHtml,
 } from '@/lib/session/store'
-import type {Choice, Design, Session, UsageEvent} from '@/lib/session/types'
-import {designFeatures, nextRound, rankDesigns} from '@/lib/strategy'
-import {observeTraits, steering} from '@/lib/traits'
+import type {Choice, Concept, Session, UsageEvent} from '@/lib/session/types'
+import {conceptGenomes, nextRound, specimenFeatures} from '@/lib/strategy'
+import {steering} from '@/lib/traits'
+
+/** Concepts per batch. */
+const CONCEPT_COUNT = 3
+
+/** Start making concepts in the background after this many choices, so they're ready at the reveal. */
+export const CONCEPTS_AFTER = 10
 
 type Runtime = {
   contentJobs: Map<string, Promise<boolean>>
@@ -51,7 +57,7 @@ const runtime: Runtime = ((
 function usageEvent(
   usage: CompletionUsage,
   purpose: UsageEvent['purpose'],
-  extra: {designId?: string; error?: string; round?: number},
+  extra: {designId?: string; error?: string},
 ): UsageEvent {
   const event: UsageEvent = {
     at: new Date().toISOString(),
@@ -68,12 +74,22 @@ export async function getOwnedSession(id: string) {
   return loadOwnedSession(id, await requireUser())
 }
 
-export async function createSession(prompt: string): Promise<Session> {
+export async function createSession(
+  prompt: string,
+  formFactor: FormFactor,
+): Promise<Session> {
   const userId = await requireUser()
+  const {specimens} = await loadLibrary(formFactor)
+  if (specimens.length < 2) {
+    throw new Error(
+      `There's no ${formFactor} library yet. Run: npm run library:build -- ${formFactor}`,
+    )
+  }
   await deleteStaleSessions(userId)
   const session: Session = {
+    concepts: [],
     createdAt: new Date().toISOString(),
-    designs: [],
+    formFactor,
     id: nanoid(12),
     model: config.model,
     posterior: priorPosterior(),
@@ -83,13 +99,9 @@ export async function createSession(prompt: string): Promise<Session> {
     usage: [],
     userId,
   }
-  nextRound(session)
+  nextRound(session, specimens)
   await insertSession(session)
-  console.log({
-    action: 'session.create',
-    status: 'ok',
-    sessionId: session.id,
-  })
+  console.log({action: 'session.create', status: 'ok', sessionId: session.id})
   return session
 }
 
@@ -122,136 +134,115 @@ async function prepareContent(sessionId: string): Promise<boolean> {
       effort: 'low',
       maxTokens: 8000,
       model: session.model,
-      prompt: contentPrompt(session.prompt),
+      prompt: contentPrompt(session.prompt, session.formFactor),
       system: CONTENT_SYSTEM,
     })
     const content = ContentSchema.parse(extractJson(text))
     await updateSession(sessionId, (s) => {
       s.content = content
-      s.usage.push(usageEvent(usage, 'content', {round: 0}))
+      s.usage.push(usageEvent(usage, 'content', {}))
     })
     return true
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     await updateSession(sessionId, (s) => {
       s.contentError = message
-      if (error instanceof CompletionError) {
-        s.usage.push(
-          usageEvent(error.usage, 'content', {error: message, round: 0}),
-        )
-      }
+      if (error instanceof CompletionError)
+        s.usage.push(usageEvent(error.usage, 'content', {error: message}))
     })
     return false
   }
 }
 
-async function generateDesign(sessionId: string, designId: string) {
-  if (runtime.inflight.has(designId)) return
-  runtime.inflight.add(designId)
-  const session = await loadSession(sessionId)
-  const design = session?.designs.find((d) => d.id === designId)
+async function generateConcept(sessionId: string, conceptId: string) {
+  if (runtime.inflight.has(conceptId)) return
+  runtime.inflight.add(conceptId)
   try {
-    if (!session?.content || !design) throw new Error('Session is not ready')
-    const parent = async (id: string) => {
-      const html = await readDesignHtml(sessionId, id)
-      const genome = session.designs.find((d) => d.id === id)?.genome
-      if (!html || !genome) throw new Error('Parent design is missing')
-      return {genome, html}
-    }
-    // Steer new designs toward the traits the person keeps choosing.
-    const steer = steering(traitInsights(session.posterior))
-    let prompt: string
-    if (design.op.kind === 'mutate') {
-      const p = await parent(design.op.parentId)
-      prompt = mutateDesignPrompt(
-        session.content,
-        p.html,
-        p.genome,
-        design.genome,
-        steer,
-      )
-    } else if (design.op.kind === 'crossover') {
-      const [a, b] = await Promise.all(design.op.parentIds.map(parent))
-      prompt = crossoverDesignPrompt(
-        session.content,
-        a,
-        b,
-        design.genome,
-        steer,
-      )
-    } else {
-      prompt = freshDesignPrompt(
-        session.content,
-        design.genome,
-        // Novel designs deliberately ignore what's been learned.
-        design.op.influence,
-        design.op.influence ? undefined : steer,
-      )
-    }
+    const session = await loadSession(sessionId)
+    const concept = session?.concepts.find((c) => c.id === conceptId)
+    if (!session?.content || !concept) throw new Error('Session is not ready')
     const {text, usage} = await provider.complete({
       effort: config.designEffort,
-      maxTokens: 48000,
+      maxTokens: 32000,
       model: session.model,
-      prompt,
-      system: DESIGN_SYSTEM,
+      prompt: conceptPrompt(
+        session.content,
+        concept.genome,
+        steering(traitInsights(session.posterior)),
+        insights(session.posterior),
+      ),
+      system: designSystem(session.formFactor),
     })
     const html = extractHtml(text)
     if (!/<\/html>/i.test(html))
       throw new CompletionError('Response was not an HTML document', usage)
-    await writeDesignHtml(sessionId, designId, html)
+    await writeDesignHtml(sessionId, conceptId, html)
     await updateSession(sessionId, (s) => {
-      const d = s.designs.find((x) => x.id === designId)!
-      d.status = 'ready'
-      d.traits = observeTraits(html)
-      s.usage.push(usageEvent(usage, 'design', {designId, round: d.round}))
+      const c = s.concepts.find((x) => x.id === conceptId)!
+      c.status = 'ready'
+      s.usage.push(usageEvent(usage, 'concept', {designId: conceptId}))
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     await updateSession(sessionId, (s) => {
-      const d = s.designs.find((x) => x.id === designId)
-      if (d) {
-        d.status = 'error'
-        d.error = message
+      const c = s.concepts.find((x) => x.id === conceptId)
+      if (c) {
+        c.status = 'error'
+        c.error = message
       }
       if (error instanceof CompletionError) {
         s.usage.push(
-          usageEvent(error.usage, 'design', {
-            designId,
+          usageEvent(error.usage, 'concept', {
+            designId: conceptId,
             error: message,
-            round: d?.round,
           }),
         )
       }
     }).catch(() => {})
     console.log({
-      action: 'design.generate',
+      action: 'concept.generate',
       status: 'error',
       error: message,
-      designId,
+      conceptId,
     })
   } finally {
-    runtime.inflight.delete(designId)
+    runtime.inflight.delete(conceptId)
   }
 }
 
-/** Generate everything that's pending. Safe to call repeatedly; resumes work after a restart. */
+/** Prepare content and generate pending concepts. Safe to call repeatedly; resumes after a restart. */
 export async function runPending(sessionId: string) {
   if (!(await ensureContent(sessionId))) return
   const session = await loadSession(sessionId)
   if (!session) return
-  const pending = session.designs.filter(
-    (d) => d.status === 'pending' && !runtime.inflight.has(d.id),
+  const pending = session.concepts.filter(
+    (c) => c.status === 'pending' && !runtime.inflight.has(c.id),
   )
-  await Promise.all(pending.map((d) => generateDesign(sessionId, d.id)))
+  await Promise.all(pending.map((c) => generateConcept(sessionId, c.id)))
 }
 
 /** True if something is pending that no one is working on (e.g. after a server restart). */
 export function hasStalledWork(session: Session) {
   if (runtime.contentJobs.has(session.id)) return false
   if (!session.content && !session.contentError) return true
-  return session.designs.some(
-    (d) => d.status === 'pending' && !runtime.inflight.has(d.id),
+  return session.concepts.some(
+    (c) => c.status === 'pending' && !runtime.inflight.has(c.id),
   )
+}
+
+function addConcepts(session: Session) {
+  const batch = (session.concepts.at(-1)?.batch ?? -1) + 1
+  for (const genome of conceptGenomes(session.posterior, CONCEPT_COUNT)) {
+    session.concepts.push({
+      batch,
+      createdAt: new Date().toISOString(),
+      genome,
+      id: nanoid(10),
+      status: 'pending',
+    })
+  }
+  delete session.chosenConceptId
+  delete session.brief
 }
 
 export async function choose(
@@ -259,56 +250,80 @@ export async function choose(
   roundIndex: number,
   choice: Choice,
 ) {
+  const current = await loadSession(sessionId)
+  if (!current) throw new Error('Session not found')
+  const {specimens} = await loadLibrary(current.formFactor)
+  const byId = new Map(specimens.map((s) => [s.id, s]))
   return updateSession(sessionId, (session) => {
     const round = session.rounds[roundIndex]
     if (!round || round.choice || roundIndex !== session.rounds.length - 1) {
       throw new Error('This round is no longer open')
     }
-    const a = session.designs.find((d) => d.id === round.aId)!
-    const b = session.designs.find((d) => d.id === round.bId)!
-    if (a.status !== 'ready' || b.status !== 'ready')
-      throw new Error('Designs are not ready')
+    const a = byId.get(round.aId)
+    const b = byId.get(round.bId)
+    if (!a || !b) throw new Error('A specimen is missing from the library')
     if (choice.kind === 'pick') {
       const [winner, loser] = choice.winnerId === a.id ? [a, b] : [b, a]
       if (winner.id !== choice.winnerId) throw new Error('Unknown design')
       session.posterior = observePreference(
         session.posterior,
-        designFeatures(winner),
-        designFeatures(loser),
+        specimenFeatures(winner),
+        specimenFeatures(loser),
       )
     } else if (choice.kind === 'both') {
       session.posterior = observeLiked(
-        observeLiked(session.posterior, designFeatures(a)),
-        designFeatures(b),
+        observeLiked(session.posterior, specimenFeatures(a)),
+        specimenFeatures(b),
       )
     } else {
       session.posterior = observeDisliked(
-        observeDisliked(session.posterior, designFeatures(a)),
-        designFeatures(b),
+        observeDisliked(session.posterior, specimenFeatures(a)),
+        specimenFeatures(b),
       )
     }
     round.choice = choice
     round.decidedAt = new Date().toISOString()
-    nextRound(session)
+    const decided = session.rounds.length
+    if (decided === CONCEPTS_AFTER && session.concepts.length === 0)
+      addConcepts(session)
+    nextRound(session, specimens)
     console.log({
       action: 'session.choose',
       status: 'ok',
       sessionId,
       round: roundIndex,
       choice: choice.kind,
-      strategy: round.strategy,
     })
     return session
   })
 }
 
+/** Make a new batch of concepts from everything learned so far. */
+export async function makeConcepts(sessionId: string) {
+  return updateSession(sessionId, (session) => {
+    if (!session.rounds.some((r) => r.choice))
+      throw new Error('Make a few choices first')
+    if (session.concepts.some((c) => c.status === 'pending'))
+      throw new Error('Concepts are already being made')
+    addConcepts(session)
+    return session
+  })
+}
+
+/** Make concepts if there are none yet (the person went to the reveal early). */
+export async function ensureConcepts(session: Session) {
+  if (session.concepts.length || !session.rounds.some((r) => r.choice))
+    return session
+  return makeConcepts(session.id)
+}
+
 export async function retry(sessionId: string) {
   return updateSession(sessionId, (session) => {
     delete session.contentError
-    for (const d of session.designs) {
-      if (d.status === 'error') {
-        d.status = 'pending'
-        delete d.error
+    for (const c of session.concepts) {
+      if (c.status === 'error') {
+        c.status = 'pending'
+        delete c.error
       }
     }
     return session
@@ -321,12 +336,30 @@ export async function rate(sessionId: string, rating: number) {
   })
 }
 
-export function champion(session: Session): Design | undefined {
-  return rankDesigns(session)[0]
+export async function chooseConcept(sessionId: string, conceptId: string) {
+  await updateSession(sessionId, (session) => {
+    const concept = session.concepts.find((c) => c.id === conceptId)
+    if (concept?.status !== 'ready') throw new Error('Concept is not ready')
+    session.chosenConceptId = conceptId
+    delete session.brief
+  })
 }
 
-/** Designs the user picked or liked along the way: the emergent mood board. */
-export function likedDesigns(session: Session): Design[] {
+export function latestConcepts(session: Session): Concept[] {
+  const batch = session.concepts.at(-1)?.batch
+  return session.concepts.filter((c) => c.batch === batch)
+}
+
+/** The chosen concept, or the first ready one of the latest batch. */
+export function currentConcept(session: Session): Concept | undefined {
+  return (
+    session.concepts.find((c) => c.id === session.chosenConceptId) ??
+    latestConcepts(session).find((c) => c.status === 'ready')
+  )
+}
+
+/** Specimens the person picked or liked along the way. */
+export function likedSpecimenIds(session: Session): Set<string> {
   const ids = new Set<string>()
   for (const r of session.rounds) {
     if (r.choice?.kind === 'pick') ids.add(r.choice.winnerId)
@@ -335,16 +368,15 @@ export function likedDesigns(session: Session): Design[] {
       ids.add(r.bId)
     }
   }
-  return session.designs.filter((d) => ids.has(d.id))
+  return ids
 }
 
 export async function writeBrief(sessionId: string) {
   const session = await loadSession(sessionId)
-  const best = session && champion(session)
-  if (!session || !best) throw new Error('Nothing to summarize yet')
-  const html = await readDesignHtml(sessionId, best.id)
-  if (!html) throw new Error('Design is missing')
-  const liked = likedDesigns(session).filter((d) => d.id !== best.id)
+  const concept = session && currentConcept(session)
+  if (!session || !concept) throw new Error('No concept to summarize yet')
+  const html = await readDesignHtml(sessionId, concept.id)
+  if (!html) throw new Error('Concept is missing')
   try {
     const {text, usage} = await provider.complete({
       effort: 'medium',
@@ -354,7 +386,7 @@ export async function writeBrief(sessionId: string) {
         session.prompt,
         html,
         insights(session.posterior),
-        liked.map((d) => d.genome),
+        steering(traitInsights(session.posterior)),
       ),
       system: BRIEF_SYSTEM,
     })

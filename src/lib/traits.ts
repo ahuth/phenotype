@@ -67,10 +67,6 @@ export function traitLabel(feature: string): string {
   return MEASURED_LABELS[feature] ?? feature
 }
 
-export function isTrait(feature: string) {
-  return feature.startsWith('trait:') || feature.startsWith('measured:')
-}
-
 /** All observed traits of a rendered design. */
 export function observeTraits(html: string): string[] {
   return [...measure(html), ...reported(html)]

@@ -10,16 +10,15 @@ import {
   type ReactNode,
 } from 'react'
 import DesignFrame from '@/components/DesignFrame'
-import {retryFailed, submitChoice} from '@/lib/session/actions'
-import type {ArenaState, DesignView, TraitView} from '@/lib/session/view'
-import {formatTokens, formatUsd} from '@/lib/usage'
+import type {FormFactor} from '@/lib/form-factors'
+import {submitChoice} from '@/lib/session/actions'
+import type {ArenaState, TraitView} from '@/lib/session/view'
+import {formatUsd} from '@/lib/usage'
 import {paths} from '@/paths'
 
 type Props = {initial: ArenaState; prompt: string}
 
 type Side = 'left' | 'right'
-
-const POLL_MS = 1500
 
 export default function Arena({initial, prompt}: Props) {
   const [state, setState] = useState(initial)
@@ -27,28 +26,17 @@ export default function Arena({initial, prompt}: Props) {
   const [focus, setFocus] = useState<Side>()
   const [notes, setNotes] = useState(false)
   const [pending, startTransition] = useTransition()
-  const {round} = state
-  const ready = round.left.status === 'ready' && round.right.status === 'ready'
-  const canChoose = ready && !pending
-
-  useEffect(() => {
-    if (!state.working) return
-    const timer = setInterval(async () => {
-      const response = await fetch(paths.sessionState(state.sessionId), {
-        cache: 'no-store',
-      })
-      if (response.ok) setState(await response.json())
-    }, POLL_MS)
-    return () => clearInterval(timer)
-  }, [state.sessionId, state.working])
+  const {formFactor, round} = state
+  const canChoose = !!round && !pending
+  const suggestReveal = state.decided >= state.conceptsAfter
 
   const decide = useCallback(
-    (choice: 'left' | 'right' | 'both' | 'neither') => {
-      if (!canChoose) return
+    (choice: Side | 'both' | 'neither') => {
+      if (!round || pending) return
       const payload =
         choice === 'both' || choice === 'neither'
           ? {kind: choice}
-          : {kind: 'pick', winnerId: round[choice].id}
+          : {kind: 'pick', winnerId: round[choice]}
       setFocus(undefined)
       startTransition(async () => {
         const result = await submitChoice(state.sessionId, round.index, payload)
@@ -59,13 +47,8 @@ export default function Arena({initial, prompt}: Props) {
         }
       })
     },
-    [canChoose, round, state.sessionId],
+    [pending, round, state.sessionId],
   )
-
-  const retry = () =>
-    startTransition(async () => {
-      setState(await retryFailed(state.sessionId))
-    })
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -100,7 +83,9 @@ export default function Arena({initial, prompt}: Props) {
         <p className="text-muted min-w-0 flex-1 truncate" title={prompt}>
           {prompt}
         </p>
-        <span className="text-muted tabular-nums">Round {round.index + 1}</span>
+        <span className="text-muted tabular-nums">
+          {state.decided} {state.decided === 1 ? 'choice' : 'choices'}
+        </span>
         <button
           className="border-border text-muted hover:text-foreground rounded-md border px-2.5 py-1 tabular-nums"
           onClick={() => setNotes((n) => !n)}
@@ -112,62 +97,86 @@ export default function Arena({initial, prompt}: Props) {
         <Link
           aria-disabled={state.decided === 0}
           className={clsx(
-            'bg-foreground text-background rounded-md px-3 py-1 font-medium',
+            'rounded-md px-3 py-1 font-medium',
+            suggestReveal
+              ? 'bg-accent text-background'
+              : 'bg-foreground text-background',
             state.decided === 0 && 'pointer-events-none opacity-40',
           )}
           href={paths.result(state.sessionId)}
+          title="See what your choices revealed, and design concepts for your product"
         >
-          I like where this is going
+          Reveal my taste
         </Link>
       </header>
 
-      {state.contentError && (
-        <Banner onRetry={retry}>
-          Couldn't prepare the screen content: {state.contentError}
-        </Banner>
+      {error && (
+        <div className="border-border bg-panel border-b px-5 py-2 text-sm">
+          {error}
+        </div>
       )}
-      {error && <Banner>{error}</Banner>}
 
       <main className="flex flex-1 flex-col gap-4 p-5">
-        <div className="grid grid-cols-2 gap-5">
-          {(['left', 'right'] as const).map((side) => (
-            <Candidate
-              disabled={!canChoose}
-              hotkey={side === 'left' ? '←' : '→'}
-              key={side}
-              onChoose={() => decide(side)}
-              onExpand={() => setFocus(side)}
-              onRetry={retry}
-              sessionId={state.sessionId}
-              view={round[side]}
-            />
-          ))}
-        </div>
-        <div className="text-muted flex items-center justify-center gap-2">
-          <button
-            className="border-border hover:text-foreground rounded-md border px-3 py-1.5 disabled:opacity-40"
-            disabled={!canChoose}
-            onClick={() => decide('both')}
-            type="button"
-          >
-            Both are good <Kbd>B</Kbd>
-          </button>
-          <button
-            className="border-border hover:text-foreground rounded-md border px-3 py-1.5 disabled:opacity-40"
-            disabled={!canChoose}
-            onClick={() => decide('neither')}
-            type="button"
-          >
-            Neither <Kbd>N</Kbd>
-          </button>
-          <span className="ml-3 text-xs">
-            <Kbd>F</Kbd> full size, <Kbd>Space</Kbd> to flip
-          </span>
-        </div>
+        <p className="text-muted text-center">
+          Which do you prefer? Go with your gut; it's about the look, not the
+          content.
+          {suggestReveal &&
+            ' Concepts for your product are being made: reveal your taste whenever you like.'}
+        </p>
+        {round ? (
+          <>
+            <div
+              className={clsx(
+                'grid grid-cols-2 gap-5',
+                formFactor === 'mobile' && 'mx-auto w-full max-w-3xl',
+              )}
+            >
+              {(['left', 'right'] as const).map((side) => (
+                <Candidate
+                  disabled={!canChoose}
+                  formFactor={formFactor}
+                  hotkey={side === 'left' ? '←' : '→'}
+                  key={round[side]}
+                  onChoose={() => decide(side)}
+                  onExpand={() => setFocus(side)}
+                  specimenId={round[side]}
+                />
+              ))}
+            </div>
+            <div className="text-muted flex items-center justify-center gap-2">
+              <button
+                className="border-border hover:text-foreground rounded-md border px-3 py-1.5 disabled:opacity-40"
+                disabled={!canChoose}
+                onClick={() => decide('both')}
+                type="button"
+              >
+                Both are good <Kbd>B</Kbd>
+              </button>
+              <button
+                className="border-border hover:text-foreground rounded-md border px-3 py-1.5 disabled:opacity-40"
+                disabled={!canChoose}
+                onClick={() => decide('neither')}
+                type="button"
+              >
+                Neither <Kbd>N</Kbd>
+              </button>
+              <span className="ml-3 text-xs">
+                <Kbd>F</Kbd> full size, <Kbd>Space</Kbd> to flip
+              </span>
+            </div>
+          </>
+        ) : (
+          <p className="py-20 text-center">
+            You've compared everything in the library.{' '}
+            <Link className="underline" href={paths.result(state.sessionId)}>
+              Reveal your taste
+            </Link>
+          </p>
+        )}
         {notes && <LabNotes state={state} />}
       </main>
 
-      {focus && (
+      {focus && round && (
         <div className="bg-background fixed inset-0 z-10 flex flex-col">
           <div className="border-border flex items-center gap-3 border-b px-5 py-2.5">
             <span className="font-medium">
@@ -186,7 +195,12 @@ export default function Arena({initial, prompt}: Props) {
             </button>
           </div>
           <div className="flex-1">
-            <FocusFrame sessionId={state.sessionId} view={round[focus]} />
+            <DesignFrame
+              actualSize
+              formFactor={formFactor}
+              src={paths.specimen(formFactor, round[focus])}
+              title="Design"
+            />
           </div>
         </div>
       )}
@@ -194,63 +208,36 @@ export default function Arena({initial, prompt}: Props) {
   )
 }
 
-function FocusFrame({sessionId, view}: {sessionId: string; view: DesignView}) {
-  if (view.status !== 'ready')
-    return <p className="text-muted p-6">Still designing…</p>
-  return (
-    <DesignFrame
-      actualSize
-      src={paths.design(sessionId, view.id)}
-      title="Design"
-    />
-  )
-}
-
 type CandidateProps = {
   disabled: boolean
+  formFactor: FormFactor
   hotkey: string
   onChoose: () => void
   onExpand: () => void
-  onRetry: () => void
-  sessionId: string
-  view: DesignView
+  specimenId: string
 }
 
 function Candidate({
   disabled,
+  formFactor,
   hotkey,
   onChoose,
   onExpand,
-  onRetry,
-  sessionId,
-  view,
+  specimenId,
 }: CandidateProps) {
   return (
-    <section className="flex flex-col gap-3">
-      <div className="border-border relative overflow-hidden rounded-lg border shadow-sm">
-        {view.status === 'ready' && (
-          <DesignFrame
-            key={view.id}
-            src={paths.design(sessionId, view.id)}
-            title="Design"
-          />
-        )}
-        {view.status === 'pending' && (
-          <>
-            <div className="bg-panel aspect-[1440/900] animate-pulse" />
-            <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white">
-              Designing…
-            </div>
-          </>
-        )}
-        {view.status === 'error' && (
-          <div className="bg-panel flex aspect-[1440/900] flex-col items-center justify-center gap-3 p-6 text-center">
-            <p className="text-muted">This design failed: {view.error}</p>
-            <button className="underline" onClick={onRetry} type="button">
-              Try again
-            </button>
-          </div>
-        )}
+    <section
+      className={clsx(
+        'flex flex-col gap-3',
+        formFactor === 'mobile' && 'mx-auto w-full max-w-[340px]',
+      )}
+    >
+      <div className="border-border overflow-hidden rounded-lg border shadow-sm">
+        <DesignFrame
+          formFactor={formFactor}
+          src={paths.specimen(formFactor, specimenId)}
+          title="Design"
+        />
       </div>
       <div className="flex gap-2">
         <button
@@ -262,8 +249,7 @@ function Candidate({
           Prefer this <Kbd inverted>{hotkey}</Kbd>
         </button>
         <button
-          className="border-border text-muted hover:text-foreground rounded-lg border px-3 disabled:opacity-30"
-          disabled={view.status !== 'ready'}
+          className="border-border text-muted hover:text-foreground rounded-lg border px-3"
           onClick={onExpand}
           title="View at full size"
           type="button"
@@ -276,26 +262,15 @@ function Candidate({
 }
 
 function LabNotes({state}: {state: ArenaState}) {
-  const {cost, round} = state
   return (
     <section className="border-border bg-panel grid grid-cols-3 gap-6 rounded-lg border p-5">
       <div className="flex flex-col gap-2">
         <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
           This round
         </h2>
-        <p>
-          <span className="font-medium">{round.strategy}.</span>{' '}
-          {round.rationale}
-        </p>
+        <p>{state.round?.rationale}</p>
         <p className="text-muted text-xs">
-          Differs in:{' '}
-          {state.differing.join(', ') || 'nothing encoded (same genes)'}
-        </p>
-        <p className="text-muted text-xs">
-          Pool: {state.population.active} designs ready
-          {state.population.breeding > 0 &&
-            `, ${state.population.breeding} being made`}
-          .
+          Differs in: {state.differing.join(', ') || '—'}
         </p>
       </div>
       <div className="flex flex-col gap-2">
@@ -330,55 +305,16 @@ function LabNotes({state}: {state: ArenaState}) {
         <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
           Cost
         </h2>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 tabular-nums">
-          <dt className="text-muted">Total</dt>
-          <dd>{formatUsd(cost.totalUsd)}</dd>
-          <dt className="text-muted">Per comparison</dt>
-          <dd>{formatUsd(cost.costPerComparisonUsd)}</dd>
-          <dt className="text-muted">This round</dt>
-          <dd>{formatUsd(cost.currentRoundUsd)}</dd>
-          <dt className="text-muted">Model calls</dt>
-          <dd>
-            {cost.calls}
-            {cost.failedCalls > 0 && ` (${cost.failedCalls} failed)`}
-          </dd>
-          <dt className="text-muted">Tokens in / out</dt>
-          <dd>
-            {formatTokens(cost.inputTokens)} / {formatTokens(cost.outputTokens)}
-          </dd>
-          <dt className="text-muted">Avg design time</dt>
-          <dd>
-            {cost.avgDesignLatencyMs === null
-              ? '—'
-              : `${Math.round(cost.avgDesignLatencyMs / 1000)}s`}
-          </dd>
-        </dl>
-        {!cost.priced && (
-          <p className="text-muted text-xs">
-            Some calls used a model without a known price.
-          </p>
-        )}
+        <p className="text-muted">
+          Comparisons are free: every design here comes from a pre-built
+          library. The cost is writing your product's content and its concepts.
+        </p>
+        <p className="tabular-nums">
+          {formatUsd(state.cost.totalUsd)} so far, {state.cost.calls} model{' '}
+          {state.cost.calls === 1 ? 'call' : 'calls'}
+        </p>
       </div>
     </section>
-  )
-}
-
-function Banner({
-  children,
-  onRetry,
-}: {
-  children: ReactNode
-  onRetry?: () => void
-}) {
-  return (
-    <div className="border-border bg-panel flex items-center gap-3 border-b px-5 py-2 text-sm">
-      <span className="flex-1">{children}</span>
-      {onRetry && (
-        <button className="underline" onClick={onRetry} type="button">
-          Retry
-        </button>
-      )}
-    </div>
   )
 }
 

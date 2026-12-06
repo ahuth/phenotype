@@ -1,7 +1,9 @@
 # Phenotype
 
 Phenotype is design through selection: the user describes what they're designing, then repeatedly picks
-which of two rendered designs they prefer. The system learns their taste and decides what to show next.
+which of two designs they prefer. The choices reveal their taste; the system then designs concepts for
+their product in that taste. Comparisons come from a pre-built specimen library (`library/`), so they
+are instant and free; only concepts are generated per session.
 See [docs/approach.md](docs/approach.md) for the concept, the algorithm and open questions.
 
 Product principles:
@@ -35,7 +37,7 @@ Code organization (same conventions as ~/workspace/prism):
 - Data lives in SQLite via Drizzle (`src/db`): Turso in production, `sqlite.db` locally.
   See [src/db/AGENTS.md](src/db/AGENTS.md).
 - Every user is signed in with Clerk. Check ownership at every entry point (`getOwnedSession`).
-- Generation state (in-flight designs) is in memory, so generation assumes
+- Generation state (in-flight concepts) is in memory, so generation assumes
   one server process.
 
 <!-- BEGIN:nextjs-agent-rules -->

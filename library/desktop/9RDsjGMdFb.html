@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier · Studio overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400,100&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#f8f3e9;--sheet:#fffcf5;--oat:#efe5d0;--sage:#e6e5cf;--ink:#2e2418;--mute:#6f614e;--line:#d9ccb2;
+ --clay:#b4532f;--ochre:#dca43a;--olive:#66702f;--brown:#7a5235;
+ --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--gut:64px;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:14px/1.4 var(--sans);color:var(--ink);background:var(--paper);display:grid;grid-template-rows:68px 152px 138px 312px 230px}
+header,section{padding:0 var(--gut);border-bottom:2px solid var(--ink);background-image:var(--grain);min-height:0;position:relative}
+h1,h2,.num,.logo{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500}
+h2{font-size:23px;letter-spacing:-.01em}
+header{display:flex;align-items:center;background-color:var(--sheet)}
+.logo{font-size:27px;display:flex;align-items:center;gap:10px;width:220px}
+nav{display:flex;gap:6px;font-weight:500}
+nav a{padding:7px 15px;border:2px solid transparent;color:var(--mute)}
+nav a.on{color:var(--ink);font-weight:700;border-color:var(--ink);background:var(--oat);box-shadow:3px 3px 0 var(--ink)}
+.user{margin-left:auto;display:flex;align-items:center;gap:12px;line-height:1.25}
+.user small{display:block;color:var(--mute);font-size:12px}
+.av{width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--ink);font-weight:700;font-size:12px;background:var(--ochre);flex:none}
+.hero{background-color:var(--paper);display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+h1{font-size:54px;line-height:1.05;letter-spacing:-.025em}
+.hero p{margin-top:8px;font-size:16px;color:var(--mute)}
+.hero>svg{position:absolute;left:660px;bottom:0}
+.actions{display:flex;gap:18px}
+.btn{display:flex;align-items:center;gap:9px;font:700 15px var(--sans);padding:13px 22px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.main{background-color:var(--clay);color:#fffaf0}
+.stats{background-color:var(--oat);display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:center}
+.stat{height:96px;background:var(--sheet);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:12px 20px 0 30px;position:relative}
+.stat i{position:absolute;left:0;top:0;bottom:0;width:11px;border-right:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--c) 0 4px,transparent 4px 6px),var(--c)}
+.stat h3{font-size:13px;font-weight:600;color:var(--mute)}
+.num{font-size:36px;line-height:1.2;letter-spacing:-.02em;display:inline-block;margin-right:10px}
+.stat span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.projects{background-color:var(--paper);padding-top:18px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.link{font-weight:700;color:var(--clay);border-bottom:2px solid currentColor}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--sheet);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--line)}
+th,td{text-align:left;padding:0 18px;white-space:nowrap}
+th{height:32px;font-size:12px;font-weight:700;background:var(--oat);border-bottom:2px solid var(--ink)}
+td{height:41px;border-top:1px solid var(--line);color:var(--mute)}
+td:first-child{font:500 16.5px var(--serif);color:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar{width:130px;height:12px;border:2px solid var(--ink);background:var(--paper)}
+.bar b{display:block;height:100%;background:repeating-linear-gradient(135deg,#0000 0 4px,#fff4 4px 7px),var(--c)}
+.tag{display:inline-block;padding:2px 10px;font-size:12px;font-weight:700;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.ok{background:#d5dba8}.risk{background:#eeb49b}.new{background:var(--sheet)}.rev{background:#f4d58b}
+.bottom{border:0;background-color:var(--sage);display:grid;grid-template-columns:1fr 1.15fr;gap:72px;padding-top:20px}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);height:140px;align-items:end;border-bottom:2px solid var(--ink);position:relative;margin-top:6px}
+.col{justify-self:center;width:54px;height:calc(var(--v)*2.9px);border:2px solid var(--ink);border-bottom:0;background:var(--grain),var(--olive);box-shadow:5px 0 0 var(--ink);position:relative}
+.col b{position:absolute;top:-21px;width:100%;text-align:center;font-size:13px;background:var(--sage)}
+.plan{position:absolute;left:0;right:0;bottom:116px;border-top:2px dashed var(--clay)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-weight:600;font-size:12px;margin-top:5px}
+.key{font-size:12.5px;color:var(--mute)}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:16px;height:55px;border-top:1px solid #bfbd9c}
+li time{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+li em{display:block;font:italic 14px var(--serif);color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30"><path fill="#b4532f" stroke="#2e2418" stroke-width="2" d="M3 28V15a12 12 0 0 1 24 0v13z"/><path fill="#dca43a" stroke="#2e2418" stroke-width="2" d="M10 28V17a5 5 0 0 1 10 0v11z"/></svg>Atelier</div>
+ <nav><a class="on">Overview</a><a>Projects</a><a>Clients</a><a>Invoices</a><a>Reports</a><a>Settings</a></nav>
+ <div class="user"><div style="text-align:right"><strong>Maya Okafor</strong><small>Studio lead</small></div><div class="av">MO</div></div>
+</header>
+
+<section class="hero">
+ <svg width="260" height="130" viewBox="0 0 260 130" fill="none" stroke="#2e2418" stroke-width="2">
+  <path fill="#dca43a" d="M30 130a70 70 0 0 1 140 0z"/><path fill="#b4532f" d="M55 130a45 45 0 0 1 90 0z"/><path fill="#f8f3e9" d="M80 130a20 20 0 0 1 40 0z"/>
+  <path fill="#66702f" d="M170 130V72a30 30 0 0 1 60 0v58z"/><path d="M200 130V68M200 94l-17-16M200 108l17-17M100 42V24M52 62L39 49M148 62l13-13"/>
+ </svg>
+ <div><h1>Good morning, Maya</h1><p>Tuesday, March 11 · <strong style="color:var(--clay)">3 deadlines this week</strong></p></div>
+ <div class="actions">
+  <button class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 11V2M4.5 5L8 1.5 11.500 5M2 10v4h12v-4"/></svg>Export report</button>
+  <button class="btn main"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.500"><path d="M8 2v12M2 8h12"/></svg>New project</button>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat" style="--c:var(--clay)"><i></i><h3>Active projects</h3><div class="num">12</div><span>+2 this month</span></div>
+ <div class="stat" style="--c:var(--olive)"><i></i><h3>Hours logged this week</h3><div class="num">164.5</div><span>of 200 planned</span></div>
+ <div class="stat" style="--c:var(--ochre)"><i></i><h3>Outstanding invoices</h3><div class="num">$48,250</div><span>across 6 clients</span></div>
+ <div class="stat" style="--c:var(--brown)"><i></i><h3>On-time delivery</h3><div class="num">94%</div><span>last 90 days</span></div>
+</section>
+
+<section class="projects">
+ <div class="head"><h2>Projects</h2><a class="link">View all projects →</a></div>
+ <table>
+  <colgroup><col style="width:21%"><col style="width:20%"><col style="width:15%"><col style="width:10%"><col style="width:20%"><col style="width:14%"></colgroup>
+  <tr><th>Project</th><th>Client</th><th>Lead</th><th>Due</th><th>Progress</th><th>Status</th></tr>
+  <tr><td>Harbor Line rebrand</td><td>Harbor Line Ferries</td><td>Jonas Weber</td><td>Mar 14</td><td><div class="prog"><div class="bar"><b style="width:82%;--c:var(--olive)"></b></div>82%</div></td><td><span class="tag ok">On track</span></td></tr>
+  <tr><td>Fieldwork app v2</td><td>Fieldwork Co-op</td><td>Priya Raman</td><td>Mar 21</td><td><div class="prog"><div class="bar"><b style="width:46%;--c:var(--clay)"></b></div>46%</div></td><td><span class="tag risk">At risk</span></td></tr>
+  <tr><td>Annual report 2025</td><td>Lumen Foundation</td><td>Maya Okafor</td><td>Mar 28</td><td><div class="prog"><div class="bar"><b style="width:63%;--c:var(--olive)"></b></div>63%</div></td><td><span class="tag ok">On track</span></td></tr>
+  <tr><td>Menu &amp; signage</td><td>Tavola Kitchen</td><td>Sam Ortiz</td><td>Apr 2</td><td><div class="prog"><div class="bar"><b style="width:18%;--c:var(--brown)"></b></div>18%</div></td><td><span class="tag new">Not started</span></td></tr>
+  <tr><td>Investor deck</td><td>Northbeam Energy</td><td>Jonas Weber</td><td>Apr 9</td><td><div class="prog"><div class="bar"><b style="width:71%;--c:var(--ochre)"></b></div>71%</div></td><td><span class="tag rev">In review</span></td></tr>
+ </table>
+</section>
+
+<section class="bottom">
+ <div>
+  <div class="head"><h2>Weekly hours</h2><span class="key"><b style="color:var(--clay)">- - -</b> 40 h daily plan</span></div>
+  <div class="chart"><div class="plan"></div>
+   <div class="col" style="--v:31"><b>31</b></div><div class="col" style="--v:36"><b>36</b></div><div class="col" style="--v:29"><b>29</b></div><div class="col" style="--v:38"><b>38</b></div><div class="col" style="--v:30.5"><b>30.5</b></div>
+  </div>
+  <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+ </div>
+ <div>
+  <div class="head"><h2>Activity</h2></div>
+  <ul>
+   <li><div class="av" style="background:#eeb49b">PR</div><div><strong>Priya</strong> moved “Onboarding flow” to Review</div><time>12 min ago</time></li>
+   <li><div class="av" style="background:#d5dba8"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#2e2418" stroke-width="2.500"><path d="M3 9.500l4 4 8-9"/></svg></div><div>Invoice <strong>#1042</strong> to Lumen Foundation was paid</div><time>1 h ago</time></li>
+   <li><div class="av">SO</div><div><strong>Sam</strong> commented on “Menu &amp; signage”<em>“Client approved the second palette.”</em></div><time>3 h ago</time></li>
+  </ul>
+ </div>
+</section>
+</body>
+</html>

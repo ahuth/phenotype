@@ -1,16 +1,12 @@
 import 'server-only'
-import {GENES, diffGenes, type GeneKey} from '@/lib/genome'
+import type {FormFactor} from '@/lib/form-factors'
+import {GENES, diffGenes} from '@/lib/genome'
+import type {Specimen} from '@/lib/library'
 import {insights, traitInsights, type GeneInsight} from '@/lib/preference'
-import type {Design, Session} from '@/lib/session/types'
-import {strategyLabel} from '@/lib/strategy'
+import {CONCEPTS_AFTER} from '@/lib/session'
+import type {Session} from '@/lib/session/types'
 import {traitLabel} from '@/lib/traits'
 import {summarizeUsage, type CostSummary} from '@/lib/usage'
-
-export type DesignView = {
-  error?: string
-  id: string
-  status: Design['status']
-}
 
 export type TraitView = {
   /** How sure the model is of the direction, 0.5-1. */
@@ -33,66 +29,51 @@ export function traitViews(session: Session, limit = 8): TraitView[] {
 }
 
 export type ArenaState = {
-  contentError?: string
+  /** Choices after which the reveal is suggested (concepts start being made). */
+  conceptsAfter: number
   cost: CostSummary
   decided: number
   differing: string[]
+  formFactor: FormFactor
   insights: GeneInsight[]
-  /** Designs in the pool, and how many are being made. */
-  population: {active: number; breeding: number}
+  /** Null when every pair in the library has been compared. */
   round: {
     index: number
-    left: DesignView
+    left: string
     rationale: string
-    right: DesignView
-    strategy: string
-  }
+    right: string
+  } | null
   sessionId: string
   traits: TraitView[]
-  working: boolean
 }
 
-function designView(session: Session, id: string): DesignView {
-  const design = session.designs.find((d) => d.id === id)!
-  return {
-    error: design.error,
-    id: design.id,
-    status: design.status,
-  }
-}
-
-export function arenaState(session: Session): ArenaState {
-  const round = session.rounds.at(-1)!
-  const [leftId, rightId] = round.flip
-    ? [round.bId, round.aId]
-    : [round.aId, round.bId]
-  const a = session.designs.find((d) => d.id === round.aId)!
-  const b = session.designs.find((d) => d.id === round.bId)!
+export function arenaState(
+  session: Session,
+  specimens: Specimen[],
+): ArenaState {
+  const round = session.rounds.at(-1)
+  const open = round && !round.choice ? round : null
+  const byId = new Map(specimens.map((s) => [s.id, s]))
+  const a = open && byId.get(open.aId)
+  const b = open && byId.get(open.bId)
   const decided = session.rounds.filter((r) => r.choice).length
   return {
-    contentError: session.contentError,
+    conceptsAfter: CONCEPTS_AFTER,
     cost: summarizeUsage(session),
     decided,
-    differing: diffGenes(a.genome, b.genome).map(
-      (g: GeneKey) => GENES[g].label,
-    ),
+    differing:
+      a && b ? diffGenes(a.genome, b.genome).map((g) => GENES[g].label) : [],
+    formFactor: session.formFactor,
     insights: decided ? insights(session.posterior) : [],
-    population: {
-      active: session.designs.filter((d) => d.status === 'ready' && !d.retired)
-        .length,
-      breeding: session.designs.filter((d) => d.status === 'pending').length,
-    },
-    round: {
-      index: round.index,
-      left: designView(session, leftId),
-      rationale: round.rationale,
-      right: designView(session, rightId),
-      strategy: strategyLabel(round.strategy),
-    },
+    round: open
+      ? {
+          index: open.index,
+          left: open.flip ? open.bId : open.aId,
+          rationale: open.rationale,
+          right: open.flip ? open.aId : open.bId,
+        }
+      : null,
     sessionId: session.id,
     traits: decided ? traitViews(session) : [],
-    working:
-      (!session.content && !session.contentError) ||
-      session.designs.some((d) => d.status === 'pending'),
   }
 }

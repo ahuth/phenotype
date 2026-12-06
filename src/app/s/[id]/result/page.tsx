@@ -1,35 +1,50 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
+import {after} from 'next/server'
 import BriefPanel from '@/components/BriefPanel'
+import ConceptsPanel from '@/components/ConceptsPanel'
 import DesignFrame from '@/components/DesignFrame'
 import RatingControl from '@/components/RatingControl'
+import {loadLibrary} from '@/lib/library'
 import {insights} from '@/lib/preference'
-import {champion, getOwnedSession, likedDesigns} from '@/lib/session'
+import {
+  currentConcept,
+  ensureConcepts,
+  getOwnedSession,
+  hasStalledWork,
+  latestConcepts,
+  runPending,
+} from '@/lib/session'
 import {readDesignHtml} from '@/lib/session/store'
 import {traitViews} from '@/lib/session/view'
-import {strategyLabel} from '@/lib/strategy'
+import {rankSpecimens} from '@/lib/strategy'
 import {extractTokens} from '@/lib/tokens'
 import {formatTokens, formatUsd, summarizeUsage} from '@/lib/usage'
 import {paths} from '@/paths'
 
-export default async function ResultPage({
+export default async function RevealPage({
   params,
 }: {
   params: Promise<{id: string}>
 }) {
   const {id} = await params
-  const session = await getOwnedSession(id)
-  if (!session) notFound()
-  const best = champion(session)
-  const html = best ? await readDesignHtml(id, best.id) : null
+  const owned = await getOwnedSession(id)
+  if (!owned) notFound()
+  // Came to the reveal before concepts were started in the background: start them now.
+  const session = await ensureConcepts(owned)
+  if (hasStalledWork(session)) after(() => runPending(id))
+
+  const {specimens} = await loadLibrary(session.formFactor)
+  const concept = currentConcept(session)
+  const html = concept ? await readDesignHtml(id, concept.id) : null
   const tokens = html ? extractTokens(html) : []
-  const liked = likedDesigns(session).filter((d) => d.id !== best?.id)
-  const cost = summarizeUsage(session)
-  const profile = insights(session.posterior)
+  const closest = rankSpecimens(session, specimens).slice(0, 3)
+  const profile = insights(session.posterior).filter((i) => i.confidence >= 0.6)
   const traits = traitViews(session, 12)
+  const cost = summarizeUsage(session)
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-10">
+    <main className="mx-auto flex max-w-6xl flex-col gap-14 px-6 py-10">
       <header className="flex items-center gap-4">
         <Link className="font-semibold tracking-tight" href={paths.home}>
           Phenotype
@@ -39,205 +54,180 @@ export default async function ResultPage({
           className="border-border rounded-md border px-3 py-1"
           href={paths.session(id)}
         >
-          Keep exploring
+          Keep choosing
         </Link>
       </header>
 
-      {best ? (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-end gap-4">
-            <h1 className="flex-1 text-2xl font-semibold tracking-tight">
-              Your direction
-            </h1>
-            <a
-              className="underline"
-              href={paths.design(id, best.id)}
-              target="_blank"
-            >
-              Open full size
-            </a>
-            <a className="underline" href={paths.designDownload(id, best.id)}>
-              Download HTML
-            </a>
-          </div>
-          <div className="border-border overflow-hidden rounded-lg border shadow-sm">
-            <DesignFrame
-              src={paths.design(id, best.id)}
-              title="Your favorite design"
-            />
-          </div>
-          <RatingControl initial={session.rating} sessionId={id} />
-        </section>
-      ) : (
-        <p className="text-muted">Make a few choices first.</p>
-      )}
-
-      <div className="grid grid-cols-2 gap-10">
-        <section className="flex flex-col gap-3">
-          <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
-            Your taste, as learned
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {profile.map((i) => (
-              <li className="flex items-center gap-3" key={i.gene}>
-                <span className="text-muted w-32 shrink-0">{i.geneLabel}</span>
-                <span className="flex-1">
-                  {i.leadingLabel}{' '}
-                  <span className="text-muted text-xs">
-                    over {i.runnerUpLabel}
+      <section className="flex flex-col gap-6">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          What your {cost.comparisons} choices revealed
+        </h1>
+        <div className="grid grid-cols-2 gap-10">
+          <div className="flex flex-col gap-3">
+            <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
+              Design qualities
+            </h2>
+            {profile.length === 0 && (
+              <p className="text-muted">Nothing conclusive yet.</p>
+            )}
+            <ul className="flex flex-col gap-2">
+              {profile.map((i) => (
+                <li className="flex items-center gap-3" key={i.gene}>
+                  <span className="text-muted w-32 shrink-0">
+                    {i.geneLabel}
                   </span>
-                </span>
-                <span className="text-muted w-10 text-right text-xs tabular-nums">
-                  {Math.round(i.confidence * 100)}%
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-muted text-xs">
-            Sorted by how much each quality seems to matter to you. Percentages
-            are the model's confidence that you prefer the leading option over
-            the runner-up.
-          </p>
-          {traits.length > 0 && (
-            <>
-              <h3 className="text-muted pt-4 text-xs font-medium tracking-wide uppercase">
-                In what you saw
-              </h3>
-              <ul className="flex flex-col gap-1.5">
-                {traits.map((t) => (
-                  <li className="flex items-center gap-3" key={t.label}>
-                    <span className="flex-1">
-                      {t.mean > 0 ? 'Drawn to' : 'Not drawn to'}{' '}
-                      <span className="font-medium">
-                        {t.label.toLowerCase()}
-                      </span>
+                  <span className="flex-1">
+                    {i.leadingLabel}{' '}
+                    <span className="text-muted text-xs">
+                      over {i.runnerUpLabel}
                     </span>
-                    <span className="text-muted w-10 text-right text-xs tabular-nums">
-                      {Math.round(t.confidence * 100)}%
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-muted text-xs">
-                Traits measured from the rendered designs' CSS, or described by
-                the generator, rather than what was asked for.
-              </p>
-            </>
-          )}
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
-            Tokens
-          </h2>
-          {tokens.length === 0 && (
-            <p className="text-muted">No tokens found in the design.</p>
-          )}
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
-            {tokens.map((t) => (
-              <li
-                className="flex min-w-0 items-center gap-2 text-xs"
-                key={t.name}
-              >
-                {t.isColor && (
-                  <span
-                    className="border-border size-4 shrink-0 rounded border"
-                    style={{background: t.value}}
-                  />
-                )}
-                <span className="text-muted font-mono">{t.name}</span>
-                <span className="truncate font-mono" title={t.value}>
-                  {t.value}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {best && <BriefPanel brief={session.brief} sessionId={id} />}
-
-      {liked.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
-            Mood board: everything else you liked
-          </h2>
-          <div className="grid grid-cols-3 gap-4">
-            {liked.map((d) => (
-              <a
-                className="border-border overflow-hidden rounded-md border"
-                href={paths.design(id, d.id)}
-                key={d.id}
-                target="_blank"
-              >
-                <DesignFrame
-                  src={paths.design(id, d.id)}
-                  title="Liked design"
-                />
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="grid grid-cols-2 gap-10">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
-            Cost
-          </h2>
-          <dl className="grid grid-cols-2 gap-y-1 tabular-nums">
-            <dt className="text-muted">Comparisons</dt>
-            <dd>{cost.comparisons}</dd>
-            <dt className="text-muted">Total cost</dt>
-            <dd>{formatUsd(cost.totalUsd)}</dd>
-            <dt className="text-muted">Cost per comparison</dt>
-            <dd>{formatUsd(cost.costPerComparisonUsd)}</dd>
-            <dt className="text-muted">Model calls</dt>
-            <dd>
-              {cost.calls} ({cost.failedCalls} failed)
-            </dd>
-            <dt className="text-muted">Tokens in / out / cached</dt>
-            <dd>
-              {formatTokens(cost.inputTokens)} /{' '}
-              {formatTokens(cost.outputTokens)} /{' '}
-              {formatTokens(cost.cacheReadTokens)}
-            </dd>
-            <dt className="text-muted">Avg time per design</dt>
-            <dd>
-              {cost.avgDesignLatencyMs === null
-                ? '—'
-                : `${Math.round(cost.avgDesignLatencyMs / 1000)}s`}
-            </dd>
-            <dt className="text-muted">Setup</dt>
-            <dd>
-              {session.provider} · {session.model}
-            </dd>
-          </dl>
-        </div>
-        <div className="flex flex-col gap-3">
-          <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
-            History
-          </h2>
-          <ol className="flex flex-col gap-1 text-xs">
-            {session.rounds
-              .filter((r) => r.choice)
-              .map((r) => (
-                <li className="flex gap-3" key={r.index}>
-                  <span className="text-muted w-6 tabular-nums">
-                    {r.index + 1}
                   </span>
-                  <span className="w-24">{strategyLabel(r.strategy)}</span>
-                  <span className="text-muted">
-                    {r.choice!.kind === 'pick'
-                      ? r.choice!.winnerId === r.aId
-                        ? 'kept the favorite'
-                        : 'took the challenger'
-                      : r.choice!.kind}
+                  <span className="text-muted w-10 text-right text-xs tabular-nums">
+                    {Math.round(i.confidence * 100)}%
                   </span>
                 </li>
               ))}
-          </ol>
+            </ul>
+            <p className="text-muted text-xs">
+              Sorted by how much each quality seems to matter to you.
+              Percentages are the model's confidence that you prefer the leading
+              option over the runner-up.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
+              In what you saw
+            </h2>
+            {traits.length === 0 && (
+              <p className="text-muted">Nothing conclusive yet.</p>
+            )}
+            <ul className="flex flex-col gap-1.5">
+              {traits.map((t) => (
+                <li className="flex items-center gap-3" key={t.label}>
+                  <span className="flex-1">
+                    {t.mean > 0 ? 'Drawn to' : 'Not drawn to'}{' '}
+                    <span className="font-medium">{t.label.toLowerCase()}</span>
+                  </span>
+                  <span className="text-muted w-10 text-right text-xs tabular-nums">
+                    {Math.round(t.confidence * 100)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted text-xs">
+              Traits measured from the designs' CSS, or described by the
+              generator.
+            </p>
+          </div>
         </div>
+        {closest.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
+              Closest to your taste, of what you saw
+            </h2>
+            <div
+              className={
+                session.formFactor === 'mobile'
+                  ? 'mx-auto grid w-full max-w-3xl grid-cols-3 gap-4'
+                  : 'grid grid-cols-3 gap-4'
+              }
+            >
+              {closest.map((s) => (
+                <a
+                  className="border-border overflow-hidden rounded-md border"
+                  href={paths.specimen(session.formFactor, s.id)}
+                  key={s.id}
+                  target="_blank"
+                >
+                  <DesignFrame
+                    formFactor={session.formFactor}
+                    src={paths.specimen(session.formFactor, s.id)}
+                    title="Library design"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      <ConceptsPanel
+        chosenId={session.chosenConceptId}
+        concepts={latestConcepts(session).map((c) => ({
+          error: c.error,
+          id: c.id,
+          status: c.status,
+        }))}
+        contentError={session.contentError}
+        formFactor={session.formFactor}
+        sessionId={id}
+      />
+
+      {concept && (
+        <>
+          <RatingControl initial={session.rating} sessionId={id} />
+          <section className="flex flex-col gap-3">
+            <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
+              Tokens{' '}
+              {session.chosenConceptId
+                ? 'of the chosen concept'
+                : 'of the first concept'}
+            </h2>
+            {tokens.length === 0 && (
+              <p className="text-muted">No tokens found in the design.</p>
+            )}
+            <ul className="grid grid-cols-3 gap-x-6 gap-y-1.5">
+              {tokens.map((t) => (
+                <li
+                  className="flex min-w-0 items-center gap-2 text-xs"
+                  key={t.name}
+                >
+                  {t.isColor && (
+                    <span
+                      className="border-border size-4 shrink-0 rounded border"
+                      style={{background: t.value}}
+                    />
+                  )}
+                  <span className="text-muted font-mono">{t.name}</span>
+                  <span className="truncate font-mono" title={t.value}>
+                    {t.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <BriefPanel brief={session.brief} sessionId={id} />
+        </>
+      )}
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
+          Cost
+        </h2>
+        <dl className="grid max-w-md grid-cols-2 gap-y-1 tabular-nums">
+          <dt className="text-muted">Comparisons</dt>
+          <dd>{cost.comparisons} (free: pre-built library)</dd>
+          <dt className="text-muted">Total cost</dt>
+          <dd>{formatUsd(cost.totalUsd)}</dd>
+          <dt className="text-muted">Model calls</dt>
+          <dd>
+            {cost.calls} ({cost.failedCalls} failed)
+          </dd>
+          <dt className="text-muted">Tokens in / out</dt>
+          <dd>
+            {formatTokens(cost.inputTokens)} / {formatTokens(cost.outputTokens)}
+          </dd>
+          <dt className="text-muted">Avg time per concept</dt>
+          <dd>
+            {cost.avgConceptLatencyMs === null
+              ? '—'
+              : `${Math.round(cost.avgConceptLatencyMs / 1000)}s`}
+          </dd>
+          <dt className="text-muted">Setup</dt>
+          <dd>
+            {session.provider} · {session.model}
+          </dd>
+        </dl>
       </section>
     </main>
   )

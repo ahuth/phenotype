@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Atelier · Studio overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11100f;--white:#fff;--paper:#efede9;--line:#e4e2de;--mute:#6b6762;--dim:#b4b0aa;--r:5px;--pad:40px;
+--disp:'Bricolage Grotesque',sans-serif;--body:'Figtree',sans-serif;
+--shadow:0 1px 1px rgba(17,16,15,.08),0 4px 8px -2px rgba(17,16,15,.09),0 18px 32px -14px rgba(17,16,15,.24);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+--hatch:repeating-linear-gradient(135deg,var(--ink) 0 3px,#4a4743 3px 5px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:500 13px/1.35 var(--body);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+h1,h2,.num,.logo{font-family:var(--disp)}
+h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+svg{display:block;flex:none}
+.row{display:flex;align-items:center}
+.top{height:192px;color:var(--white);background:var(--grain),radial-gradient(ellipse 600px 220px at 78% 100%,#46423d,transparent),var(--ink)}
+nav{height:52px;padding:0 var(--pad);border-bottom:1px solid #34312e}
+.logo{font-size:20px;font-weight:800;gap:8px;margin-right:36px;letter-spacing:-.02em}
+nav a{color:var(--dim);padding:6px 12px;border-radius:var(--r);margin-right:2px}
+nav a.on{background:var(--white);color:var(--ink);font-weight:600}
+.me{margin-left:auto;gap:10px;line-height:1.2}
+.me small{display:block;color:var(--dim);font-size:11px}
+.av{width:24px;height:24px;border-radius:var(--r);display:inline-grid;place-items:center;font-size:10px;font-weight:600;background:#dedbd6;color:var(--ink);flex:none}
+.hero{padding:17px var(--pad) 0;justify-content:space-between;align-items:flex-start}
+h1{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}
+.hero p{color:var(--dim);font-size:14px;margin-top:3px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:var(--r);font:600 13px var(--body);border:1px solid #66625d;color:inherit;background:transparent}
+.btn.primary{background:var(--white);color:var(--ink);border-color:var(--white);box-shadow:0 6px 18px -4px #000}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 var(--pad);margin-top:-48px}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow)}
+.stat{height:110px;padding:13px 18px;position:relative}
+.stat span{color:var(--mute)}
+.num{display:block;font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.25;margin-top:3px}
+.stat .num span{font:500 13px var(--body);letter-spacing:0;margin-left:7px}
+.stat em{font-style:normal;font-size:12px}
+.stat svg{position:absolute;right:18px;bottom:17px}
+.work{height:368px;padding:20px var(--pad) 0;background:radial-gradient(#cbc7c1 1px,transparent 1.3px) 0 0/12px 12px,var(--paper);height:326px}
+.head{justify-content:space-between;padding:0 18px;height:44px}
+.head small{font:500 12px var(--body);color:var(--mute);margin-left:10px;letter-spacing:0}
+.link{gap:6px;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;font-weight:600;color:var(--mute);height:28px;background:#f7f6f4;border-block:1px solid var(--line)}
+td{height:40px;border-bottom:1px solid var(--line);color:#45423e}
+tr:last-child td{border:0}
+th:first-child,td:first-child{padding-left:18px}
+td:first-child{color:var(--ink);font-weight:600;font-size:13.5px}
+td .row{gap:8px}
+.bar{width:180px;height:8px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hatch)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 9px;border-radius:var(--r);font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line)}
+.tag.risk{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.tag.idle{border:1px dashed #98948e;color:var(--mute)}
+.bottom{height:322px;padding:20px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--grain),repeating-linear-gradient(135deg,transparent 0 11px,rgba(255,255,255,.045) 11px 12px),var(--ink)}
+.bottom .card{height:282px;box-shadow:0 14px 34px -8px #000}
+.bottom .head{border-bottom:1px solid var(--line)}
+.chart{display:block;width:100%;padding:0}
+.chart text{font:500 12px var(--body);fill:var(--mute)}
+.chart .v{font:700 13px var(--disp);fill:var(--ink)}
+li{list-style:none;display:flex;gap:12px;align-items:center;margin:0 18px;height:79px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li .av{width:32px;height:32px;font-size:11px}
+li time{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+blockquote{margin-top:5px;display:inline-block;padding:4px 10px;background:var(--paper);border-radius:var(--r)}
+.a2{background:var(--ink);color:var(--white)}
+.a3{background:repeating-linear-gradient(45deg,#dedbd6 0 3px,#cac6c0 3px 6px)}
+</style>
+</head>
+<body>
+<header class="top">
+<nav class="row">
+<div class="logo row"><svg width="22" height="22" viewBox="0 0 22 22" fill="#fff"><path d="M2 20V11a9 9 0 0 1 18 0v9h-6v-9a3 3 0 0 0-6 0v9z"/></svg>Atelier</div>
+<a class="on">Overview</a><a>Projects</a><a>Clients</a><a>Invoices</a><a>Reports</a><a>Settings</a>
+<div class="me row"><div style="text-align:right">Maya Okafor<small>Studio lead</small></div><span class="av" style="width:32px;height:32px;font-size:11px">MO</span></div>
+</nav>
+<div class="hero row">
+<div>
+<h1>Good morning, Maya<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="5.5"/><path d="M14 2v3M14 23v3M2 14h3M23 14h3M5.5 5.5l2 2M20.500 20.500l2 2M22.500 5.500l-2 2M7.500 20.500l-2 2"/></svg></h1>
+<p>Tuesday, March 11 · 3 deadlines this week</p>
+</div>
+<div class="row" style="gap:10px;margin-top:8px">
+<button class="btn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v8M3.500 6 7 9.500 10.500 6M2 12.500h10"/></svg>Export report</button>
+<button class="btn primary"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2"><path d="M6 1v10M1 6h10"/></svg>New project</button>
+</div>
+</div>
+</header>
+
+<section class="stats">
+<div class="card stat"><span>Active projects</span><b class="num">12</b><em>+2 this month</em>
+<svg width="86" height="36" fill="#11100f"><path opacity=".18" d="M0 22h10v14H0zM15 19h10v17H15zM30 20h10v16H30zM45 14h10v22H45zM60 10h10v26H60z"/><path d="M75 4h10v32H75z"/></svg></div>
+<div class="card stat"><span>Hours logged this week</span><b class="num">164.5<span>of 200 planned</span></b><div class="bar" style="width:100%;margin-top:5px"><i style="width:82.25%"></i></div></div>
+<div class="card stat"><span>Outstanding invoices</span><b class="num">$48,250</b><em>across 6 clients</em>
+<svg width="40" height="42" viewBox="0 0 40 42" fill="none" stroke="#11100f" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h26v36l-4.300-3-4.400 3-4.300-3-4.300 3-4.400-3L7 39zM13 12h14M13 19h14M13 26h8"/></svg></div>
+<div class="card stat"><span>On-time delivery</span><b class="num">94%</b><em>last 90 days</em>
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke-width="7" style="bottom:28px"><circle cx="26" cy="26" r="21" stroke="#e4e2de"/><circle cx="26" cy="26" r="21" stroke="#11100f" pathLength="100" stroke-dasharray="94 6" transform="rotate(-90 26 26)"/></svg></div>
+</section>
+
+<section class="work">
+<div class="card">
+<div class="head row"><h2>Projects<small>5 shown of 12 active</small></h2><a class="link row">View all projects<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M0 5h12M8 1l4 4-4 4"/></svg></a></div>
+<table>
+<colgroup><col style="width:260px"><col style="width:240px"><col style="width:220px"><col style="width:120px"><col style="width:340px"><col></colgroup>
+<tr><th>Project</th><th>Client</th><th>Lead</th><th>Due</th><th>Progress</th><th>Status</th></tr>
+<tr><td>Harbor Line rebrand</td><td>Harbor Line Ferries</td><td><div class="row"><span class="av">JW</span>Jonas Weber</div></td><td>Mar 14</td><td><div class="row"><div class="bar"><i style="width:82%"></i></div>82%</div></td><td><span class="tag"><svg width="8" height="8"><circle cx="4" cy="4" r="4"/></svg>On track</span></td></tr>
+<tr><td>Fieldwork app v2</td><td>Fieldwork Co-op</td><td><div class="row"><span class="av a3">PR</span>Priya Raman</div></td><td>Mar 21</td><td><div class="row"><div class="bar"><i style="width:46%"></i></div>46%</div></td><td><span class="tag risk"><svg width="10" height="9" fill="#fff"><path d="M5 0l5 9H0z"/></svg>At risk</span></td></tr>
+<tr><td>Annual report 2025</td><td>Lumen Foundation</td><td><div class="row"><span class="av a2">MO</span>Maya Okafor</div></td><td>Mar 28</td><td><div class="row"><div class="bar"><i style="width:63%"></i></div>63%</div></td><td><span class="tag"><svg width="8" height="8"><circle cx="4" cy="4" r="4"/></svg>On track</span></td></tr>
+<tr><td>Menu &amp; signage</td><td>Tavola Kitchen</td><td><div class="row"><span class="av">SO</span>Sam Ortiz</div></td><td>Apr 2</td><td><div class="row"><div class="bar"><i style="width:18%"></i></div>18%</div></td><td><span class="tag idle">Not started</span></td></tr>
+<tr><td>Investor deck</td><td>Northbeam Energy</td><td><div class="row"><span class="av">JW</span>Jonas Weber</div></td><td>Apr 9</td><td><div class="row"><div class="bar"><i style="width:71%"></i></div>71%</div></td><td><span class="tag"><svg width="9" height="9" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.200" fill="none" stroke="#11100f" stroke-width="1.5"/><path d="M5 1a4 4 0 0 1 0 8z"/></svg>In review</span></td></tr>
+</table>
+</div>
+</section>
+
+<section class="bottom">
+<div class="card">
+<div class="head row"><h2>Weekly hours<small>164.5 logged</small></h2><span class="row" style="gap:7px;font-size:12px;color:var(--mute)"><svg width="20" height="2"><path d="M0 1h20" stroke="#11100f" stroke-width="1.5" stroke-dasharray="4 3"/></svg>40 h daily plan</span></div>
+<svg class="chart" height="236" viewBox="0 0 672 236">
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#11100f"/><rect width="2" height="7" fill="#55514c"/></pattern></defs>
+<path d="M24 208h624" stroke="#11100f"/><path d="M24 128h624M24 168h624M24 88h624" stroke="#e4e2de"/>
+<g fill="url(#h)"><rect x="56" y="84" width="68" height="124" rx="4"/><rect x="179" y="64" width="68" height="144" rx="4"/><rect x="302" y="92" width="68" height="116" rx="4"/><rect x="425" y="56" width="68" height="152" rx="4"/><rect x="548" y="86" width="68" height="122" rx="4"/></g>
+<path d="M24 48h624" stroke="#11100f" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g text-anchor="middle"><text class="v" x="90" y="76">31</text><text class="v" x="213" y="40">36</text><text class="v" x="336" y="84">29</text><text class="v" x="459" y="40">38</text><text class="v" x="582" y="78">30.5</text>
+<text x="90" y="226">Mon</text><text x="213" y="226">Tue</text><text x="336" y="226">Wed</text><text x="459" y="226">Thu</text><text x="582" y="226">Fri</text></g>
+</svg>
+</div>
+<div class="card">
+<div class="head row"><h2>Activity</h2></div>
+<ul>
+<li><span class="av a3">PR</span><div>Priya moved <b>"Onboarding flow"</b> to Review</div><time>12 min ago</time></li>
+<li><span class="av a2"><svg width="15" height="12" viewBox="0 0 15 12" fill="none" stroke="#fff" stroke-width="2"><path d="M1 6l4.500 4.500L14 1"/></svg></span><div>Invoice <b>#1042</b> to Lumen Foundation was paid</div><time>1 h ago</time></li>
+<li><span class="av">SO</span><div>Sam commented on <b>"Menu &amp; signage"</b>:<br><blockquote>"Client approved the second palette."</blockquote></div><time>3 h ago</time></li>
+</ul>
+</div>
+</section>
+</body>
+</html>

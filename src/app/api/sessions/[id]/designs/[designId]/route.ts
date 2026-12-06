@@ -1,7 +1,8 @@
 import {getOwnedSession} from '@/lib/session'
 import {readDesignHtml} from '@/lib/session/store'
+import {UNTRUSTED_HTML_HEADERS} from '@/lib/untrusted-html'
 
-/** Serves a generated design. Model output is untrusted: no scripts, sandboxed, own origin. */
+/** Serves a generated concept. Model output is untrusted: no scripts, sandboxed, own origin. */
 export async function GET(
   request: Request,
   {params}: {params: Promise<{designId: string; id: string}>},
@@ -11,12 +12,7 @@ export async function GET(
     ? await readDesignHtml(id, designId)
     : null
   if (!html) return new Response('Not found', {status: 404})
-  const headers: Record<string, string> = {
-    'Cache-Control': 'private, max-age=31536000, immutable',
-    'Content-Security-Policy':
-      "sandbox; default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:",
-    'Content-Type': 'text/html; charset=utf-8',
-  }
+  const headers: Record<string, string> = {...UNTRUSTED_HTML_HEADERS}
   if (new URL(request.url).searchParams.has('download')) {
     headers['Content-Disposition'] =
       `attachment; filename="phenotype-${designId}.html"`

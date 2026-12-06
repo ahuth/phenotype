@@ -4,7 +4,7 @@ import type {Effort, Provider} from '@/lib/ai/types'
 
 export const config = {
   designEffort:
-    (process.env.PHENOTYPE_DESIGN_EFFORT as Effort | undefined) || 'medium',
+    (process.env.PHENOTYPE_DESIGN_EFFORT as Effort | undefined) || 'low',
   model: process.env.PHENOTYPE_MODEL || 'claude-opus-5-5',
 }
 

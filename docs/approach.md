@@ -1,19 +1,46 @@
 # Approach
 
-How the first Phenotype prototype works, why it's built this way, and what's still open.
+How the Phenotype prototype works, why it's built this way, and what's still open.
+
+## The idea: reveal taste, then design
+
+Phenotype is an eye exam for design taste. Choosing between two designs, again and again, reveals
+preferences the person may not be able to name. The comparisons exist to _reveal_ the taste, not to
+evolve a design: they stay diverse throughout instead of converging on one look. What converges is the
+model's picture of the person. Concepts for their own product are designed from that picture at the end.
+
+An earlier version evolved designs (champion vs. challenger, then a bred population). It converged on
+one look too early, every round waited on generation, and it repeated near-identical designs. It's in
+git history.
 
 ## The loop
 
-1. **Describe.** One sentence about what you're designing.
-2. **Fix the content.** One cheap model call turns it into the _content_ of one representative screen:
-   product name, navigation, realistic data. Every design renders the same content, so differences
-   between designs are visual, not editorial. This keeps the signal clean.
-3. **Compare.** Two designs, side by side, at 1440×900. Pick one, both, or neither. Sides are randomized
-   every round to cancel position bias.
-4. **Learn, then choose the next comparison.** Conventional code, no AI.
-5. **Render.** The model only renders the designs the strategy asked for.
-6. **Take it away.** The favorite design (HTML), a taste profile, its tokens, a mood board of everything
-   you liked, and an on-demand design brief for a coding agent.
+1. **Describe.** One sentence about what you're designing, and the form factor (desktop web app or
+   mobile app).
+2. **Compare.** Two design languages side by side from a pre-built library. Pick one, both, or neither.
+   Instant and free: nothing is generated while you compare. Sides are randomized to cancel position
+   bias, and you never see a design twice while there are unseen ones left.
+3. **Learn, then choose the next pair.** Conventional code, no AI.
+4. **Meanwhile**, the product's screen content is written in the background (one cheap call), and after
+   10 choices three concepts for the product start generating, so they're ready at the reveal.
+5. **Reveal.** What your choices revealed (design qualities and observed traits), the closest library
+   designs, and three concepts for your product: the model's best guess and two plausible alternatives.
+   Choose one, make new ones from later choices, rate it, take its tokens, or get a brief for a coding
+   agent.
+
+## The specimen library
+
+About 50 design languages per form factor, rendered once on neutral sample content (a studio project
+management app, `SAMPLE_CONTENT` in `src/lib/library.ts`) and shared by every session. Built and topped
+up with `npm run library:build -- desktop 50` through the local `claude -p`. Files live in
+`library/<formFactor>/` (a manifest plus one HTML file per specimen).
+
+Specimens are chosen to cover the design space: each new one is the genome farthest from everything
+already in the library. Every 5th also gets a cross-domain influence ("a 1980s scientific instrument
+panel") to escape the generic AI aesthetic.
+
+Judging specimens on sample content rather than your own product is the bet that makes comparisons
+instant and free. It needs testing: does taste revealed on a generic screen transfer to your product?
 
 ## Genotype and phenotype
 
@@ -22,148 +49,106 @@ typography, color strategy, hue family, shape, surface and depth, hierarchy, per
 devices (53 levels in total). Each level is a sentence of direction, such as "Editorial: magazine-like
 composition with asymmetric columns, big headlines, and content as the hero".
 
-The **phenotype** is the HTML/CSS the model renders from it. The model interprets the genes freely, so the
-genome steers without constraining. This is the deliberate trade-off against a design-token optimizer:
-the genes are coarse enough to allow fundamentally different compositions, and the statistics only
-reason about the genes.
+The **phenotype** is the HTML/CSS the model renders from it. The model interprets the genes freely, so
+the genome steers without constraining. The genes are coarse enough to allow fundamentally different
+compositions, which keeps this from being a design-token optimizer.
 
-Generation has three operations, mirroring evolution:
-
-- **Fresh**: genes, optionally with a cross-domain _influence_ ("a 1980s scientific instrument panel").
-- **Mutate**: the parent's HTML plus "change only these genes". This preserves everything the genome
-  doesn't encode, which keeps lineages recognizable and makes single-gene comparisons near-controlled
-  experiments.
-- **Crossover**: two parents' HTML plus which genes to take from each.
-
-## Learning preferences
+## Learning preferences: the hypotheses
 
 A Bayesian Bradley-Terry (probit) model over a design's _features_. Each feature has a Gaussian weight;
 a design's utility is the sum of its features' weights. Each choice updates the weights with assumed
 density filtering (the TrueSkill update). "Both" and "neither" are weaker observations against an
-average design. This gives a mean (what you seem to like) and a variance (what we don't know yet), in
-microseconds, with no AI.
+average design.
+
+These weights are the hypotheses about the person's taste, explicit in the code: "prefers serif type"
+is a weight with a mean (which way it leans) and a variance (how sure we are). They're never shown as
+hypotheses, but the reveal page is a readout of them.
 
 A design's features are:
 
-- **Genes**: what we asked the model for ("typography:serif").
-- **Observed traits**: what we actually got, which isn't always what we asked for.
+- **Genes**: what the library asked the model for ("typography:serif").
+- **Observed traits**: what the model actually rendered, which isn't always what was asked for.
   - _Measured_ from the CSS, deterministically: dark/light/mid background, how much saturated color,
     serif/mono/sans-only type, sharp/soft/round corners, flat vs. shadows (`src/lib/traits.ts`).
   - _Described_ by the generator, which ends each design with 4-8 words from a fixed vocabulary
     ("editorial", "playful", "austere"). These catch qualities CSS statistics can't.
-- **Lineage**: one weight per design, inherited by its children. It absorbs what the genes and traits
-  miss: execution quality, and interactions like "serif, but only on dark".
 
-A choice between designs that differ on many features spreads its credit across all of them, which is
-exactly the "noisy signal" problem. The model represents that ambiguity as variance instead of guessing.
+## Choosing the next pair
 
-## Choosing what to show next
+The pair whose outcome the model can't predict, on the features it's least sure about: expected
+information, scored as `sd × (1 − |2p − 1|)` of the utility difference, among designs you haven't seen
+yet. The first pair is simply the two most different designs. No pair is ever shown twice.
 
-No champion. A pool of up to 8 designs stays alive, and each round shows the pair whose outcome would
-teach the model the most:
+## Concepts
 
-- **Pair score**: expected information (the outcome is a coin flip _and_ the weights involved are
-  uncertain) + how promising the pair is + a bonus for designs you haven't seen yet − a penalty for
-  designs still being made, so you rarely wait.
-- **Breeding** runs in the background, keeping up to 4 unseen designs ready or in progress. Each new
-  design is the most promising of ~30 proposals: samples of your plausible taste (Thompson sampling),
-  guided crossovers of favorites (each gene from whichever parent a sampled taste prefers), and pushes
-  of the best design along its most promising genes. Proposals are scored optimistically and rewarded
-  for being unlike the current pool.
-- **Novelty**: every 5th design is as far as possible from everything so far, with a cross-domain
-  influence. After "neither", the next one is too, and both rejected designs are retired.
-- **Steering**: new designs are told which observed traits you seem drawn to or away from, so the
-  model narrows in on qualities the genes can't name. Novel designs ignore it.
-- **Culling**: beyond 8 designs, the least promising one you've seen is retired.
+Three genomes from the learned weights: the best level of every gene (the model's best guess), then
+two Thompson samples (plausible tastes) that differ from the others by at least 3 genes. Each is
+rendered for the person's own product content, with their learned leanings and traits in the prompt.
 
-Comparing two existing designs costs nothing, so many rounds need no generation at all.
+## Does it work? Simulation
 
-**Lab notes** in the UI shows each round's rationale, the pool, and what has been learned, so you can
-judge whether the intelligence is real.
+`npm run simulate` runs the real strategy against 300 _synthetic users_: stand-ins for a person, made
+of code, so the strategy can be tested over hundreds of sessions at no AI cost. Each synthetic user has:
 
-The first version used champion vs. challenger (your favorite against one new design each round). It's in
-git history; the simulator keeps naive iteration as a baseline instead.
+- A hidden weight for every gene level, and about 25 hidden _interactions_ between pairs of levels
+  ("serif, but only on dark").
+- A library like the real one, where each specimen may have rendered differently than its genes say
+  (15% per gene), and some rendered genes are observable, like the measured traits.
+- A per-specimen "execution quality" the genes can't see, and noise in every choice.
 
-## Does the intelligence matter? Simulation
+The metric is the taste match of the best of the 3 concepts made from what was learned: 0 = an average
+random design, 1 = the best design local search can find for that user.
 
-`npm run simulate` runs the real strategy code against 300 _synthetic users_: a stand-in for a person,
-made of code, so strategies can be compared over hundreds of sessions at no AI cost. Each synthetic
-user has:
-
-- A hidden weight for every gene level (how much they like "serif", "dark", ...).
-- About 25 hidden _interactions_ between pairs of levels ("serif, but only on dark"). These create
-  local optima: improving one gene at a time can get stuck.
-- _Rendering drift_: each gene has a 15% chance of coming out differently than requested, and the user
-  judges what was rendered. Four genes are observable, like the real app's measured traits.
-- A per-design "execution quality" the genes can't see, and noise in every choice.
-- _Latency_: a design takes 5 rounds to generate (~100s per design, ~15-20s per choice).
-
-The metric is how good the design Phenotype would hand over is for that user: 0 = an average random
-design, 1 = the best design local search can find for them.
-
-| Strategy                          | Round 5 | Round 10 | Round 20 | Designs generated | Rounds spent waiting |
-| --------------------------------- | ------- | -------- | -------- | ----------------- | -------------------- |
-| Phenotype                         | 0.20    | 0.27     | 0.36     | 19                | 3.6                  |
-| Naive (last pick vs. a variation) | 0.24    | 0.32     | 0.40     | 21                | 20                   |
-| Random pairs                      | 0.16    | 0.19     | 0.24     | 40                | 20                   |
+| Strategy                    | Round 5 | Round 10 | Round 15 | Round 20 |
+| --------------------------- | ------- | -------- | -------- | -------- |
+| Phenotype (informative)     | 0.30    | 0.34     | 0.40     | 0.41     |
+| Random pairs of unseen ones | 0.30    | 0.33     | 0.39     | 0.42     |
 
 Honest reading:
 
-- Phenotype trades some final quality for almost never waiting: about 4 waits in 20 rounds instead of
-  every round. With ~100s per design, that is the difference between a 30-minute session and a 5-minute
-  one.
-- Naive iteration still finds slightly better designs in simulation. Its strength is that it keeps the
-  actual winner and mutates its HTML, which is hill-climbing on real (not modeled) taste. Champion vs.
-  challenger, which this replaced, scored about 0.43.
-- Learning from lineage closed most of the gap; observed traits help too.
-- The simulation can't see what the pool is for: diversity, not getting stuck on one look early, and a
-  taste profile in terms of what you actually saw. Live sessions are the real test.
+- Revealing taste on a fixed library and designing at the end works at least as well as every evolving
+  version did (0.36-0.43 at round 20), with no generation and no waiting during the comparisons.
+- Choosing pairs "intelligently" is indistinguishable from random pairs of unseen designs (runs vary by
+  ±0.02). A library built to cover the design space makes almost every pair informative. The value is
+  in the library and the model, not the pair selection. Keep the selection simple unless live sessions
+  show otherwise.
+- A 25-design library does worse than 50; 100 is no better than 50.
 
 ## Cost and latency
 
-Every call is metered: model, input/output/cache tokens, estimated cost, latency, round. The UI shows
-cost per comparison and per session. The design system prompt is cached across a session.
+Every call is metered (model, tokens, estimated cost, latency) and shown in Lab notes and on the reveal
+page. Comparisons cost nothing. A session costs the screen content (one cheap call), three concepts,
+and the brief if asked for. The library is a one-time cost per form factor: about 50 designs.
 
-AI is only used for the screen content (once), rendering designs (about one per round), and the brief
-(on demand). Everything else is deterministic, including tokens, which are read from the winner's
-`:root` custom properties.
-
-First measured run (Claude Opus 5.5, medium effort, via `claude -p`):
-
-| Call            | Output tokens | Cost (API-equivalent) | Time  |
-| --------------- | ------------- | --------------------- | ----- |
-| Screen content  | 2.5k          | $0.06                 | 22s   |
-| Design (fresh)  | 14-15k        | $0.31-0.34            | ~105s |
-| Design (mutate) | 16k           | $0.47                 | 107s  |
-
-That's about $0.35-0.50 per comparison, so a 15-comparison exploration costs roughly $6-7 on Opus.
-Sonnet 5.5 would be about half that, and Haiku 5.5 far less, if the quality holds up.
-
-**Latency is the biggest UX risk**: about 100 seconds per design. Phenotype hides most of it by
-breeding up to 4 designs in parallel while you compare existing ones. The next levers are a faster model
-for mutations, lower effort and shorter HTML.
+Measured earlier, per design via `claude -p`: Opus 5.5 about 100s and $0.30-0.45; Sonnet 5.5 about
+50-90s and $0.10-0.19. Concepts generate in parallel in the background after 10 choices, so at a
+normal pace they're ready or nearly ready at the reveal.
 
 ## Evaluating it
 
-- **Per session**: the final 1-5 "would you build this?" rating, number of comparisons, and cost.
-- **Vs. naive iteration**: the simulator compares against it at no cost. If live sessions disappoint,
-  a naive mode is the first thing to bring back for a side-by-side.
+- **Per session**: the 1-5 "would you build this?" rating of the chosen concept, number of comparisons,
+  and cost.
+- **Does library taste transfer?** Do concepts for your product feel like the specimens you picked?
 - **Vs. prompting**: for the same description, spend 15 minutes prompting a coding agent directly, then
   15 minutes in Phenotype. Which result would you build?
-- **Qualitative**: did it surface something you wouldn't have asked for? Did the taste profile ring true?
+- **Qualitative**: did it surface something you wouldn't have asked for? Did the revealed taste ring
+  true?
 
 ## Open questions and next steps
 
-- **Design quality** is the main risk. Try different models, efforts, and a stronger system prompt. A
-  curated set of reference directions might help seed the opening round.
-- **Latency**: a faster model for mutations and a stronger one for fresh designs.
-- **Element-level likes**: click a region to say "this", feeding a design-specific (not gene) signal.
+- **Library quality and source**: the library could include real-world designs (screenshots of sites
+  and apps, refreshed periodically by a script), tagged with the same features. That needs a screenshot
+  pipeline, a way to tag designs that have no genes (measured traits plus a vision model), and care with
+  rights to the images. Generated specimens come first because they share content, which isolates style.
+- **Library size**: is 50 enough? The simulation suggests diminishing returns, but real taste may be
+  more particular.
+- **Element-level likes**: click a region to say "this", feeding a specimen-specific signal.
 - **Interaction effects and unnamed qualities**: a learned embedding of rendered designs (e.g. from
-  screenshots) instead of, or alongside, hand-written genes and traits.
-- **Trait honesty**: the generator describes its own design after being steered toward traits, so it
-  may over-claim them. Compare its words with the measured traits, or use a separate cheap critic call.
-- **Gene vocabulary**: let the model propose new genes from what the user keeps picking.
-- **Multiple screens**: apply the winning direction to a second screen to check it generalizes.
-- **Hosting**: accounts (Clerk) and a database (Turso) are in place. Before hosting, generation needs
-  to survive multiple server instances (it's tracked in memory), and it needs a hosted model provider
-  (e.g. Vercel's AI integration) with strict per-user limits, since `claude -p` only works locally.
+  screenshots) alongside the hand-written genes and traits.
+- **Trait honesty**: the generator describes its own design, so it may over-claim. Compare its words
+  with the measured traits, or use a separate cheap critic call.
+- **Multiple screens**: apply the chosen concept's direction to a second screen to check it generalizes.
+- **Hosting**: accounts (Clerk) and a database (Turso) are in place. Before hosting, generation needs to
+  survive multiple server instances (it's tracked in memory), the library files need to ship with the
+  app, and it needs a hosted model provider (e.g. Vercel's AI integration) with strict per-user limits,
+  since `claude -p` only works locally.

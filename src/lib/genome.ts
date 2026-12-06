@@ -336,25 +336,12 @@ export function level(gene: GeneKey, value: string): Level {
   return (GENES[gene].levels as Record<string, Level>)[value]
 }
 
-export function genomeKey(genome: Genome): string {
-  return GENE_KEYS.map((gene) => genome[gene]).join('|')
-}
-
 export function diffGenes(a: Genome, b: Genome): GeneKey[] {
   return GENE_KEYS.filter((gene) => a[gene] !== b[gene])
 }
 
 function pick<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)]
-}
-
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items]
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
-  }
-  return copy
 }
 
 export function randomGenome(): Genome {
@@ -367,46 +354,10 @@ export function randomInfluence(): string {
   return pick(INFLUENCES)
 }
 
-/** Change `count` genes (or exactly the given genes) to a different random level. */
-export function mutate(
-  genome: Genome,
-  count: number,
-  genes?: GeneKey[],
-): Genome {
-  const targets = genes ?? shuffle(GENE_KEYS).slice(0, count)
-  const child = {...genome}
-  for (const gene of targets) {
-    child[gene] = pick(levelsOf(gene).filter((l) => l !== genome[gene]))
-  }
-  return child
-}
-
-/** Uniform crossover. Returns null if the parents are identical. */
-export function crossover(a: Genome, b: Genome): Genome | null {
-  const differing = diffGenes(a, b)
-  if (differing.length < 2) return null
-  // Guarantee the child takes at least one differing gene from each parent.
-  const order = shuffle(differing)
-  const child = {...a}
-  child[order[0]] = b[order[0]]
-  for (const gene of order.slice(2)) {
-    if (Math.random() < 0.5) child[gene] = b[gene]
-  }
-  return child
-}
-
 export function describeGenome(genome: Genome): string {
   return GENE_KEYS.map(
     (gene) => `- ${GENES[gene].label}: ${level(gene, genome[gene]).direction}`,
   ).join('\n')
-}
-
-export function describeChange(
-  gene: GeneKey,
-  from: string,
-  to: string,
-): string {
-  return `${GENES[gene].label}: from "${level(gene, from).label}" to "${level(gene, to).label}" (${level(gene, to).direction})`
 }
 
 export function featuresOf(genome: Genome): string[] {

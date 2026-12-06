@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Atelier · Studio overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..800,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f8f7;--ink:#12272f;--mute:#566d73;--rule:#cfdcdb;--teal:#0c6f7a;--aqua:#8fd8d6;--sky:#a9cdf5;--mint:#d7f1e9;--blue:#2f5fb8;--amber:#8a5200;--font:'Recursive',ui-monospace,monospace;--col:1080px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;position:relative;background:var(--paper);color:var(--ink);font:400 12px/1.4 var(--font);font-variation-settings:"MONO" 1,"CASL" .25;font-variant-numeric:tabular-nums}
+.blob{position:absolute;border-radius:50%;filter:blur(38px);pointer-events:none}
+.b1{width:520px;height:300px;left:-160px;top:20px;background:radial-gradient(closest-side,var(--aqua),transparent)}
+.b2{width:600px;height:420px;right:-230px;top:-90px;background:radial-gradient(closest-side,var(--sky),transparent)}
+.b3{width:520px;height:380px;right:-220px;bottom:-130px;background:radial-gradient(closest-side,var(--aqua),transparent);opacity:.7}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.2;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.col{width:var(--col);margin:0 auto;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--rule)}
+.brand,.user,h1,.title,.btn,.status{display:flex;align-items:center}
+.brand{gap:8px;font-size:15px;font-weight:800;font-variation-settings:"MONO" 1,"CASL" 1;width:180px}
+nav{display:flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:99px;background:#ffffffb0}
+nav a{padding:5px 14px;border-radius:99px;color:var(--mute);text-decoration:none}
+nav a[aria-current]{background:var(--ink);color:#fff;font-weight:600}
+.user{gap:8px;width:180px;justify-content:flex-end;text-align:right;line-height:1.25}
+.user b{display:block}.user small{color:var(--mute);font-size:10.5px}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:var(--mint);border:1px solid #9fcfc4;font-size:9px;font-weight:700}
+.user .av{width:32px;height:32px;font-size:11px;background:linear-gradient(140deg,var(--aqua),var(--sky));border:0}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;padding:24px 0 18px}
+h1{gap:12px;font-size:32px;line-height:1.15;letter-spacing:-.045em;font-weight:750;font-variation-settings:"MONO" 1,"CASL" 1}
+.sub{color:var(--mute);margin-top:6px;font-size:13px}
+.actions{display:flex;gap:8px}
+.btn{gap:7px;height:34px;padding:0 16px;border-radius:99px;border:1px solid var(--rule);background:#ffffffc0;color:var(--ink);font:600 12px var(--font);font-variation-settings:inherit}
+.primary{background:linear-gradient(105deg,var(--teal),var(--blue));border:0;color:#fff;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:44px;background:#ffffffb8}
+.stat{padding:13px 26px 14px;border-left:1px solid var(--rule)}.stat:first-child{border:0}
+.stat span{color:var(--mute);font-size:11px;display:block}
+.stat strong{display:block;font-size:27px;line-height:1.3;letter-spacing:-.05em;font-weight:700}
+.stat em{font-style:normal;font-size:11px;color:var(--teal);font-weight:600}
+main section.table{margin-top:16px;border:1px solid var(--rule);border-radius:24px;background:#fffffff0;overflow:hidden}
+.title{justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--rule)}
+h2{font-size:14px;font-weight:750;letter-spacing:-.02em;font-variation-settings:"MONO" 1,"CASL" 1}
+.link{color:var(--teal);font-weight:700;text-decoration:none}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500;height:28px;background:#eef5f4}
+td{height:40px;border-top:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{padding-left:20px}
+td:first-child{font-weight:700}
+.lead{display:flex;align-items:center;gap:7px}
+.prog{display:flex;align-items:center;gap:9px}
+.track{width:90px;height:8px;border-radius:9px;background:#e1ecec;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--aqua),var(--teal))}
+.status{display:inline-flex;gap:6px;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ok{color:#086455;background:#e0f4ed;border-color:#b3ddce}
+.risk{color:var(--amber);background:#fff1d9;border-color:#ecd09b}
+.idle{color:var(--mute);background:#f3f6f6;border-color:var(--rule)}
+.idle::before{background:none;border:1.5px solid}
+.rev{color:var(--blue);background:#e8f0fd;border-color:#c1d3f3}
+.lower{display:grid;grid-template-columns:440px 1fr;margin-top:16px;border-top:1px solid var(--rule)}
+.lower>div{padding:14px 4px 0}
+.lower>div+div{border-left:1px solid var(--rule);padding-left:28px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row small{color:var(--mute);font-size:11px}
+.chart{display:block;margin-top:12px;font:11px var(--font);fill:var(--mute)}
+ul{list-style:none;margin-top:8px}
+li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--rule)}
+li:last-child{border:0}
+li .av{width:30px;height:30px;font-size:10px}
+li time{color:var(--mute);font-size:11px}
+q{display:block;color:var(--mute);font-variation-settings:"MONO" 1,"CASL" 1,"slnt" -8}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header class="col">
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#0c6f7a" d="M13 1c6 0 11 5 10 11s-4 11-11 11S0 18 1 11 7 1 13 1Z"/><circle cx="12" cy="12" r="4.5" fill="#bfeae6"/></svg>Atelier</div>
+  <nav><a href="#" aria-current="page">Overview</a><a href="#">Projects</a><a href="#">Clients</a><a href="#">Invoices</a><a href="#">Reports</a><a href="#">Settings</a></nav>
+  <div class="user"><div><b>Maya Okafor</b><small>Studio lead</small></div><span class="av">MO</span></div>
+</header>
+<main class="col">
+  <div class="hero">
+    <div>
+      <h1>Good morning, Maya <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#0c6f7a" stroke-width="2.2" stroke-linecap="round"><circle cx="20" cy="20" r="8" fill="#bfeae6"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4M8 8l3 3M29 29l3 3M8 32l3-3M29 11l3-3"/></svg></h1>
+      <p class="sub">Tuesday, March 11 · <b>3 deadlines this week</b></p>
+    </div>
+    <div class="actions">
+      <button class="btn"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 9V1M4 4l3-3 3 3M1 9v4h12V9"/></svg>Export report</button>
+      <button class="btn primary"><svg width="12" height="12" viewBox="0 0 12 12" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>New project</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>Active projects</span><strong>12</strong><em>+2 this month</em></div>
+    <div class="stat"><span>Hours logged this week</span><strong>164.5</strong><em>of 200 planned</em></div>
+    <div class="stat"><span>Outstanding invoices</span><strong>$48,250</strong><em>across 6 clients</em></div>
+    <div class="stat"><span>On-time delivery</span><strong>94%</strong><em>last 90 days</em></div>
+  </div>
+  <section class="table">
+    <div class="title"><h2>Projects</h2><a class="link" href="#">View all projects →</a></div>
+    <table>
+      <colgroup><col style="width:222px"><col style="width:200px"><col style="width:170px"><col style="width:80px"><col style="width:180px"><col></colgroup>
+      <thead><tr><th>Project</th><th>Client</th><th>Lead</th><th>Due</th><th>Progress</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Harbor Line rebrand</td><td>Harbor Line Ferries</td><td><div class="lead"><span class="av">JW</span>Jonas Weber</div></td><td>Mar 14</td><td><div class="prog"><div class="track"><i style="width:82%"></i></div>82%</div></td><td><span class="status ok">On track</span></td></tr>
+        <tr><td>Fieldwork app v2</td><td>Fieldwork Co-op</td><td><div class="lead"><span class="av">PR</span>Priya Raman</div></td><td>Mar 21</td><td><div class="prog"><div class="track"><i style="width:46%"></i></div>46%</div></td><td><span class="status risk">At risk</span></td></tr>
+        <tr><td>Annual report 2025</td><td>Lumen Foundation</td><td><div class="lead"><span class="av">MO</span>Maya Okafor</div></td><td>Mar 28</td><td><div class="prog"><div class="track"><i style="width:63%"></i></div>63%</div></td><td><span class="status ok">On track</span></td></tr>
+        <tr><td>Menu &amp; signage</td><td>Tavola Kitchen</td><td><div class="lead"><span class="av">SO</span>Sam Ortiz</div></td><td>Apr 2</td><td><div class="prog"><div class="track"><i style="width:18%"></i></div>18%</div></td><td><span class="status idle">Not started</span></td></tr>
+        <tr><td>Investor deck</td><td>Northbeam Energy</td><td><div class="lead"><span class="av">JW</span>Jonas Weber</div></td><td>Apr 9</td><td><div class="prog"><div class="track"><i style="width:71%"></i></div>71%</div></td><td><span class="status rev">In review</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="lower">
+    <div>
+      <div class="row"><h2>Weekly hours</h2><small>164.5 h logged</small></div>
+      <svg class="chart" width="408" height="174" viewBox="0 0 408 174">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f5fb8"/><stop offset="1" stop-color="#58bfbd"/></linearGradient>
+          <pattern id="d" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e3eeee"/><circle cx="3" cy="3" r="1.1" fill="#8fb6b8"/></pattern>
+        </defs>
+        <g fill="url(#d)"><rect x="22" y="22" width="36" height="128" rx="18"/><rect x="104" y="22" width="36" height="128" rx="18"/><rect x="186" y="22" width="36" height="128" rx="18"/><rect x="268" y="22" width="36" height="128" rx="18"/><rect x="350" y="22" width="36" height="128" rx="18"/></g>
+        <g fill="url(#g)"><rect x="22" y="50.8" width="36" height="99.2" rx="18"/><rect x="104" y="34.8" width="36" height="115.2" rx="18"/><rect x="186" y="57.2" width="36" height="92.8" rx="18"/><rect x="268" y="28.4" width="36" height="121.6" rx="18"/><rect x="350" y="52.4" width="36" height="97.6" rx="18"/></g>
+        <g text-anchor="middle"><g fill="#12272f" font-weight="700"><text x="40" y="14">31</text><text x="122" y="14">36</text><text x="204" y="14">29</text><text x="286" y="14">38</text><text x="368" y="14">30.5</text></g><text x="40" y="168">Mon</text><text x="122" y="168">Tue</text><text x="204" y="168">Wed</text><text x="286" y="168">Thu</text><text x="368" y="168">Fri</text></g>
+      </svg>
+    </div>
+    <div>
+      <h2>Activity</h2>
+      <ul>
+        <li><span class="av">PR</span><div><b>Priya</b> moved “Onboarding flow” to <span class="status rev">Review</span></div><time>12 min ago</time></li>
+        <li><span class="av"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#086455" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7.5 3.5 3.5L12 3.5"/></svg></span><div>Invoice <b>#1042</b> to Lumen Foundation was paid</div><time>1 h ago</time></li>
+        <li><span class="av">SO</span><div><b>Sam</b> commented on “Menu &amp; signage”:<q>Client approved the second palette.</q></div><time>3 h ago</time></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<div class="grain"></div>
+</body>
+</html>

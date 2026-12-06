@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier · Studio overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#270950;--pink:#f8d3ef;--font:'Outfit',sans-serif;--r:28px;--line:1.5px solid var(--ink)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;overflow:hidden;position:relative;background:var(--pink);color:var(--ink);font:400 14px/1.35 var(--font)}
+svg{display:block}
+.abs,.panel{position:absolute}
+.panel{background:var(--pink);border:var(--line);border-radius:var(--r)}
+.dark{background:var(--ink);color:var(--pink);border-color:var(--ink)}
+h2{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.neat{position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,var(--ink) 0 48px,transparent 48px 96px) top/100% 7px no-repeat,repeating-linear-gradient(90deg,transparent 0 48px,var(--ink) 48px 96px) bottom/100% 7px no-repeat,repeating-linear-gradient(var(--ink) 0 48px,transparent 48px 96px) right/7px 100% no-repeat}
+
+nav{left:20px;top:20px;width:200px;height:860px;padding:28px 12px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:600;letter-spacing:-.03em;padding:0 12px 34px}
+nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:22px;font-size:15px}
+nav a.on{background:var(--pink);color:var(--ink);font-weight:600}
+nav svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 6px 0;border-top:1px dashed var(--pink)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-weight:600;flex:none}
+.me small{display:block;font-size:12.5px;font-weight:300}
+
+header{left:260px;top:34px}
+h1{font-size:54px;line-height:1.05;font-weight:500;letter-spacing:-.035em}
+header p{font-size:17px;margin-top:6px}
+.actions{right:32px;top:52px;display:flex;gap:10px}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:var(--line);background:var(--pink);color:var(--ink);font:500 15px var(--font);display:flex;align-items:center;gap:9px}
+.btn.dark{background:var(--ink);color:var(--pink)}
+
+.stat{height:140px;padding:18px 22px}
+.stat label{display:block;font-weight:500}
+.stat b{display:block;font-size:48px;line-height:1.15;font-weight:300;letter-spacing:-.04em}
+.stat b em{font-style:normal;font-size:18px;letter-spacing:0;margin-left:6px}
+.stat span{display:block;font-size:13px}
+.viz{position:absolute;right:20px;top:50px}
+
+.table{left:256px;top:320px;width:806px;height:376px;padding:20px 24px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.link{font-weight:500;border-bottom:1.5px solid;padding-bottom:1px;margin-right:16px}
+.row{display:grid;grid-template-columns:200px 106px 56px 148px 104px;column-gap:12px;align-items:center;height:56px;border-top:1px solid var(--ink)}
+.row.th{height:30px;border:0;font-size:12px;font-weight:500}
+.row strong{display:block;font-weight:600;font-size:15px}
+.row small{display:block;font-size:12.5px;font-weight:300}
+.row>span:nth-child(2){font-size:13.5px;white-space:nowrap}
+.course{display:flex;align-items:center;gap:10px;font-weight:500;font-variant-numeric:tabular-nums}
+.course i{position:relative;width:104px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 7px)}
+.course i:before{content:"";position:absolute;left:0;top:-2px;height:6px;border-radius:3px;width:var(--p);background:var(--ink)}
+.course i:after{content:"";position:absolute;left:calc(var(--p) - 6px);top:-5px;width:12px;height:12px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.st{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:500;white-space:nowrap;justify-self:start}
+.st svg{width:11px;height:11px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.st.risk{background:var(--ink);color:var(--pink)}
+
+.chart{left:1038px;top:340px;width:378px;height:336px;padding:22px 24px;outline:7px solid var(--pink)}
+.chart p{font-size:13px;margin-top:2px;font-weight:300}
+.chart svg{margin-top:18px;font:500 13px var(--font);fill:var(--pink)}
+
+.log{left:520px;top:712px;width:896px;height:164px;padding:18px 26px}
+.log ol{list-style:none;display:grid;grid-template-columns:1fr 1fr 1.2fr;column-gap:24px;margin-top:14px;position:relative}
+.log ol:before{content:"";position:absolute;left:0;right:0;top:5px;border-top:1.5px dashed var(--ink)}
+.log li{position:relative;padding-top:22px;line-height:1.35}
+.log li:before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);box-sizing:border-box}
+.log time{display:block;font-size:12px;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+<svg class="abs" width="1440" height="900" viewBox="0 0 1440 900" style="left:0;top:0" aria-hidden="true">
+ <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#270950"/><circle cx="6.5" cy="6.5" r=".7" fill="#270950"/></pattern></defs>
+ <path d="M720 0C730 70 800 62 850 104S960 160 1050 118S1130 20 1120 0Z" fill="url(#dots)" opacity=".55"/>
+ <path d="M220 750C290 690 350 710 420 748S510 830 500 900H220Z" fill="url(#dots)" opacity=".4"/>
+ <g fill="none" stroke="#270950" stroke-width="1" opacity=".55">
+  <path d="M690 0C700 94 794 82 846 126S974 188 1070 140S1160 30 1148 0"/>
+  <path d="M652 0C664 122 780 106 840 154S990 220 1096 164S1196 44 1180 0"/>
+  <path d="M606 0C620 150 762 136 832 184S1010 254 1128 190S1236 60 1218 0"/>
+  <path d="M220 722C300 662 372 684 446 728S540 822 532 900"/>
+  <path d="M220 690C310 628 396 654 474 704S576 810 566 900"/>
+  <path d="M1440 230C1360 250 1350 300 1260 302S1130 270 1080 312"/>
+  <path d="M372 794L720 0M372 794L1440 90M372 794L1440 560" stroke-dasharray="2 6"/>
+ </g>
+</svg>
+<div class="neat"></div>
+
+<nav class="panel dark">
+ <div class="logo"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><circle cx="12" cy="12" r="10"/><path d="M12 4l4 14-4-3-4 3z" fill="currentColor"/></svg>Atelier</div>
+ <a class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Overview</a>
+ <a><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M8 6V4h8v2"/></svg>Projects</a>
+ <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c1-8 13-8 14 0M17 5a3.5 3.5 0 010 7M19 15c2 1 3 3 3 5"/></svg>Clients</a>
+ <a><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3.500-2-3.500 2-3.500-2L5 21zM9 8h6M9 12h6"/></svg>Invoices</a>
+ <a><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>Reports</a>
+ <a><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</a>
+ <div class="me"><div class="av">MO</div><div><div>Maya Okafor</div><small>Studio lead</small></div></div>
+</nav>
+
+<header class="abs"><h1>Good morning, Maya</h1><p>Tuesday, March 11 · 3 deadlines this week</p></header>
+<div class="abs actions">
+ <button class="btn"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Export report</button>
+ <button class="btn dark"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New project</button>
+</div>
+
+<section class="panel stat" style="left:256px;top:158px;width:240px">
+ <label>Active projects</label><b>12</b><span>+2 this month</span>
+ <svg class="viz" width="70" height="52" fill="#270950" stroke="#270950" stroke-width="1.5"><g><circle cx="7" cy="7" r="5"/><circle cx="26" cy="7" r="5"/><circle cx="45" cy="7" r="5"/><circle cx="64" cy="7" r="5"/><circle cx="7" cy="26" r="5"/><circle cx="26" cy="26" r="5"/><circle cx="45" cy="26" r="5"/><circle cx="64" cy="26" r="5"/><circle cx="7" cy="45" r="5"/><circle cx="26" cy="45" r="5"/><circle cx="45" cy="45" r="5" fill="none"/><circle cx="64" cy="45" r="5" fill="none"/></g></svg>
+</section>
+<section class="panel stat" style="left:512px;top:142px;width:284px">
+ <label>Hours logged this week</label><b>164.5</b><span>of 200 planned</span>
+ <svg class="viz" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#270950"><circle cx="36" cy="36" r="30" stroke-width="2" stroke-dasharray="2 4"/><circle cx="36" cy="36" r="30" stroke-width="9" pathLength="200" stroke-dasharray="164.500 200" transform="rotate(-90 36 36)"/></svg>
+</section>
+<section class="panel stat dark" style="left:812px;top:166px;width:320px;height:136px;outline:7px solid var(--pink)">
+ <label>Outstanding invoices</label><b>$48,250</b><span>across 6 clients</span>
+</section>
+<section class="panel stat" style="left:1148px;top:140px;width:268px">
+ <label>On-time delivery</label><b>94%</b><span>last 90 days</span>
+ <svg class="viz" width="76" height="60" fill="none" stroke="#270950" stroke-width="2"><path d="M4 52C18 50 18 30 34 32S50 14 68 10" stroke-dasharray="4 4"/><circle cx="4" cy="52" r="3" fill="#270950"/><circle cx="68" cy="10" r="6" fill="#270950"/></svg>
+</section>
+
+<section class="panel table">
+ <div class="head"><h2>Projects</h2><a class="link">View all projects</a></div>
+ <div class="row th"><span>Project · Client</span><span>Lead</span><span>Due</span><span>Progress</span><span>Status</span></div>
+ <div class="row"><span><strong>Harbor Line rebrand</strong><small>Harbor Line Ferries</small></span><span>Jonas Weber</span><span>Mar 14</span><span class="course"><i style="--p:82%"></i>82%</span><span class="st"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/></svg>On track</span></div>
+ <div class="row"><span><strong>Fieldwork app v2</strong><small>Fieldwork Co-op</small></span><span>Priya Raman</span><span>Mar 21</span><span class="course"><i style="--p:46%"></i>46%</span><span class="st risk"><svg viewBox="0 0 12 12"><path d="M6 1l5 10H1z"/></svg>At risk</span></div>
+ <div class="row"><span><strong>Annual report 2025</strong><small>Lumen Foundation</small></span><span>Maya Okafor</span><span>Mar 28</span><span class="course"><i style="--p:63%"></i>63%</span><span class="st"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/></svg>On track</span></div>
+ <div class="row"><span><strong>Menu &amp; signage</strong><small>Tavola Kitchen</small></span><span>Sam Ortiz</span><span>Apr 2</span><span class="course"><i style="--p:18%"></i>18%</span><span class="st"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500" fill="none"/></svg>Not started</span></div>
+ <div class="row"><span><strong>Investor deck</strong><small>Northbeam Energy</small></span><span>Jonas Weber</span><span>Apr 9</span><span class="course"><i style="--p:71%"></i>71%</span><span class="st"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500" fill="none"/><path d="M6 1.500a4.500 4.500 0 000 9z"/></svg>In review</span></div>
+</section>
+
+<section class="panel dark chart">
+ <h2>Weekly hours</h2><p>164.5 of 200 planned</p>
+ <svg width="328" height="238" viewBox="0 0 328 238">
+  <path d="M0 24H328" stroke="#f8d3ef" stroke-dasharray="3 5"/><text x="328" y="14" text-anchor="end" font-weight="300">40 h</text>
+  <!-- 40h = 184px -->
+  <rect x="8" y="65.400" width="40" height="142.600" rx="20"/><rect x="76" y="42.400" width="40" height="165.600" rx="20"/><rect x="144" y="74.600" width="40" height="133.400" rx="20"/><rect x="212" y="33.200" width="40" height="174.800" rx="20"/><rect x="280" y="67.700" width="40" height="140.300" rx="20"/>
+  <g fill="#270950" text-anchor="middle" font-weight="600"><text x="28" y="90">31</text><text x="96" y="67">36</text><text x="164" y="99">29</text><text x="232" y="58">38</text><text x="300" y="92">30.5</text></g>
+  <g text-anchor="middle"><text x="28" y="232">Mon</text><text x="96" y="232">Tue</text><text x="164" y="232">Wed</text><text x="232" y="232">Thu</text><text x="300" y="232">Fri</text></g>
+ </svg>
+</section>
+
+<svg class="abs" style="left:307px;top:729px" width="130" height="130" viewBox="-65 -65 130 130" fill="#270950" stroke="#270950" aria-hidden="true">
+ <circle r="48" fill="#f8d3ef"/><circle r="56" fill="none" stroke-width="7" stroke-dasharray="1 4.864"/><circle r="38" fill="none" stroke-dasharray="2 4"/>
+ <path d="M0-60L8-8L0 0ZM60 0L8 8L0 0ZM0 60L-8 8L0 0ZM-60 0L-8-8L0 0Z"/><path d="M0-60L-8-8L0 0ZM60 0L8-8L0 0ZM0 60L8 8L0 0ZM-60 0L-8 8L0 0Z" fill="#f8d3ef"/><circle r="4" fill="#f8d3ef"/>
+</svg>
+
+<section class="panel log">
+ <h2>Activity</h2>
+ <ol>
+  <li>Priya moved “Onboarding flow” to Review<time>12 min ago</time></li>
+  <li>Invoice #1042 to Lumen Foundation was paid<time>1 h ago</time></li>
+  <li>Sam commented on “Menu &amp; signage”: “Client approved the second palette.”<time>3 h ago</time></li>
+ </ol>
+</section>
+</body>
+</html>

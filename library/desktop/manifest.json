@@ -1,0 +1,1216 @@
+{
+  "formFactor": "desktop",
+  "specimens": [
+    {
+      "createdAt": "2026-12-06T00:51:00.523Z",
+      "genome": {
+        "composition": "bands",
+        "density": "dense",
+        "typography": "geometric",
+        "palette": "paper",
+        "hue": "violet",
+        "shape": "organic",
+        "surface": "tactile",
+        "hierarchy": "quiet",
+        "personality": "luxurious",
+        "ornament": "none"
+      },
+      "id": "eTg7bRu_P_",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:04.427Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "balanced",
+        "typography": "grotesk",
+        "palette": "vivid",
+        "hue": "warm",
+        "shape": "sharp",
+        "surface": "elevated",
+        "hierarchy": "quiet",
+        "personality": "minimal",
+        "ornament": "dataviz"
+      },
+      "id": "gydqVsYNlI",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:11.059Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "airy",
+        "typography": "mono",
+        "palette": "accent",
+        "hue": "achromatic",
+        "shape": "soft",
+        "surface": "ruled",
+        "hierarchy": "dramatic",
+        "personality": "friendly",
+        "ornament": "texture"
+      },
+      "id": "tshwxcXD7Q",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:30.086Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "dense",
+        "typography": "display",
+        "palette": "dark",
+        "hue": "earthy",
+        "shape": "subtle",
+        "surface": "layered",
+        "hierarchy": "balanced",
+        "personality": "brutalist",
+        "ornament": "icons"
+      },
+      "id": "LeYKh0MWFD",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:41.142Z",
+      "genome": {
+        "composition": "focused",
+        "density": "balanced",
+        "typography": "geometric",
+        "palette": "tinted",
+        "hue": "green",
+        "shape": "organic",
+        "surface": "flat",
+        "hierarchy": "dramatic",
+        "personality": "retro",
+        "ornament": "geometric"
+      },
+      "id": "aiP0L7ftD0",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:44.885Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "airy",
+        "typography": "display",
+        "palette": "stark",
+        "hue": "cool",
+        "shape": "sharp",
+        "surface": "flat",
+        "hierarchy": "dramatic",
+        "personality": "playful",
+        "ornament": "icons"
+      },
+      "id": "iMb4F0QBao",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:51:45.611Z",
+      "genome": {
+        "composition": "focused",
+        "density": "airy",
+        "typography": "humanist",
+        "palette": "paper",
+        "hue": "achromatic",
+        "shape": "subtle",
+        "surface": "elevated",
+        "hierarchy": "balanced",
+        "personality": "technical",
+        "ornament": "none"
+      },
+      "id": "844-uACk-Z",
+      "influence": "a vintage field guide or botanical plate",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:52:02.645Z",
+      "genome": {
+        "composition": "bento",
+        "density": "balanced",
+        "typography": "serif",
+        "palette": "dark",
+        "hue": "violet",
+        "shape": "subtle",
+        "surface": "tactile",
+        "hierarchy": "dramatic",
+        "personality": "playful",
+        "ornament": "texture"
+      },
+      "id": "iWeicLIRh6",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:52:21.518Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "vivid",
+        "hue": "green",
+        "shape": "soft",
+        "surface": "ruled",
+        "hierarchy": "balanced",
+        "personality": "technical",
+        "ornament": "none"
+      },
+      "id": "uUIkVlkDge",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:52:23.522Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "balanced",
+        "typography": "display",
+        "palette": "stark",
+        "hue": "cool",
+        "shape": "organic",
+        "surface": "ruled",
+        "hierarchy": "balanced",
+        "personality": "brutalist",
+        "ornament": "geometric"
+      },
+      "id": "ny2Whqufdu",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:52:29.480Z",
+      "genome": {
+        "composition": "bento",
+        "density": "airy",
+        "typography": "mono",
+        "palette": "tinted",
+        "hue": "violet",
+        "shape": "sharp",
+        "surface": "layered",
+        "hierarchy": "quiet",
+        "personality": "organic",
+        "ornament": "geometric"
+      },
+      "id": "sxqcxOTvjf",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:05.604Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "dense",
+        "typography": "humanist",
+        "palette": "accent",
+        "hue": "cool",
+        "shape": "subtle",
+        "surface": "flat",
+        "hierarchy": "quiet",
+        "personality": "organic",
+        "ornament": "dataviz"
+      },
+      "id": "T6b6CXgMgR",
+      "influence": "Japanese stationery and packaging",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:07.985Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "dense",
+        "typography": "humanist",
+        "palette": "vivid",
+        "hue": "achromatic",
+        "shape": "organic",
+        "surface": "tactile",
+        "hierarchy": "dramatic",
+        "personality": "minimal",
+        "ornament": "texture"
+      },
+      "id": "ZnbIQuu9Fh",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:10.565Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "balanced",
+        "typography": "serif",
+        "palette": "tinted",
+        "hue": "green",
+        "shape": "subtle",
+        "surface": "layered",
+        "hierarchy": "balanced",
+        "personality": "friendly",
+        "ornament": "dataviz"
+      },
+      "id": "hb5oJRtn46",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:10.826Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "airy",
+        "typography": "serif",
+        "palette": "paper",
+        "hue": "warm",
+        "shape": "soft",
+        "surface": "elevated",
+        "hierarchy": "dramatic",
+        "personality": "retro",
+        "ornament": "icons"
+      },
+      "id": "xSnbpa1QcO",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:46.717Z",
+      "genome": {
+        "composition": "bands",
+        "density": "airy",
+        "typography": "serif",
+        "palette": "paper",
+        "hue": "earthy",
+        "shape": "sharp",
+        "surface": "tactile",
+        "hierarchy": "balanced",
+        "personality": "friendly",
+        "ornament": "texture"
+      },
+      "id": "9RDsjGMdFb",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:53:52.136Z",
+      "genome": {
+        "composition": "bento",
+        "density": "airy",
+        "typography": "geometric",
+        "palette": "stark",
+        "hue": "green",
+        "shape": "soft",
+        "surface": "layered",
+        "hierarchy": "dramatic",
+        "personality": "luxurious",
+        "ornament": "dataviz"
+      },
+      "id": "XmVzxYwHx9",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:monochrome",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:01.398Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "dense",
+        "typography": "mono",
+        "palette": "accent",
+        "hue": "earthy",
+        "shape": "organic",
+        "surface": "elevated",
+        "hierarchy": "quiet",
+        "personality": "technical",
+        "ornament": "geometric"
+      },
+      "id": "DL9rcRZe4z",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:02.449Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "balanced",
+        "typography": "geometric",
+        "palette": "stark",
+        "hue": "violet",
+        "shape": "soft",
+        "surface": "flat",
+        "hierarchy": "balanced",
+        "personality": "minimal",
+        "ornament": "texture"
+      },
+      "id": "J2E_Kk3Utp",
+      "influence": "a nautical chart",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:monochrome",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:25.856Z",
+      "genome": {
+        "composition": "bands",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "tinted",
+        "hue": "cool",
+        "shape": "sharp",
+        "surface": "elevated",
+        "hierarchy": "dramatic",
+        "personality": "retro",
+        "ornament": "none"
+      },
+      "id": "1N5v-rhfe2",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:sharp",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:28.326Z",
+      "genome": {
+        "composition": "focused",
+        "density": "dense",
+        "typography": "mono",
+        "palette": "dark",
+        "hue": "violet",
+        "shape": "soft",
+        "surface": "ruled",
+        "hierarchy": "quiet",
+        "personality": "retro",
+        "ornament": "dataviz"
+      },
+      "id": "Hg1ZP1jajt",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:mid",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:41.576Z",
+      "genome": {
+        "composition": "bands",
+        "density": "airy",
+        "typography": "display",
+        "palette": "accent",
+        "hue": "warm",
+        "shape": "organic",
+        "surface": "layered",
+        "hierarchy": "dramatic",
+        "personality": "organic",
+        "ornament": "none"
+      },
+      "id": "mxyYB1o0u2",
+      "influence": "early Macintosh system software",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat",
+        "trait:bold",
+        "trait:warm",
+        "trait:airy",
+        "trait:organic",
+        "trait:editorial",
+        "trait:crafted",
+        "trait:friendly"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:54:45.644Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "balanced",
+        "typography": "display",
+        "palette": "dark",
+        "hue": "achromatic",
+        "shape": "soft",
+        "surface": "flat",
+        "hierarchy": "quiet",
+        "personality": "technical",
+        "ornament": "geometric"
+      },
+      "id": "FbVlLpj-dk",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:monochrome",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:55:01.572Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "airy",
+        "typography": "mono",
+        "palette": "vivid",
+        "hue": "cool",
+        "shape": "soft",
+        "surface": "flat",
+        "hierarchy": "quiet",
+        "personality": "luxurious",
+        "ornament": "none"
+      },
+      "id": "20VLe7qVCR",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:55:13.670Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "airy",
+        "typography": "geometric",
+        "palette": "vivid",
+        "hue": "warm",
+        "shape": "subtle",
+        "surface": "ruled",
+        "hierarchy": "quiet",
+        "personality": "playful",
+        "ornament": "texture"
+      },
+      "id": "i50_Obom_x",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:55:34.259Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "balanced",
+        "typography": "humanist",
+        "palette": "tinted",
+        "hue": "green",
+        "shape": "soft",
+        "surface": "tactile",
+        "hierarchy": "quiet",
+        "personality": "minimal",
+        "ornament": "none"
+      },
+      "id": "Ydc65ZMXxL",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:monochrome",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:55:35.655Z",
+      "genome": {
+        "composition": "focused",
+        "density": "airy",
+        "typography": "grotesk",
+        "palette": "accent",
+        "hue": "violet",
+        "shape": "organic",
+        "surface": "flat",
+        "hierarchy": "balanced",
+        "personality": "brutalist",
+        "ornament": "icons"
+      },
+      "id": "J3avaJsFTl",
+      "influence": "museum exhibition wall labels",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:55:35.993Z",
+      "genome": {
+        "composition": "bento",
+        "density": "balanced",
+        "typography": "grotesk",
+        "palette": "stark",
+        "hue": "earthy",
+        "shape": "organic",
+        "surface": "ruled",
+        "hierarchy": "dramatic",
+        "personality": "playful",
+        "ornament": "icons"
+      },
+      "id": "W3D08cNjCB",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:56:07.230Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "dense",
+        "typography": "humanist",
+        "palette": "dark",
+        "hue": "cool",
+        "shape": "sharp",
+        "surface": "elevated",
+        "hierarchy": "balanced",
+        "personality": "brutalist",
+        "ornament": "dataviz"
+      },
+      "id": "Rs8O8Cjq2i",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:sharp",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:56:26.752Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "balanced",
+        "typography": "geometric",
+        "palette": "tinted",
+        "hue": "warm",
+        "shape": "subtle",
+        "surface": "tactile",
+        "hierarchy": "balanced",
+        "personality": "luxurious",
+        "ornament": "icons"
+      },
+      "id": "1yXlwZOjIK",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:56:26.964Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "balanced",
+        "typography": "serif",
+        "palette": "paper",
+        "hue": "achromatic",
+        "shape": "sharp",
+        "surface": "ruled",
+        "hierarchy": "quiet",
+        "personality": "playful",
+        "ornament": "geometric"
+      },
+      "id": "liaAzW9JYQ",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:56:35.545Z",
+      "genome": {
+        "composition": "bento",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "paper",
+        "hue": "earthy",
+        "shape": "subtle",
+        "surface": "tactile",
+        "hierarchy": "balanced",
+        "personality": "organic",
+        "ornament": "dataviz"
+      },
+      "id": "TeX2Yr0Az0",
+      "influence": "a vintage field guide or botanical plate",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:56:50.257Z",
+      "genome": {
+        "composition": "bands",
+        "density": "dense",
+        "typography": "display",
+        "palette": "stark",
+        "hue": "achromatic",
+        "shape": "subtle",
+        "surface": "elevated",
+        "hierarchy": "quiet",
+        "personality": "friendly",
+        "ornament": "texture"
+      },
+      "id": "ZWS0-KBPZk",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:monochrome",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:57:07.202Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "airy",
+        "typography": "serif",
+        "palette": "vivid",
+        "hue": "earthy",
+        "shape": "organic",
+        "surface": "ruled",
+        "hierarchy": "dramatic",
+        "personality": "brutalist",
+        "ornament": "none"
+      },
+      "id": "_58WDt__TJ",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:57:14.338Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "balanced",
+        "typography": "geometric",
+        "palette": "accent",
+        "hue": "cool",
+        "shape": "sharp",
+        "surface": "layered",
+        "hierarchy": "dramatic",
+        "personality": "organic",
+        "ornament": "geometric"
+      },
+      "id": "wPGSE6RqML",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:sharp",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:57:16.037Z",
+      "genome": {
+        "composition": "bands",
+        "density": "airy",
+        "typography": "mono",
+        "palette": "dark",
+        "hue": "warm",
+        "shape": "sharp",
+        "surface": "elevated",
+        "hierarchy": "balanced",
+        "personality": "playful",
+        "ornament": "icons"
+      },
+      "id": "4WNcWsowK0",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:57:35.833Z",
+      "genome": {
+        "composition": "focused",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "vivid",
+        "hue": "green",
+        "shape": "sharp",
+        "surface": "layered",
+        "hierarchy": "dramatic",
+        "personality": "friendly",
+        "ornament": "dataviz"
+      },
+      "id": "wGdAan64L5",
+      "influence": "a library card catalogue",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:sans-only",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:57:47.895Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "airy",
+        "typography": "humanist",
+        "palette": "stark",
+        "hue": "warm",
+        "shape": "organic",
+        "surface": "tactile",
+        "hierarchy": "quiet",
+        "personality": "retro",
+        "ornament": "texture"
+      },
+      "id": "5S8yx5Az9K",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:06.547Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "dense",
+        "typography": "serif",
+        "palette": "dark",
+        "hue": "green",
+        "shape": "organic",
+        "surface": "flat",
+        "hierarchy": "balanced",
+        "personality": "organic",
+        "ornament": "geometric"
+      },
+      "id": "VBuDiRInh3",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:17.253Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "dense",
+        "typography": "humanist",
+        "palette": "tinted",
+        "hue": "violet",
+        "shape": "soft",
+        "surface": "layered",
+        "hierarchy": "dramatic",
+        "personality": "luxurious",
+        "ornament": "none"
+      },
+      "id": "UYsh2tyMP1",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:20.464Z",
+      "genome": {
+        "composition": "bento",
+        "density": "balanced",
+        "typography": "display",
+        "palette": "vivid",
+        "hue": "achromatic",
+        "shape": "subtle",
+        "surface": "layered",
+        "hierarchy": "quiet",
+        "personality": "minimal",
+        "ornament": "icons"
+      },
+      "id": "oFSzWRNWzN",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:34.993Z",
+      "genome": {
+        "composition": "bands",
+        "density": "balanced",
+        "typography": "mono",
+        "palette": "tinted",
+        "hue": "earthy",
+        "shape": "soft",
+        "surface": "elevated",
+        "hierarchy": "dramatic",
+        "personality": "technical",
+        "ornament": "dataviz"
+      },
+      "id": "2q3uP-a4z2",
+      "influence": "mid-century airline ephemera",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:55.893Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "balanced",
+        "typography": "display",
+        "palette": "paper",
+        "hue": "earthy",
+        "shape": "sharp",
+        "surface": "flat",
+        "hierarchy": "balanced",
+        "personality": "retro",
+        "ornament": "geometric"
+      },
+      "id": "qkZGmxovdn",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:mono",
+        "measured:shape:sharp",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:58:58.464Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "dense",
+        "typography": "serif",
+        "palette": "stark",
+        "hue": "warm",
+        "shape": "subtle",
+        "surface": "ruled",
+        "hierarchy": "dramatic",
+        "personality": "technical",
+        "ornament": "none"
+      },
+      "id": "Wq2GKoWOF1",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:type:mono",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:04.165Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "airy",
+        "typography": "humanist",
+        "palette": "accent",
+        "hue": "achromatic",
+        "shape": "subtle",
+        "surface": "tactile",
+        "hierarchy": "quiet",
+        "personality": "friendly",
+        "ornament": "icons"
+      },
+      "id": "gUlyrQDdFm",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:15.688Z",
+      "genome": {
+        "composition": "focused",
+        "density": "dense",
+        "typography": "mono",
+        "palette": "paper",
+        "hue": "cool",
+        "shape": "organic",
+        "surface": "ruled",
+        "hierarchy": "balanced",
+        "personality": "friendly",
+        "ornament": "texture"
+      },
+      "id": "VE4rGHpIVy",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:46.714Z",
+      "genome": {
+        "composition": "multipane",
+        "density": "airy",
+        "typography": "geometric",
+        "palette": "accent",
+        "hue": "earthy",
+        "shape": "soft",
+        "surface": "layered",
+        "hierarchy": "balanced",
+        "personality": "brutalist",
+        "ornament": "geometric"
+      },
+      "id": "i5exDDxtGA",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:47.612Z",
+      "genome": {
+        "composition": "focused",
+        "density": "dense",
+        "typography": "geometric",
+        "palette": "tinted",
+        "hue": "achromatic",
+        "shape": "subtle",
+        "surface": "flat",
+        "hierarchy": "quiet",
+        "personality": "brutalist",
+        "ornament": "none"
+      },
+      "id": "bz4IC6xoyc",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:soft",
+        "measured:depth:flat"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:50.615Z",
+      "genome": {
+        "composition": "bento",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "accent",
+        "hue": "warm",
+        "shape": "sharp",
+        "surface": "tactile",
+        "hierarchy": "dramatic",
+        "personality": "minimal",
+        "ornament": "icons"
+      },
+      "id": "5wuLATotbZ",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:depth:shadows"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T00:59:54.779Z",
+      "genome": {
+        "composition": "editorial",
+        "density": "balanced",
+        "typography": "mono",
+        "palette": "dark",
+        "hue": "violet",
+        "shape": "organic",
+        "surface": "elevated",
+        "hierarchy": "balanced",
+        "personality": "luxurious",
+        "ornament": "texture"
+      },
+      "id": "mey9VEzfI3",
+      "influence": "a vintage field guide or botanical plate",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:shadows"
+      ]
+    }
+  ]
+}

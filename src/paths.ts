@@ -1,3 +1,5 @@
+import type {FormFactor} from '@/lib/form-factors'
+
 export const paths = {
   design: (sessionId: string, designId: string) =>
     `/api/sessions/${sessionId}/designs/${designId}`,
@@ -6,5 +8,6 @@ export const paths = {
   home: '/',
   result: (sessionId: string) => `/s/${sessionId}/result`,
   session: (sessionId: string) => `/s/${sessionId}`,
-  sessionState: (sessionId: string) => `/api/sessions/${sessionId}`,
+  specimen: (formFactor: FormFactor, specimenId: string) =>
+    `/api/library/${formFactor}/${specimenId}`,
 }

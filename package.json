@@ -12,6 +12,7 @@
     "dev": "next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "library:build": "tsx --conditions=react-server scripts/build-library.ts",
     "lint": "eslint .",
     "prod": "next start",
     "simulate": "vitest run src/lib/simulate.test.ts --silent=false",
@@ -44,6 +45,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

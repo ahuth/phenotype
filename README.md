@@ -1,7 +1,8 @@
 # Phenotype
 
 Design through selection. Describe what you want to design, then keep answering one question:
-**which do you prefer?** Phenotype learns your taste from your choices and decides what to show next.
+**which do you prefer?** Your choices reveal your taste; Phenotype then designs concepts for your
+product in that taste.
 
 ## Run it
 
@@ -9,6 +10,7 @@ Design through selection. Describe what you want to design, then keep answering 
 npm install
 cp .env.example .env
 npm run db:migrate   # create the local database (after `npm run db:generate`)
+npm run library:build -- desktop 50   # once per form factor; also `mobile`
 npm run dev
 ```
 
@@ -22,15 +24,17 @@ plan. There's no API key support. `PHENOTYPE_MODEL` picks the model (`claude-son
 ## Using it
 
 - `←` / `→` pick a side, `B` both are good, `N` neither, `F` view full size, `Space` flip between them.
-- **Lab notes** shows what each round is testing, what's been learned, and what it has cost.
-- **I like where this is going** shows your direction: the favorite design, your learned taste profile,
-  extracted tokens, a mood board, and a design brief you can hand to a coding agent. Rate it 1-5.
-- Phenotype keeps a pool of designs, shows the most informative pair, and breeds new designs in the
-  background from what you pick.
+- Comparisons are instant: they come from a pre-built library of design languages (`library/`).
+- **Lab notes** shows what each round is testing and what's been learned.
+- **Reveal my taste** shows what your choices revealed and three concepts for your product (started in
+  the background after 10 choices). Choose one, rate it 1-5, take its tokens, or write a brief for a
+  coding agent.
 
 ## Other commands
 
-- `npm run simulate`: compare selection strategies against a synthetic user (no AI cost).
+- `npm run library:build -- <desktop|mobile> [count]`: build or top up a specimen library (about
+  $0.10-0.20 per design on Sonnet). Use `--model` to pick the model.
+- `npm run simulate`: test the elicitation strategy against synthetic users (no AI cost).
 - `npm run validate`: format, lint, types and tests.
 - `npm run db:generate` after changing `src/db/schema.ts`, then `npm run db:migrate`. Production
   migrates on startup.

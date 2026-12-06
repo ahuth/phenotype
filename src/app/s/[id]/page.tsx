@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation'
-import {after} from 'next/server'
 import Arena from '@/components/Arena'
-import {getOwnedSession, hasStalledWork, runPending} from '@/lib/session'
+import {loadLibrary} from '@/lib/library'
+import {getOwnedSession} from '@/lib/session'
 import {arenaState} from '@/lib/session/view'
 
 export default async function SessionPage({
@@ -12,6 +12,8 @@ export default async function SessionPage({
   const {id} = await params
   const session = await getOwnedSession(id)
   if (!session) notFound()
-  if (hasStalledWork(session)) after(() => runPending(id))
-  return <Arena initial={arenaState(session)} prompt={session.prompt} />
+  const {specimens} = await loadLibrary(session.formFactor)
+  return (
+    <Arena initial={arenaState(session, specimens)} prompt={session.prompt} />
+  )
 }

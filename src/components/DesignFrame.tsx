@@ -1,22 +1,27 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
-
-const VIEWPORT_WIDTH = 1440
-const VIEWPORT_HEIGHT = 900
+import {FORM_FACTORS, type FormFactor} from '@/lib/form-factors'
 
 type Props = {
-  /** Render at real size, filling the container, instead of a scaled-down 1440×900 preview. */
+  /** Render at real size instead of a scaled-down preview. */
   actualSize?: boolean
+  formFactor: FormFactor
   src: string
   title: string
 }
 
 /**
  * Renders untrusted generated HTML in a fully sandboxed iframe (no scripts, opaque origin), scaled
- * down so a 1440px-wide desktop design fits its container.
+ * so the form factor's whole viewport fits its container.
  */
-export default function DesignFrame({actualSize, src, title}: Props) {
+export default function DesignFrame({
+  actualSize,
+  formFactor,
+  src,
+  title,
+}: Props) {
+  const {height, width} = FORM_FACTORS[formFactor]
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
 
@@ -25,19 +30,21 @@ export default function DesignFrame({actualSize, src, title}: Props) {
     const el = ref.current
     if (!el) return
     const observer = new ResizeObserver(([entry]) =>
-      setScale(entry.contentRect.width / VIEWPORT_WIDTH),
+      setScale(entry.contentRect.width / width),
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [actualSize])
+  }, [actualSize, width])
 
   if (actualSize) {
     return (
       <iframe
-        className="size-full bg-white"
+        className="mx-auto h-full bg-white"
         sandbox=""
         src={src}
+        style={{maxWidth: formFactor === 'mobile' ? width : undefined}}
         title={title}
+        width="100%"
       />
     )
   }
@@ -46,7 +53,7 @@ export default function DesignFrame({actualSize, src, title}: Props) {
     <div
       className="relative w-full overflow-hidden bg-white"
       ref={ref}
-      style={{aspectRatio: `${VIEWPORT_WIDTH} / ${VIEWPORT_HEIGHT}`}}
+      style={{aspectRatio: `${width} / ${height}`}}
     >
       {scale > 0 && (
         <iframe
@@ -55,9 +62,9 @@ export default function DesignFrame({actualSize, src, title}: Props) {
           sandbox=""
           src={src}
           style={{
-            height: VIEWPORT_HEIGHT,
+            height,
             transform: `scale(${scale})`,
-            width: VIEWPORT_WIDTH,
+            width,
           }}
           title={title}
         />
