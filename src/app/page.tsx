@@ -41,7 +41,7 @@ export default async function Home() {
           There's no design library yet, so there's nothing to compare. Build
           one first (once per form factor), then reload this page:
           <code className="mt-2 block font-mono text-xs">
-            npm run library:build -- desktop 50
+            npm run library:build -- desktop 60
           </code>
         </p>
       )}
@@ -64,7 +64,7 @@ export default async function Home() {
               key={key}
               title={
                 count < 2
-                  ? `No library yet. Run: npm run library:build -- ${key}`
+                  ? `No library yet. Run: npm run library:build -- ${key} 60`
                   : `${count} design languages in the library`
               }
             >

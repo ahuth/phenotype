@@ -1,12 +1,13 @@
 /**
  * Builds (or tops up) the specimen library for a form factor, through the local `claude -p`.
  *
- *   npm run library:build -- desktop 50
- *   npm run library:build -- mobile 50 --model claude-opus-5-5 --concurrency 4
+ *   npm run library:build -- desktop 100
+ *   npm run library:build -- mobile 60 --model claude-opus-5-5 --concurrency 4
  *
- * New specimens are chosen to cover the design space as evenly as possible given what's already in
- * the library. Re-running tops the library up to the target count; to refresh it, delete specimens
- * from the manifest (and their HTML) and run it again.
+ * Tops the library up to the target count. Each new specimen goes to the subject with the fewest
+ * specimens (see subjects.ts), so the library stays balanced across whole pages and UI elements, and
+ * gets the genome farthest from everything already in the library, so it covers the design space.
+ * To refresh, delete specimens from the manifest (and their HTML) and run it again.
  */
 
 import {existsSync} from 'node:fs'
@@ -19,14 +20,14 @@ import {extractHtml, provider} from '@/lib/ai'
 import {isFormFactor, type FormFactor} from '@/lib/form-factors'
 import {randomInfluence} from '@/lib/genome'
 import {
-  SAMPLE_CONTENT,
   coveringGenomes,
   loadLibrary,
   manifestPath,
   specimenPath,
   type Specimen,
 } from '@/lib/library'
-import {designSystem, specimenPrompt} from '@/lib/prompts'
+import {designSystem, librarySpecimenPrompt} from '@/lib/prompts'
+import {SUBJECTS, SUBJECT_KEYS, type SubjectId} from '@/lib/subjects'
 import {observeTraits} from '@/lib/traits'
 
 if (existsSync('.env')) loadEnvFile('.env')
@@ -39,7 +40,7 @@ const {positionals, values} = parseArgs({
     model: {default: 'claude-sonnet-5-5', type: 'string'},
   },
 })
-const [arg, target = '50'] = positionals
+const [arg, target = '60'] = positionals
 if (!isFormFactor(arg)) {
   console.error('Usage: npm run library:build -- <desktop|mobile> [count]')
   process.exit(1)
@@ -57,6 +58,15 @@ if (count <= 0) {
 }
 await mkdir(path.dirname(manifestPath(formFactor)), {recursive: true})
 
+// Plan every new specimen up front: the least-covered subject, and the genome farthest from the rest.
+const perSubject = new Map<SubjectId, number>(SUBJECT_KEYS.map((k) => [k, 0]))
+for (const s of manifest.specimens)
+  perSubject.set(s.subject, (perSubject.get(s.subject) ?? 0) + 1)
+const subjects = Array.from({length: count}, () => {
+  const [subject] = [...perSubject].sort((a, b) => a[1] - b[1])[0]
+  perSubject.set(subject, perSubject.get(subject)! + 1)
+  return subject
+})
 const genomes = coveringGenomes(
   manifest.specimens.map((s) => s.genome),
   count,
@@ -75,11 +85,12 @@ function saveManifest() {
   return writing
 }
 
+const alreadyBuilt = manifest.specimens.length
 async function build(index: number) {
+  const subject = subjects[index]
   const genome = genomes[index]
   const influence =
-    (manifest.specimens.length + index) % INFLUENCE_EVERY ===
-    INFLUENCE_EVERY - 1
+    (alreadyBuilt + index) % INFLUENCE_EVERY === INFLUENCE_EVERY - 1
       ? randomInfluence()
       : undefined
   const started = Date.now()
@@ -88,8 +99,8 @@ async function build(index: number) {
       effort: values.effort as 'medium',
       maxTokens: 32000,
       model: values.model,
-      prompt: specimenPrompt(SAMPLE_CONTENT[formFactor], genome, influence),
-      system: designSystem(formFactor),
+      prompt: librarySpecimenPrompt(SUBJECTS[subject], genome, influence),
+      system: designSystem(formFactor, SUBJECTS[subject]),
     })
     totalUsd += usage.costUsd ?? 0
     const html = extractHtml(text)
@@ -100,17 +111,20 @@ async function build(index: number) {
       id: nanoid(10),
       influence,
       model: values.model,
+      subject,
       traits: observeTraits(html),
     }
     await writeFile(specimenPath(formFactor, specimen.id), html)
     manifest.specimens.push(specimen)
     await saveManifest()
     console.log(
-      `✓ ${specimen.id} (${Math.round((Date.now() - started) / 1000)}s, ${usage.outputTokens} tokens, $${(usage.costUsd ?? 0).toFixed(3)})`,
+      `✓ ${specimen.id} ${subject} (${Math.round((Date.now() - started) / 1000)}s, ${usage.outputTokens} tokens, $${(usage.costUsd ?? 0).toFixed(3)})`,
     )
   } catch (error) {
     failed++
-    console.log(`✗ ${error instanceof Error ? error.message : error}`)
+    console.log(
+      `✗ ${subject}: ${error instanceof Error ? error.message : error}`,
+    )
   }
 }
 
@@ -120,7 +134,7 @@ console.log(
 let next = 0
 await Promise.all(
   Array.from({length: Number(values.concurrency)}, async () => {
-    while (next < genomes.length) await build(next++)
+    while (next < count) await build(next++)
   }),
 )
 console.log(

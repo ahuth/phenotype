@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Conductor Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEBE2;--panel:#E6E0D3;--ink:#241F18;--mute:#7C7364;--line:#D4CBB8;--acc:#C4491C;--olive:#6B6E2F;--ochre:#C28A1E;--f:'Geist',sans-serif;--m:'Geist Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--ink);font:12px/1.4 var(--f);display:grid;grid-template-rows:52px 1fr 28px;letter-spacing:-.01em}
+.top{display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;width:200px}
+.ws{color:var(--mute)}.ws b{color:var(--ink);font-weight:600}
+.search{flex:1;max-width:340px;height:30px;border-radius:15px;background:var(--panel);padding:0 14px;display:flex;align-items:center;color:var(--mute)}
+.sp{margin-left:auto;display:flex;align-items:center;gap:10px}
+.bar{width:90px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;width:46%;height:100%;background:var(--acc)}
+.btn{height:30px;padding:0 14px;border-radius:15px;border:1px solid var(--ink);display:inline-flex;align-items:center;font:500 12px var(--f);background:none;color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.av{width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-weight:600;font-size:11px}
+main{display:grid;grid-template-columns:200px 290px 1fr 300px;min-height:0}
+nav{padding:14px 12px;border-right:1px solid var(--line)}
+nav div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:14px;color:var(--mute)}
+nav div.on{background:var(--ink);color:var(--bg)}nav em{font-style:normal;font-family:var(--m);font-size:11px}
+.list{border-right:1px solid var(--line);padding:14px 12px;overflow:hidden}
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.tabs span{padding:3px 9px;border-radius:12px;color:var(--mute);font-size:11px}.tabs .on{background:var(--panel);color:var(--ink);font-weight:600}
+.th{padding:9px 10px;border-radius:14px;display:grid;gap:2px}
+.th.on{background:var(--panel)}
+.th b{font-weight:600;font-size:12.5px}.th small{color:var(--mute);font-size:11px;display:flex;gap:6px;align-items:center}
+.d{width:7px;height:7px;border-radius:50%;background:var(--olive);display:inline-block}.d.a{background:var(--acc)}.d.g{background:var(--line)}
+.c{padding:22px 32px 0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.st{display:flex;align-items:center;gap:8px;color:var(--acc);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:40px;line-height:1;font-weight:600;letter-spacing:-.04em;margin:8px 0 8px}
+.meta{color:var(--mute);display:flex;justify-content:space-between;align-items:center;padding-bottom:14px}
+.acts{display:flex;gap:6px}
+.msgs{display:grid;gap:7px;padding:12px 0;border-top:1px solid var(--line)}
+.msg{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:12px}.msg span{color:var(--mute);font-family:var(--m);font-size:10.5px;padding-top:1px}
+.msg b{font-weight:600}
+code{font-family:var(--m);font-size:11px;background:var(--panel);padding:1px 5px;border-radius:8px}
+.in{height:34px;border-radius:17px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 14px;color:var(--mute);margin-bottom:12px}
+.in .btn{height:26px;background:var(--ink);color:var(--bg)}
+.dh{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:10px}
+.dh big{font-size:30px;font-weight:300;letter-spacing:-.04em;line-height:1}.pl{color:var(--olive)}.mi{color:var(--acc)}
+.dt{margin-left:auto;display:flex;gap:4px}.dt span{padding:3px 10px;border-radius:12px;color:var(--mute)}.dt .on{background:var(--ink);color:var(--bg)}
+.files{display:flex;gap:6px;margin:8px 0}.files span{font-family:var(--m);font-size:10.5px;border:1px solid var(--line);border-radius:12px;padding:3px 10px}.files .on{background:var(--panel)}
+pre{flex:1;font:11.5px/1.65 var(--m);background:var(--ink);color:#D9D0BD;border-radius:18px 18px 0 0;padding:12px 18px;overflow:hidden}
+pre i{font-style:normal;color:#A9B15A;display:block;white-space:pre}pre i:before{content:"+ ";color:#A9B15A}
+.r{border-left:1px solid var(--line);padding:18px 18px;overflow:hidden}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:500;margin:0 0 8px;display:flex;justify-content:space-between}
+.ap{padding:8px 0;border-top:1px solid var(--line);display:grid;gap:5px}.ap b{font-weight:600}.ap small{color:var(--mute);font-family:var(--m);font-size:10.5px}
+.ap div{display:flex;gap:5px}.ap .btn{height:22px;padding:0 11px;font-size:11px}
+.tk{display:flex;gap:9px;align-items:center;padding:3px 0}.tk span{margin-left:auto;color:var(--mute);font-size:11px}
+.o{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mute)}.o.f{background:var(--olive);border-color:var(--olive)}.o.a{border-color:var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.cost{display:flex;align-items:flex-end;justify-content:space-between;margin-top:20px}
+.cost big{font-size:64px;line-height:.9;font-weight:300;letter-spacing:-.06em}
+.kv{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line);font-size:11.5px}.kv span{color:var(--mute)}.kv b{font-family:var(--m);font-weight:400}
+footer{border-top:1px solid var(--line);display:flex;gap:24px;align-items:center;padding:0 20px;color:var(--mute);font-size:11px}
+</style></head><body>
+<div class="top"><div class="logo"><svg width="20" height="20"><circle cx="7" cy="10" r="6" fill="#C4491C"/><circle cx="13" cy="10" r="6" fill="#6B6E2F" fill-opacity=".8"/></svg>Conductor Desk</div>
+<div class="ws"><b>harborline-web</b> · main</div><div class="search">Search threads, files, agents</div>
+<div class="sp"><span>Today <b>$18.42</b> <span style="color:var(--mute)">of $40.00</span></span><div class="bar"><i></i></div><a class="btn p">New thread</a><div class="av" title="Noor Haddad">NH</div></div></div>
+<main>
+<nav><div class="on">Threads <em>7</em></div><div>Approvals <em style="color:var(--acc)">3</em></div><div>Tasks</div><div>Diffs</div><div>Agents</div><div>Usage &amp; cost</div><div>Settings</div></nav>
+<section class="list"><div class="tabs"><span class="on">All 7</span><span>Running 3</span><span>Needs approval 3</span><span>Done 1</span></div>
+<div class="th"><b>Fix flaky checkout test</b><small><i class="d"></i>Atlas · Running · 4m ago · $1.12</small></div>
+<div class="th"><b>Migrate invoices table to UUID keys</b><small><i class="d a"></i>Meridian · Needs approval · 9m ago · $3.86</small></div>
+<div class="th on"><b>Add rate limiting to /api/search</b><small><i class="d a"></i>Atlas · Needs approval · 21m ago · $2.47</small></div>
+<div class="th"><b>Upgrade React Router to v7</b><small><i class="d"></i>Juniper · Running · 33m ago · $5.20</small></div>
+<div class="th"><b>Write docs for webhook retries</b><small><i class="d"></i>Quill · Running · 48m ago · $0.74</small></div>
+<div class="th"><b>Remove unused feature flags</b><small><i class="d a"></i>Meridian · Needs approval · 1h ago · $1.91</small></div>
+<div class="th"><b>Localize billing emails (de, fr)</b><small><i class="d g"></i>Quill · Done · 2h ago · $3.12</small></div></section>
+<section class="c"><div class="st"><i class="d a"></i>Needs approval</div><h1>Add rate limiting to /api/search</h1>
+<div class="meta"><span>Atlas (claude-sonnet-5-5) · Started 10:42 AM · Elapsed 21m</span><div class="acts"><a class="btn p">Approve changes</a><a class="btn">Request revision</a><a class="btn">Stop agent</a></div></div>
+<div class="msgs">
+<div class="msg"><span>10:42 You</span><div>Add per-IP rate limiting to /api/search. 60 requests per minute, return 429 with a Retry-After header. Don't touch the auth middleware.</div></div>
+<div class="msg"><span>10:43 Atlas</span><div>I'll read the existing middleware stack first, then add a limiter in the search route only.</div></div>
+<div class="msg"><span>10:51 Atlas</span><div>Added a sliding-window limiter backed by Redis. Wrote 4 tests covering the limit, window reset, header value and a bypass for health checks. All 4 pass locally.</div></div>
+<div class="msg"><span>11:02 Atlas</span><div><b>Requesting approval</b> to run <code>npm install rate-limiter-flexible@5.0.3</code> and to modify <code>config/redis.ts</code>.</div></div></div>
+<div class="in">Reply to Atlas or give a new instruction<a class="btn">Send</a></div>
+<div class="dh"><big>+86 <span class="mi">−9</span></big><span style="color:var(--mute)">Proposed change · 3 files</span><div class="dt"><span class="on">Diff</span><span>Tests (4 passed)</span><span>Commands (6)</span><span>|</span><span class="on" style="background:var(--panel);color:var(--ink)">Unified</span><span>Split</span></div></div>
+<div class="files"><span>src/api/search/route.ts +24 −3</span><span class="on">src/middleware/rateLimit.ts (new) +47 −0</span><span>config/redis.ts +15 −6</span></div>
+<pre><i>import { RateLimiterRedis } from 'rate-limiter-flexible';</i><i>import { redis } from '../../config/redis';</i><i> </i><i>const limiter = new RateLimiterRedis({</i><i>  storeClient: redis,</i><i>  points: 60,</i><i>  duration: 60,</i><i>});</i><i> </i><i>export async function searchLimit(req, res, next) {</i><i>  try {</i><i>    await limiter.consume(req.ip);</i><i>    next();</i><i>  } catch (e) {</i><i>    res.set('Retry-After', String(Math.ceil(e.msBeforeNext / 1000)));</i><i>    res.status(429).json({ error: 'Too many requests' });</i><i>  }</i><i>}</i></pre></section>
+<aside class="r"><h3>Approvals waiting <span>3</span></h3>
+<div class="ap"><b>Install package</b><small>rate-limiter-flexible@5.0.3 · Atlas</small><div><a class="btn p">Approve</a><a class="btn">Deny</a></div></div>
+<div class="ap"><b>Edit file</b><small>config/redis.ts · Atlas</small><div><a class="btn p">Approve</a><a class="btn">Deny</a></div></div>
+<div class="ap"><b>Run migration</b><small>20261206_invoices_uuid.sql on staging · Meridian</small><div><a class="btn p">Approve</a><a class="btn">Deny</a></div></div>
+<h3 style="margin-top:18px">Task status</h3>
+<div class="tk"><i class="o f"></i>Write limiter middleware<span>Done</span></div>
+<div class="tk"><i class="o f"></i>Add tests<span>Done</span></div>
+<div class="tk"><i class="o f"></i>Wire into search route<span>Done</span></div>
+<div class="tk"><i class="o a"></i>Update Redis config<span style="color:var(--acc)">Awaiting approval</span></div>
+<div class="tk"><i class="o"></i>Open pull request<span>Not started</span></div>
+<div class="cost"><div><h3 style="margin:0 0 6px">Cost of this thread</h3><big>$2.47</big></div>
+<svg width="70" height="70"><circle cx="35" cy="35" r="30" fill="none" stroke="#D4CBB8" stroke-width="8"/><circle cx="35" cy="35" r="30" fill="none" stroke="#C4491C" stroke-width="8" stroke-dasharray="26 189" transform="rotate(-90 35 35)"/></svg></div>
+<div style="margin-top:10px"><div class="kv"><span>Tokens</span><b>214,380 in · 18,905 out</b></div><div class="kv"><span>Tool calls</span><b>31</b></div><div class="kv"><span>Today across all agents</span><b>$18.42</b></div></div></aside>
+</main>
+<footer><span>3 agents running</span><span>3 approvals pending</span><span style="margin-left:auto">Last sync 11:04 AM</span></footer>
+<!-- traits: dense, precise, warm, bold, minimal, crafted, serious, editorial -->
+</body></html>

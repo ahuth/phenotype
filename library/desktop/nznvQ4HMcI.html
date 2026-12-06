@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#e4eadb;--paper:#f3f6ec;--ink:#1d2b22;--mute:#667565;--rule:#c3cfb8;--g1:#2f5d42;--g2:#6f9a74;--g3:#cfe0c4;--warn:#b4672f;--serif:'Fraunces',serif;--sans:'Instrument Sans',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;position:relative;background:var(--ground);color:var(--ink);font:400 13.5px/1.5 var(--sans);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:60px 60px;background-position:30px 30px}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 40%,transparent 30%,var(--ground) 95%);opacity:.8}
+.p{position:absolute;background:var(--paper);border:1px solid var(--rule);border-radius:28px;box-shadow:0 0 0 8px rgba(243,246,236,.4)}
+.mono{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.02em}
+h1,h2{font:400 22px/1.2 var(--serif);letter-spacing:-.01em}
+#main{left:150px;top:30px;width:620px;height:760px}
+.hd{display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 32px;border-bottom:1px solid var(--rule)}
+.hd .mono{display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.m{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:11px 32px;border-bottom:1px solid var(--rule);height:83px;align-content:start}
+.m:last-child{border:0}
+.av{width:32px;height:32px;border-radius:50%;background:var(--g3);color:var(--g1);font:500 11px/32px var(--mono);text-align:center;border:1px solid var(--g2)}
+.av.b{background:var(--g1);color:var(--paper)}.av.c{background:var(--paper)}
+.n{display:flex;gap:10px;align-items:baseline;font-weight:500}
+.m p{color:#34463a;max-width:480px}
+.rx{display:flex;gap:6px;margin-top:5px}
+.rx span{font:400 11px var(--mono);border:1px solid var(--rule);border-radius:99px;padding:0 9px;color:var(--g1);background:#e9f0e0}
+.tl{display:flex;align-items:center;gap:10px;margin:5px -62px 0 0;color:var(--g1);font:500 11px var(--mono)}
+.tl:after{content:"";flex:1;border-top:1px solid var(--g1);position:relative}
+#file{left:800px;top:60px;width:450px;padding:30px 32px 26px}
+#file h2{margin:6px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:18px 0 8px}
+.kv div{padding:10px 0 10px 14px;border-left:1px solid var(--rule)}.kv div:first-child{border:0;padding-left:0}
+.kv b{display:block;font:400 20px var(--serif)}
+#thread{left:860px;top:440px;width:420px;padding:28px 32px 10px;height:300px}
+#thread .m{padding:12px 0;grid-template-columns:28px 1fr;gap:12px;height:auto}
+#thread .av{width:28px;height:28px;line-height:28px;font-size:10px}
+#comp{left:190px;top:762px;width:700px;height:108px;padding:20px 28px;border-radius:30px;background:#fbfcf6;box-shadow:0 20px 40px -24px rgba(29,43,34,.35),0 0 0 8px rgba(243,246,236,.4)}
+.in{color:var(--mute);font-size:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+.bar div{display:flex;gap:18px}
+.send{background:var(--g1);color:var(--paper);border-radius:99px;padding:6px 18px;font-weight:500}
+.tick{position:absolute;left:0;top:0;width:100%;height:100%}
+</style></head><body>
+<section class="p" id="main">
+<div class="hd"><h1>#block-7-irrigation</h1><span class="mono"><i class="dot"></i>ALERT · SOIL MOISTURE LOW · 8 MESSAGES</span></div>
+<div class="m"><div class="av">MO</div><div><div class="n">Marisol Okafor <span class="mono">Mon 7 Dec · 08:42</span></div><p>Block 7 probes dropped overnight. Moisture at 30 cm reads 18.4%, down from 24.1% on Monday.</p></div></div>
+<div class="m"><div class="av b">TL</div><div><div class="n">Tobias Lindqvist <span class="mono">08:47</span></div><p>Tracks with the pump 3 fault. The valve cycle skipped twice after 02:00.</p><div class="rx"><span>+1 2</span></div></div></div>
+<div class="m"><div class="av c">PR</div><div><div class="n">Priya Raman <span class="mono">08:51</span></div><p>Shared the 7-day export. Root zone is above wilting point, but I wouldn’t wait past Friday.</p><div class="rx"><span>● 3</span><span>Seen 4</span></div></div></div>
+<div class="m"><div class="av">MO</div><div><div class="n">Marisol Okafor <span class="mono">08:58</span></div><p>Agreed. Can we run a manual 40-minute cycle at dusk?</p></div></div>
+<div class="m"><div class="av b">TL</div><div><div class="n">Tobias Lindqvist <span class="mono">09:03</span></div><p>Queued for 17:30. I’ll reset the controller firmware first.</p><div class="rx"><span>✓ 3</span></div></div></div>
+<div class="m"><div class="av c">DA</div><div><div class="n">Daniel Achterberg <span class="mono">09:12</span></div><p>Forecast shows 6 mm of rain Thursday, so I’d cap it at 40 minutes.</p><div class="tl">4 REPLIES · LAST 09:40</div></div></div>
+<div class="m"><div class="av c">PR</div><div><div class="n">Priya Raman <span class="mono">09:20</span></div><p>Good. Logging it as run #212.</p></div></div>
+<div class="m"><div class="av">MO</div><div><div class="n">Marisol Okafor <span class="mono">09:26</span></div><p>Thanks all. Closing the alert.</p><div class="rx"><span>✓ 4</span></div></div></div>
+</section>
+
+<section class="p" id="file">
+<span class="mono">SHARED BY PRIYA RAMAN · CSV · 214 KB</span>
+<h2>block7_moisture_wk49.csv</h2>
+<svg viewBox="0 0 386 130" width="386" height="130" style="margin-top:10px">
+<g stroke="#c3cfb8" stroke-width="1"><path d="M0 10H386M0 50H386M0 90H386M0 128H386"/></g>
+<path d="M0 100H386" stroke="#b4672f" stroke-dasharray="4 4"/>
+<path d="M0 20L55 26 110 34 165 38 220 46 275 52 305 70 340 82 386 90 386 128 0 128Z" fill="#cfe0c4" opacity=".6"/>
+<path d="M0 20L55 26 110 34 165 38 220 46 275 52 305 70 340 82 386 90" fill="none" stroke="#2f5d42" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="386" cy="90" r="4" fill="#2f5d42"/>
+<text x="0" y="122" font-family="IBM Plex Mono" font-size="9" fill="#667565">Mon 30 Nov</text><text x="296" y="94" font-family="IBM Plex Mono" font-size="9" fill="#b4672f">wilting pt 14%</text>
+</svg>
+<div class="kv"><div><span class="mono">NOW</span><b>18.4%</b></div><div><span class="mono">7-DAY Δ</span><b>−5.7</b></div><div><span class="mono">PROBES</span><b>12 / 12</b></div></div>
+<span class="mono">Sampled every 15 min · 672 rows</span>
+</section>
+
+<section class="p" id="thread">
+<span class="mono">THREAD · DANIEL’S MESSAGE</span>
+<div class="m" style="margin-top:6px"><div class="av b">TL</div><div><div class="n">Tobias <span class="mono">09:18</span></div><p>40 min works. Flow at 3.2 L/s.</p></div></div>
+<div class="m"><div class="av">MO</div><div><div class="n">Marisol <span class="mono">09:31</span></div><p>Set. I’ll check probes at 19:00.</p><div class="rx"><span>✓ 2</span></div></div></div>
+<div class="m" style="border:0"><div class="av c">PR</div><div><div class="n">Priya <span class="mono">09:40</span></div><p>Will chart the recovery overnight.</p></div></div>
+</section>
+
+<section class="p" id="comp">
+<div class="in">Reply in #block-7-irrigation…</div>
+<div class="bar"><div class="mono"><span>ATTACH</span><span>@ MENTION</span><span>RUN LOG</span></div><span class="send">Send</span></div>
+</section>
+<!-- traits: airy, precise, technical, calm, crafted, editorial, soft, cool -->
+</body></html>

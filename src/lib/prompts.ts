@@ -1,13 +1,15 @@
-import {describeGenome, type Genome} from '@/lib/genome'
+import {z} from 'zod'
 import {FORM_FACTORS, type FormFactor} from '@/lib/form-factors'
+import {describeGenome, type Genome} from '@/lib/genome'
 import type {GeneInsight} from '@/lib/preference'
 import type {ContentSpec} from '@/lib/session/types'
+import type {Subject} from '@/lib/subjects'
 import {TRAIT_WORDS} from '@/lib/traits'
 
 /** What has been learned about the person's taste in observed traits, to lean into. */
 export type Steering = {away: string[]; toward: string[]}
 
-export const CONTENT_SYSTEM = `You prepare content for a design exploration tool. Designers will render many visually different interpretations of the same screen, so the content must be fixed, realistic and completely free of visual or stylistic direction.`
+export const CONTENT_SYSTEM = `You prepare content for a design exploration tool. Designers will render many visually different interpretations of the same screen, so the content must be fixed, realistic and completely free of visual or stylistic direction. Invent every person, company and project in it: never use a real person's name, including the name of whoever is running this.`
 
 export function contentPrompt(description: string, formFactor: FormFactor) {
   const ff = FORM_FACTORS[formFactor]
@@ -28,14 +30,24 @@ Respond with only a JSON object:
 }`
 }
 
-export function designSystem(formFactor: FormFactor) {
-  const ff = FORM_FACTORS[formFactor]
-  return `You are an exceptional product designer who also writes impeccable HTML and CSS. You design one screen of ${ff.description}, in a specific visual direction.
+/** The response to `contentPrompt`. */
+export const ContentSchema = z.object({
+  content: z.string(),
+  productName: z.string(),
+  screenName: z.string(),
+  summary: z.string(),
+})
 
+/** A whole screen, unless `subject` says it's a single UI element (library specimens). */
+export function designSystem(formFactor: FormFactor, subject?: Subject) {
+  const ff = FORM_FACTORS[formFactor]
+  const element = subject?.scope === 'element'
+  return `You are an exceptional product designer who also writes impeccable HTML and CSS. You design ${element ? `one UI element of ${ff.description}` : `one screen of ${ff.description}`}, in a specific visual direction.
+${subject?.medium ? `\n${subject.medium}\n` : ''}
 Every design you make is given "genes": high-level art direction. Interpret them boldly, coherently and with craft. Commit fully to the direction; a timid, half-applied direction teaches us nothing. The genes are a starting point, not a template: make the specific, opinionated decisions a great human designer would.
 
 Quality bar:
-- It must look like a real, finished, shipped product screen made by a strong design team, not a wireframe or a generic template.
+- It must look like a real, finished, shipped product ${element ? 'UI' : 'screen'} made by a strong design team, not a wireframe or a generic template.
 - Avoid the generic "AI-generated" look: no default purple-to-blue gradients, no emoji as icons, no interchangeable rounded cards with a drop shadow, no Inter-on-white unless the genes call for exactly that.
 - Typography carries most of a design: choose specific typefaces deliberately, set a real type scale, tune weight, size, line-height, tracking and case.
 - Use color with intent. Make spacing, alignment and rhythm precise and consistent.
@@ -46,7 +58,7 @@ Technical rules:
 - All CSS goes in one <style> tag. Define colors, fonts and key spacing as CSS custom properties on :root.
 - No JavaScript. No external images. Use inline SVG for icons, illustrations and charts, and keep them simple.
 - You may load fonts from Google Fonts with a <link> tag.
-- Design for a ${ff.width}×${ff.height} viewport. Fill exactly one screen; don't design below the fold.
+- ${element ? `Show the element alone at its natural size, presented on a ${ff.width}×${ff.height} canvas with a backdrop that belongs to the same design. Nothing scrolls.` : `Design for a ${ff.width}×${ff.height} viewport. Fill exactly one screen; don't design below the fold.`}
 - Be compact: aim for well under 300 lines in total. Concise CSS, no unused rules, no comments except the one below.
 - Immediately before </html>, add one comment describing the finished design honestly with 4-8 words from this list, most fitting first: <!-- traits: word, word, ... -->
   Words: ${TRAIT_WORDS.join(', ')}`
@@ -62,7 +74,24 @@ ${content.content}
 </screen>`
 }
 
-/** A library specimen: one design language, shown on neutral sample content. */
+/** A library specimen: one design language, applied to a subject with invented content. */
+export function librarySpecimenPrompt(
+  subject: Subject,
+  genome: Genome,
+  influence?: string,
+) {
+  return `Design this ${subject.scope === 'element' ? 'UI element' : 'screen'}:
+${subject.brief}
+
+Invent the content: a specific, believable product nobody is actually designing, with realistic data (real-sounding names, numbers, dates and statuses, never "Lorem ipsum" or "Item 1"). Invent every person in it; never use a real person's name, including the name of whoever is running this.
+
+Use these genes:
+${describeGenome(genome)}
+${influence ? `\nAlso draw unexpected inspiration from ${influence}. Translate it into software UI; don't make a pastiche.\n` : ''}
+Output the HTML document, ending with the traits comment just before </html>.`
+}
+
+/** One design language applied to given content: the person's product, in a style to judge. */
 export function specimenPrompt(
   content: ContentSpec,
   genome: Genome,

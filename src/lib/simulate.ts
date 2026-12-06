@@ -171,6 +171,7 @@ type SimSpecimen = Specimen & Rendering
 /** A library like the real one: covering genomes, rendered with drift, with measured traits. */
 function makeLibrary(options: SimOptions): SimSpecimen[] {
   return coveringGenomes([], options.librarySize).map((genome, i) => ({
+    subject: 'dashboard',
     createdAt: '',
     genome,
     id: `s${i}`,

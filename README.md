@@ -10,7 +10,7 @@ product in that taste.
 npm install
 cp .env.example .env
 npm run db:migrate   # create the local database (after `npm run db:generate`)
-npm run library:build -- desktop 50   # once per form factor; also `mobile`
+npm run library:build -- desktop 100   # once per form factor; also `mobile`
 npm run dev
 ```
 
@@ -34,8 +34,9 @@ plan. There's no API key support. `PHENOTYPE_MODEL` picks the model (`claude-son
 
 ## Other commands
 
-- `npm run library:build -- <desktop|mobile> [count]`: build or top up a specimen library (about
-  $0.10-0.20 per design on Sonnet). Use `--model` to pick the model.
+- `npm run library:build -- <desktop|mobile> [count]`: build or top up a specimen library: whole pages
+  and UI elements of many subjects (`src/lib/subjects.ts`), balanced automatically. About $0.05-0.10
+  per design on Sonnet. Use `--model` to pick the model.
 - `npm run simulate`: test the elicitation strategy against synthetic users (no AI cost).
 - `npm run validate`: format, lint, types and tests.
 - `npm run db:generate` after changing `src/db/schema.ts`, then `npm run db:migrate`. Production

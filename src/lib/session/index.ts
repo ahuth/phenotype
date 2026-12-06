@@ -1,6 +1,5 @@
 import 'server-only'
 import {nanoid} from 'nanoid'
-import {z} from 'zod'
 import {config, extractHtml, extractJson, provider} from '@/lib/ai'
 import {CompletionError, type CompletionUsage} from '@/lib/ai/types'
 import type {FormFactor} from '@/lib/form-factors'
@@ -17,6 +16,7 @@ import {
 import {
   BRIEF_SYSTEM,
   CONTENT_SYSTEM,
+  ContentSchema,
   briefPrompt,
   conceptPrompt,
   contentPrompt,
@@ -112,13 +112,6 @@ export async function createSession(
   console.log({action: 'session.create', status: 'ok', sessionId: session.id})
   return session
 }
-
-const ContentSchema = z.object({
-  content: z.string(),
-  productName: z.string(),
-  screenName: z.string(),
-  summary: z.string(),
-})
 
 /** Prepare the session's screen content once, sharing one job between concurrent callers. */
 function ensureContent(ref: SessionRef): Promise<boolean> {

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conductor Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eadcf0;--paper:#f8f1fa;--ink:#2a1233;--mute:#7b6584;--line:#2a1233;--mag:#c2185b;--vio:#5b2a9d;--pink:#f3a6cf;--lav:#d9c4ef;--ok:#2e7d5b;--amb:#e0a100;
+--sh:0 1px 0 #fff inset,0 2px 4px rgba(60,20,90,.12),0 10px 24px rgba(60,20,90,.14);
+--disp:'Bricolage Grotesque',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+body{width:1440px;height:900px;overflow:hidden;font:13px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .4 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 80% 0,#f6c9e3 0,transparent 45%);
+display:grid;grid-template-rows:56px 1fr 28px;gap:0}
+.top{display:flex;align-items:center;gap:18px;padding:0 16px;background:var(--ink);color:var(--paper)}
+.logo{font:800 20px var(--disp);letter-spacing:-.5px;width:200px;display:flex;align-items:center;gap:8px}
+.logo i{width:18px;height:18px;background:linear-gradient(135deg,var(--pink),var(--mag));display:block;box-shadow:3px 3px 0 var(--vio)}
+.ws{font-family:var(--mono);font-size:12px;color:var(--pink)}
+.search{flex:1;max-width:340px;border:1px solid #6b4a80;padding:7px 10px;color:#b9a2c6;font-size:12px;background:#3a1d47}
+.sp{margin-left:auto;font-family:var(--mono);font-size:12px;display:flex;align-items:center;gap:10px}
+.bar{width:110px;height:8px;background:#4a2a5a}.bar b{display:block;width:46%;height:100%;background:linear-gradient(90deg,var(--pink),var(--mag))}
+.btn{font:600 12px 'IBM Plex Sans';padding:8px 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--vio)}
+.btn.p{background:var(--mag);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.top .btn{border-color:var(--pink)}
+.av{width:30px;height:30px;background:var(--pink);color:var(--ink);font:800 12px/30px var(--disp);text-align:center}
+.shell{display:grid;grid-template-columns:232px 300px 1fr 320px;min-height:0}
+nav{padding:16px 0;border-right:1.5px solid var(--line);background:rgba(248,241,250,.5)}
+nav a{display:flex;justify-content:space-between;padding:9px 18px;font-weight:500}
+nav a.on{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--mag);margin:0 14px 0 0}
+nav em{font:500 11px var(--mono);font-style:normal;background:var(--pink);color:var(--ink);padding:1px 6px}
+.threads{border-right:1.5px solid var(--line);overflow:hidden}
+.tabs{display:flex;gap:10px;padding:14px 14px 10px;font-size:11px;color:var(--mute);border-bottom:1px solid #c9b3d6;white-space:nowrap}
+.tabs b{color:var(--ink);border-bottom:2px solid var(--mag)}
+.th{padding:11px 14px;border-bottom:1px solid #cdb9da}
+.th.on{background:var(--paper);box-shadow:var(--sh);border-left:4px solid var(--mag);position:relative}
+.th h4{font:600 13px 'IBM Plex Sans'}.th p{font:11px var(--mono);color:var(--mute);margin-top:3px;display:flex;justify-content:space-between}
+.st{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.05em}.run{color:var(--vio)}.need{color:var(--mag)}.done{color:var(--ok)}
+main{padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:flex-end}
+h1{font:800 30px/1 var(--disp);letter-spacing:-1px;margin:6px 0}
+.badge{display:inline-block;background:var(--amb);font:600 10px var(--mono);padding:2px 7px;text-transform:uppercase;border:1px solid var(--ink)}
+.meta{font:11px var(--mono);color:var(--mute)}
+.acts{display:flex;gap:10px}
+.card{background:var(--paper);box-shadow:var(--sh);border:1px solid #bfa5d0}
+.conv{padding:4px 14px;display:flex;flex-direction:column}
+.m{padding:7px 0;border-bottom:1px dashed #cdb9da;font-size:12.5px}.m:last-child{border:0}
+.m b{font:600 11px var(--mono);color:var(--vio);margin-right:6px}.m.u b{color:var(--mag)}
+code{font-family:var(--mono);background:var(--lav);padding:0 4px;font-size:11.5px}
+.reply{display:flex;gap:8px;padding:10px;border-top:1.5px solid var(--line)}
+.reply div{flex:1;border:1.5px solid var(--ink);padding:7px 10px;color:var(--mute);background:#fff}
+.diff{flex:1;min-height:0;display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1.5px solid var(--line)}
+.dh h3{font:800 16px var(--disp)}.dh .meta{margin-right:auto}
+.tb{display:flex;gap:14px;font-size:12px;color:var(--mute)}.tb b{color:var(--ink);border-bottom:2px solid var(--mag)}
+.files{display:flex;font:11px var(--mono);border-bottom:1px solid #cdb9da}
+.files span{padding:6px 12px;border-right:1px solid #cdb9da}.files .on{background:var(--lav);font-weight:500}
+.ad{color:var(--ok)}.de{color:var(--mag)}
+pre{font:12px/1.55 var(--mono);padding:8px 0;background:#fff;flex:1;overflow:hidden}
+pre span{display:block;padding:0 14px;background:#e7f4ec}pre i{font-style:normal;color:var(--ok);margin-right:12px}
+aside{padding:18px 18px 18px 6px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+h2{font:800 15px var(--disp);padding:10px 14px 6px;display:flex;justify-content:space-between}
+.ap{padding:9px 14px;border-top:1px solid #d6c4e2}.ap b{font-size:12px}.ap p{font:11px var(--mono);color:var(--mute);margin:2px 0 6px}
+.ap .btn{padding:3px 10px;font-size:11px;box-shadow:2px 2px 0 var(--vio);margin-right:6px}
+.tk{display:flex;justify-content:space-between;padding:5px 14px;font-size:12px}.tk span:last-child{font:11px var(--mono);color:var(--mute)}
+.tk .d{color:var(--ok)}.tk .w{color:var(--mag);font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:4px 14px;font:12px var(--mono)}
+.foot{display:flex;gap:28px;align-items:center;padding:0 16px;background:var(--vio);color:#f3e3fb;font:11px var(--mono)}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="logo"><i></i>Conductor Desk</div>
+<div class="ws">harborline-web ⎇ main</div>
+<div class="search">Search threads, files, agents</div>
+<div class="sp"><span>$18.42 of $40.00 daily budget</span><div class="bar"><b></b></div></div>
+<button class="btn p" style="border-color:var(--pink)">New thread</button>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px"><div class="av">NH</div>Noor Haddad</div>
+</header>
+<div class="shell">
+<nav>
+<a>Threads <em>7</em></a><a class="on">Threads <em>7</em></a><a>Approvals <em>3</em></a><a>Tasks</a><a>Diffs</a><a>Agents</a><a>Usage &amp; cost</a><a>Settings</a>
+</nav>
+<section class="threads">
+<div class="tabs"><b>All 7</b><span>Running 3</span><span>Needs approval 3</span><span>Done 1</span></div>
+<div class="th"><h4>Fix flaky checkout test</h4><p><span>Atlas · 4m ago</span><span class="st run">Running</span></p><p><span></span><span>$1.12</span></p></div>
+<div class="th"><h4>Migrate invoices table to UUID keys</h4><p><span>Meridian · 9m ago</span><span class="st need">Needs approval</span></p><p><span></span><span>$3.86</span></p></div>
+<div class="th on"><h4>Add rate limiting to /api/search</h4><p><span>Atlas · 21m ago</span><span class="st need">Needs approval</span></p><p><span></span><span>$2.47</span></p></div>
+<div class="th"><h4>Upgrade React Router to v7</h4><p><span>Juniper · 33m ago</span><span class="st run">Running</span></p><p><span></span><span>$5.20</span></p></div>
+<div class="th"><h4>Write docs for webhook retries</h4><p><span>Quill · 48m ago</span><span class="st run">Running</span></p><p><span></span><span>$0.74</span></p></div>
+<div class="th"><h4>Remove unused feature flags</h4><p><span>Meridian · 1h ago</span><span class="st need">Needs approval</span></p><p><span></span><span>$1.91</span></p></div>
+<div class="th"><h4>Localize billing emails (de, fr)</h4><p><span>Quill · 2h ago</span><span class="st done">Done</span></p><p><span></span><span>$3.12</span></p></div>
+</section>
+<main>
+<div class="hd"><div><span class="badge">Needs approval</span><h1>Add rate limiting to /api/search</h1><div class="meta">Atlas (claude-sonnet-5-5) · Started 10:42 AM · Elapsed 21m</div></div>
+<div class="acts"><button class="btn p">Approve changes</button><button class="btn">Request revision</button><button class="btn">Stop agent</button></div></div>
+<div class="card"><div class="conv">
+<div class="m u"><b>You, 10:42 AM</b>Add per-IP rate limiting to /api/search. 60 requests per minute, return 429 with a Retry-After header. Don't touch the auth middleware.</div>
+<div class="m"><b>Atlas, 10:43 AM</b>I'll read the existing middleware stack first, then add a limiter in the search route only.</div>
+<div class="m"><b>Atlas, 10:51 AM</b>Added a sliding-window limiter backed by Redis. Wrote 4 tests covering the limit, window reset, header value and a bypass for health checks. All 4 pass locally.</div>
+<div class="m"><b>Atlas, 11:02 AM</b>Requesting approval to run <code>npm install rate-limiter-flexible@5.0.3</code> and to modify <code>config/redis.ts</code>.</div></div>
+<div class="reply"><div>Reply to Atlas or give a new instruction</div><button class="btn p">Send</button></div></div>
+<div class="card diff">
+<div class="dh"><h3>Proposed change</h3><span class="meta">3 files, <span class="ad">+86</span> <span class="de">−9</span></span><div class="tb"><b>Diff</b><span>Tests (4 passed)</span><span>Commands (6)</span></div><div class="tb"><b>Unified</b><span>Split</span></div></div>
+<div class="files"><span>src/api/search/route.ts <span class="ad">+24</span> <span class="de">−3</span></span><span class="on">src/middleware/rateLimit.ts (new) <span class="ad">+47</span> <span class="de">−0</span></span><span>config/redis.ts <span class="ad">+15</span> <span class="de">−6</span></span></div>
+<pre><span><i>+</i>import { RateLimiterRedis } from 'rate-limiter-flexible';</span><span><i>+</i>import { redis } from '../../config/redis';</span><span><i>+</i></span><span><i>+</i>const limiter = new RateLimiterRedis({</span><span><i>+</i>  storeClient: redis,</span><span><i>+</i>  points: 60,</span><span><i>+</i>  duration: 60,</span><span><i>+</i>});</span><span><i>+</i></span><span><i>+</i>export async function searchLimit(req, res, next) {</span><span><i>+</i>  try {</span><span><i>+</i>    await limiter.consume(req.ip);</span><span><i>+</i>    next();</span><span><i>+</i>  } catch (e) {</span><span><i>+</i>    res.set('Retry-After', String(Math.ceil(e.msBeforeNext / 1000)));</span><span><i>+</i>    res.status(429).json({ error: 'Too many requests' });</span><span><i>+</i>  }</span><span><i>+</i>}</span></pre>
+</div>
+</main>
+<aside>
+<div class="card"><h2>Approvals waiting <span class="de">3</span></h2>
+<div class="ap"><b>Install package</b><p>rate-limiter-flexible@5.0.3 — Atlas</p><button class="btn p">Approve</button><button class="btn">Deny</button></div>
+<div class="ap"><b>Edit file</b><p>config/redis.ts — Atlas</p><button class="btn p">Approve</button><button class="btn">Deny</button></div>
+<div class="ap"><b>Run migration</b><p>20261206_invoices_uuid.sql on staging — Meridian</p><button class="btn p">Approve</button><button class="btn">Deny</button></div></div>
+<div class="card" style="padding-bottom:8px"><h2>Task status</h2>
+<div class="tk"><span>Write limiter middleware</span><span class="d">Done</span></div><div class="tk"><span>Add tests</span><span class="d">Done</span></div><div class="tk"><span>Wire into search route</span><span class="d">Done</span></div><div class="tk"><span class="w">Update Redis config</span><span class="w">Awaiting approval</span></div><div class="tk"><span>Open pull request</span><span>Not started</span></div></div>
+<div class="card" style="padding-bottom:8px"><h2>Cost of this thread</h2>
+<div class="kv"><span>Tokens</span><span>214,380 in · 18,905 out</span></div><div class="kv"><span>Cost</span><b>$2.47</b></div><div class="kv"><span>Tool calls</span><span>31</span></div><div class="kv"><span>Today across all agents</span><b>$18.42</b></div></div>
+</aside>
+</div>
+<footer class="foot"><span>3 agents running</span><span>3 approvals pending</span><span style="margin-left:auto">Last sync 11:04 AM</span></footer>
+</body>
+<!-- traits: retro, bold, crafted, warm, editorial, dense, precise, playful -->
+</html>

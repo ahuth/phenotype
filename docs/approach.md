@@ -32,17 +32,34 @@ git history.
 
 ## The specimen library
 
-About 50 design languages per form factor, rendered once on neutral sample content (a studio project
-management app, `SAMPLE_CONTENT` in `src/lib/library.ts`) and shared by every session. Built and topped
-up with `npm run library:build -- desktop 50` through the local `claude -p`. Files live in
-`library/<formFactor>/` (a manifest plus one HTML file per specimen).
+Design languages rendered once per form factor and shared by every session. They're about taste in
+general, not your product: a calendar designer judges landing pages and data tables too, on the bet
+that taste carries across products. Your own product shows up in the product rounds instead.
+
+Each specimen has a **subject** (`src/lib/subjects.ts`): either a whole page (dashboard, agent IDE,
+landing page, messaging app, storefront, terminal app) or a single UI element (data table, navigation
+sidebar, chat thread, command palette, metrics and charts, pricing, settings form). The model invents
+each specimen's content within its subject. Elements are cheaper to make and quicker to judge, and
+show type, shape, surface and color clearly; only whole pages show composition, hierarchy and density.
+A subject can carry a constraint of its medium: terminal apps are drawn as a monospace character grid.
+
+A library round always compares two specimens of the same subject: the same thing in two styles.
+Subjects take turns, least shown first, so the library's variety shows up even though it's lopsided
+(the first library was 50 dashboards); within the subject, it's the most informative unseen pair.
+Every choice updates the same model of genes and traits, whatever the subject.
+
+Built and topped up with one command, `npm run library:build -- desktop 100`, through the local
+`claude -p`. Each new specimen goes to the subject with the fewest specimens. Files live in
+`library/<formFactor>/`: a manifest (every specimen with its subject, genome and traits) plus one HTML
+file per specimen.
 
 Specimens are chosen to cover the design space: each new one is the genome farthest from everything
 already in the library. Every 5th also gets a cross-domain influence ("a 1980s scientific instrument
 panel") to escape the generic AI aesthetic.
 
-Judging specimens on sample content rather than your own product is the bet that makes comparisons
-instant and free. It needs testing: does taste revealed on a generic screen transfer to your product?
+Judging specimens of other products rather than your own is the bet that makes comparisons instant
+and free. It needs testing: does taste revealed on a landing page or a data table transfer to your
+product? Product rounds measure it: do your picks there agree with what library rounds predicted?
 
 ## Genotype and phenotype
 
@@ -160,12 +177,12 @@ reveal.
 
 ## Open questions and next steps
 
-- **Library quality and source**: the library could include real-world designs (screenshots of sites
-  and apps, refreshed periodically by a script), tagged with the same features. That needs a screenshot
-  pipeline, a way to tag designs that have no genes (measured traits plus a vision model), and care with
-  rights to the images. Generated specimens come first because they share content, which isolates style.
-- **Library size**: is 50 enough? The simulation suggests diminishing returns, but real taste may be
-  more particular.
+- **Library roadmap** (see [the plan](../plans/2026-12-06-adaptive-exploration.md)): pages and
+  elements of many subjects are in place. Next, curated real-world designs stored as HTML snapshots and
+  tagged by measured traits. HTML rather than images keeps trait measurement, token extraction and
+  sandboxed rendering working for every specimen.
+- **Library size**: with about 13 subjects, is 100 per form factor enough? The simulation suggests
+  diminishing returns past 50 in one pool, but real taste may be more particular.
 - **Element-level likes**: click a region to say "this", feeding a specimen-specific signal.
 - **Interaction effects and unnamed qualities**: a learned embedding of rendered designs (e.g. from
   screenshots) alongside the hand-written genes and traits.

@@ -31,6 +31,7 @@ import {
   type Posterior,
 } from '@/lib/preference'
 import type {Design, DesignKind, RoundKind, Session} from '@/lib/session/types'
+import {SUBJECTS, type SubjectId} from '@/lib/subjects'
 
 /** When designs of the person's own product are made. */
 export const schedule = {
@@ -67,11 +68,19 @@ type Pair = {a: Item; b: Item; p: number}
 
 /** The most informative comparison among `items` that hasn't been made yet. */
 function bestPair(session: Session, items: Item[]): Pair | null {
+  return (
+    bestPairIn(session, unseen(session, items)) ?? bestPairIn(session, items)
+  )
+}
+
+/** Items not shown yet. Nothing is shown twice while there are unseen ones to show instead. */
+function unseen(session: Session, items: Item[]) {
   const shown = new Set(session.rounds.flatMap((r) => [r.aId, r.bId]))
+  return items.filter((s) => !shown.has(s.id))
+}
+
+function bestPairIn(session: Session, pool: Item[]): Pair | null {
   const compared = new Set(session.rounds.map((r) => pairKey(r.aId, r.bId)))
-  // Never show a design twice while there are unseen ones to show instead.
-  const unseen = items.filter((s) => !shown.has(s.id))
-  const pool = unseen.length >= 2 ? unseen : items
   let best: (Pair & {score: number}) | null = null
   for (let i = 0; i < pool.length; i++) {
     for (let j = i + 1; j < pool.length; j++) {
@@ -93,12 +102,47 @@ function bestPair(session: Session, items: Item[]): Pair | null {
 }
 
 /**
+ * The next library comparison: two specimens of the same subject, so it's the same thing in two
+ * styles. Subjects take turns, least shown first, so the whole library's variety shows up; within a
+ * subject, it's the most informative pair of unseen specimens.
+ */
+function libraryPair(
+  session: Session,
+  specimens: Specimen[],
+): {pair: Pair; subject: SubjectId} | null {
+  const bySubject = new Map<SubjectId, Item[]>()
+  const subjectOfId = new Map<string, SubjectId>()
+  for (const s of specimens) {
+    bySubject.set(s.subject, [...(bySubject.get(s.subject) ?? []), item(s)])
+    subjectOfId.set(s.id, s.subject)
+  }
+  const shown = new Map<SubjectId, number>()
+  for (const r of session.rounds) {
+    const subject = subjectOfId.get(r.aId)
+    if (subject) shown.set(subject, (shown.get(subject) ?? 0) + 1)
+  }
+  const tiebreak = new Map([...bySubject.keys()].map((k) => [k, Math.random()]))
+  const order = [...bySubject.keys()].sort(
+    (a, b) =>
+      (shown.get(a) ?? 0) - (shown.get(b) ?? 0) ||
+      tiebreak.get(a)! - tiebreak.get(b)!,
+  )
+  for (const pick of [unseen, (_: Session, items: Item[]) => items]) {
+    for (const subject of order) {
+      const pair = bestPairIn(session, pick(session, bySubject.get(subject)!))
+      if (pair) return {pair, subject}
+    }
+  }
+  return null
+}
+
+/**
  * Add the next round to the session: alternate between the library and the person's own product
  * once product designs are ready. Returns false if there's nothing left to compare.
  */
 export function nextRound(session: Session, specimens: Specimen[]): boolean {
   const ready = session.designs.filter((d) => d.status === 'ready')
-  const library = bestPair(session, specimens.map(item))
+  const library = libraryPair(session, specimens)
   const product = ready.length >= 2 ? bestPair(session, ready.map(item)) : null
   const last = session.rounds.at(-1)?.kind
   const kind: RoundKind | null =
@@ -108,10 +152,11 @@ export function nextRound(session: Session, specimens: Specimen[]): boolean {
         ? 'library'
         : null
   if (!kind) return false
-  const pair = (kind === 'product' ? product : library)!
+  const pair = kind === 'product' ? product! : library!.pair
   const differing = geneList(diffGenes(pair.a.genome, pair.b.genome))
   const odds = Math.round(Math.max(pair.p, 1 - pair.p) * 100)
   const guess = `The model's best guess is ${odds}/${100 - odds}, so your pick tests what it's least sure about.`
+  const subject = library && SUBJECTS[library.subject]
   session.rounds.push({
     aId: pair.a.id,
     bId: pair.b.id,
@@ -121,9 +166,7 @@ export function nextRound(session: Session, specimens: Specimen[]): boolean {
     rationale:
       kind === 'product'
         ? `Two versions of your product, in styles that fit your choices so far. They differ in ${differing}. ${guess}`
-        : session.rounds.length
-          ? `Two design languages from the library. They differ in ${differing}. ${guess}`
-          : `Two design languages that are as different as possible, to find out roughly where your taste lives.`,
+        : `Two designs of the same ${subject!.scope === 'element' ? 'element' : 'screen'} (${subject!.label}) from the library. They differ in ${differing}. ${guess}`,
     startedAt: new Date().toISOString(),
   })
   return true

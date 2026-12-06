@@ -23,7 +23,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:04.427Z",
@@ -46,7 +47,8 @@
         "measured:color:one-accent",
         "measured:type:sans-only",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:11.059Z",
@@ -70,7 +72,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:30.086Z",
@@ -94,7 +97,8 @@
         "measured:type:mono",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:41.142Z",
@@ -118,7 +122,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:44.885Z",
@@ -141,7 +146,8 @@
         "measured:color:one-accent",
         "measured:type:sans-only",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:51:45.611Z",
@@ -166,7 +172,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:52:02.645Z",
@@ -190,7 +197,8 @@
         "measured:type:serif",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:52:21.518Z",
@@ -214,7 +222,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:52:23.522Z",
@@ -238,7 +247,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:52:29.480Z",
@@ -262,7 +272,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:05.604Z",
@@ -287,7 +298,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:07.985Z",
@@ -311,7 +323,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:10.565Z",
@@ -335,7 +348,8 @@
         "measured:type:serif",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:10.826Z",
@@ -359,7 +373,8 @@
         "measured:type:serif",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:46.717Z",
@@ -382,7 +397,8 @@
         "measured:color:one-accent",
         "measured:type:serif",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:53:52.136Z",
@@ -406,7 +422,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:01.398Z",
@@ -430,7 +447,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:02.449Z",
@@ -455,7 +473,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:25.856Z",
@@ -479,7 +498,8 @@
         "measured:type:mono",
         "measured:shape:sharp",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:28.326Z",
@@ -503,7 +523,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:41.576Z",
@@ -535,7 +556,8 @@
         "trait:editorial",
         "trait:crafted",
         "trait:friendly"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:54:45.644Z",
@@ -559,7 +581,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:55:01.572Z",
@@ -583,7 +606,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:55:13.670Z",
@@ -607,7 +631,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:55:34.259Z",
@@ -631,7 +656,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:55:35.655Z",
@@ -656,7 +682,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:55:35.993Z",
@@ -680,7 +707,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:56:07.230Z",
@@ -704,7 +732,8 @@
         "measured:type:mono",
         "measured:shape:sharp",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:56:26.752Z",
@@ -728,7 +757,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:56:26.964Z",
@@ -752,7 +782,8 @@
         "measured:type:serif",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:56:35.545Z",
@@ -777,7 +808,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:56:50.257Z",
@@ -801,7 +833,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:57:07.202Z",
@@ -825,7 +858,8 @@
         "measured:type:serif",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:57:14.338Z",
@@ -849,7 +883,8 @@
         "measured:type:sans-only",
         "measured:shape:sharp",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:57:16.037Z",
@@ -872,7 +907,8 @@
         "measured:color:one-accent",
         "measured:type:mono",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:57:35.833Z",
@@ -896,7 +932,8 @@
         "measured:color:multicolor",
         "measured:type:sans-only",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:57:47.895Z",
@@ -920,7 +957,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:06.547Z",
@@ -944,7 +982,8 @@
         "measured:type:serif",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:17.253Z",
@@ -968,7 +1007,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:20.464Z",
@@ -992,7 +1032,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:34.993Z",
@@ -1017,7 +1058,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:55.893Z",
@@ -1041,7 +1083,8 @@
         "measured:type:mono",
         "measured:shape:sharp",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:58:58.464Z",
@@ -1066,7 +1109,8 @@
         "measured:type:mono",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:04.165Z",
@@ -1090,7 +1134,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:15.688Z",
@@ -1114,7 +1159,8 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:46.714Z",
@@ -1138,7 +1184,8 @@
         "measured:type:sans-only",
         "measured:shape:round",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:47.612Z",
@@ -1162,7 +1209,8 @@
         "measured:type:sans-only",
         "measured:shape:soft",
         "measured:depth:flat"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:50.615Z",
@@ -1185,7 +1233,8 @@
         "measured:color:one-accent",
         "measured:type:sans-only",
         "measured:depth:shadows"
-      ]
+      ],
+      "subject": "dashboard"
     },
     {
       "createdAt": "2026-12-06T00:59:54.779Z",
@@ -1210,6 +1259,139 @@
         "measured:type:mono",
         "measured:shape:round",
         "measured:depth:shadows"
+      ],
+      "subject": "dashboard"
+    },
+    {
+      "createdAt": "2026-12-06T16:29:23.787Z",
+      "genome": {
+        "composition": "focused",
+        "density": "dense",
+        "typography": "grotesk",
+        "palette": "accent",
+        "hue": "earthy",
+        "shape": "organic",
+        "surface": "flat",
+        "hierarchy": "dramatic",
+        "personality": "minimal",
+        "ornament": "geometric"
+      },
+      "id": "IQN2v6Ajjx",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat",
+        "trait:dense",
+        "trait:precise",
+        "trait:warm",
+        "trait:bold",
+        "trait:minimal",
+        "trait:crafted",
+        "trait:serious",
+        "trait:editorial"
+      ],
+      "subject": "agent-ide"
+    },
+    {
+      "createdAt": "2026-12-06T16:29:28.389Z",
+      "genome": {
+        "composition": "workspace",
+        "density": "balanced",
+        "typography": "display",
+        "palette": "tinted",
+        "hue": "violet",
+        "shape": "sharp",
+        "surface": "elevated",
+        "hierarchy": "balanced",
+        "personality": "retro",
+        "ornament": "texture"
+      },
+      "id": "wxF9nSsYM9",
+      "model": "claude-sonnet-5-5",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:multicolor",
+        "measured:type:mono",
+        "measured:shape:sharp",
+        "measured:depth:shadows",
+        "trait:bold",
+        "trait:crafted",
+        "trait:warm",
+        "trait:editorial",
+        "trait:dense",
+        "trait:precise",
+        "trait:playful"
+      ],
+      "subject": "agent-ide"
+    },
+    {
+      "createdAt": "2026-12-06T16:44:49.736Z",
+      "genome": {
+        "composition": "bento",
+        "density": "balanced",
+        "typography": "humanist",
+        "palette": "dark",
+        "hue": "warm",
+        "shape": "organic",
+        "surface": "layered",
+        "hierarchy": "quiet",
+        "personality": "luxurious",
+        "ornament": "dataviz"
+      },
+      "id": "9ax9ttSXzK",
+      "model": "claude-sonnet-5-5",
+      "subject": "command-palette",
+      "traits": [
+        "measured:theme:dark",
+        "measured:color:one-accent",
+        "measured:type:sans-only",
+        "measured:shape:round",
+        "measured:depth:flat",
+        "trait:luxurious",
+        "trait:elegant",
+        "trait:warm",
+        "trait:crafted",
+        "trait:calm",
+        "trait:soft",
+        "trait:precise",
+        "trait:quiet"
+      ]
+    },
+    {
+      "createdAt": "2026-12-06T16:44:58.551Z",
+      "genome": {
+        "composition": "spatial",
+        "density": "airy",
+        "typography": "serif",
+        "palette": "tinted",
+        "hue": "green",
+        "shape": "soft",
+        "surface": "ruled",
+        "hierarchy": "quiet",
+        "personality": "technical",
+        "ornament": "dataviz"
+      },
+      "id": "nznvQ4HMcI",
+      "model": "claude-sonnet-5-5",
+      "subject": "chat-thread",
+      "traits": [
+        "measured:theme:light",
+        "measured:color:one-accent",
+        "measured:type:serif",
+        "measured:type:mono",
+        "measured:shape:round",
+        "measured:depth:flat",
+        "trait:airy",
+        "trait:precise",
+        "trait:technical",
+        "trait:calm",
+        "trait:crafted",
+        "trait:editorial",
+        "trait:soft",
+        "trait:cool"
       ]
     }
   ]

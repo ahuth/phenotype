@@ -4,6 +4,48 @@ Should Phenotype move from preference elicitation toward evolutionary design exp
 what the current system does, what research on interactive evolution and preference learning suggests,
 and recommends one experiment.
 
+## Review and revised plan
+
+A second look, after reading the analysis below. The analysis holds up, and rejecting a full
+evolutionary loop is right. The main proposal, variant rounds (the best design vs. itself with one
+variable changed), doesn't, for four reasons:
+
+- **It converges the options shown.** The product intent is that the options stay diverse and only the
+  model's picture of the person converges. Variants of one design are the "more and more similar" the
+  person explicitly didn't want, and they drift toward a design-token optimizer.
+- **The cited research argues for multi-attribute pairs.** Choice-based conjoint varies several
+  attributes at once in a balanced design, because that's more informative per answer than one at a
+  time. Our pairs already differ in several genes, and the model separates their effects over a
+  session. With about 20 choices and 53 gene levels, a single-variable pair spends a whole choice on one
+  weight.
+- **The proposed simulation would favor it either way.** The metric is measured against the user's
+  local-search optimum, and flipping one gene of the best design _is_ local search. Simulated variants
+  also render exactly as requested, while real ones drift. A positive result would be weak evidence.
+- **Deterministic transforms reach surface tokens only** (type, spacing, radius, shadow, accent), not
+  composition, personality or hierarchy, which matter most.
+
+The bigger gap is the library. The simulation says its value is in the library and the model, and every
+specimen showed the same studio dashboard, a poor stand-in for, say, an agent IDE. So the order is:
+
+1. **Pages and elements of many subjects** (done). Archetypes came first (a session picked a kind of
+   product, and most comparisons showed it), then were replaced by a simpler bet: the library is about
+   taste in general, not the person's product, since product rounds already show their product.
+   Specimens have a subject (`src/lib/subjects.ts`), either a whole page (dashboard, agent IDE, landing
+   page, messaging, storefront, terminal) or a single UI element (data table, sidebar, chat thread,
+   command palette, metrics, pricing, settings form), with invented content. A pair is always two of the
+   same subject; subjects take turns. One command builds the library, balancing subjects on its own.
+   Elements are cheaper and quicker to judge, which also covers the "region-level" comparisons below
+   without cropping.
+2. **Curated real-world designs**, stored as HTML snapshots (styles inlined, scripts stripped), tagged
+   by measured traits plus a model call, since they have no genes. Start with a few dozen picked by
+   hand, not a crawler. Most app screens are behind logins and heavy on scripts, so expect marketing
+   sites to be easier than apps. Fine for private research; rights matter before hosting.
+3. **Tune after the reveal**: the useful part of the variant idea, applied once there's a single
+   chosen design to polish. Instant, free one-variable variants (serif vs. sans, airier vs. denser)
+   as CSS overrides on the chosen design.
+
+Not now: the elite thumbnail, interaction features, niche archives.
+
 ## Summary
 
 Phenotype is currently preference elicitation (a visual interview, then designs), with some pieces of

@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c09;--tx:#f3e6d8;--mu:#a08c7c;--dim:#6d5b4e;--am:#f0a550;--rd:#e2603f;--line:rgba(255,224,190,.09);--tile:rgba(255,226,196,.045);--f:'Figtree',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);font:400 14px/1.35 var(--f);color:var(--tx);position:relative}
+.app{position:absolute;inset:0;filter:blur(3px);opacity:.55}
+.app i{position:absolute;border-radius:28px;background:#2a1a12}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(#e2603f55,transparent 70%)}
+.dim{position:absolute;inset:0;background:rgba(10,5,3,.62)}
+.pal{position:absolute;left:210px;top:100px;width:1020px;padding:14px;border-radius:40px;background:linear-gradient(160deg,rgba(48,31,22,.82),rgba(24,15,11,.88));backdrop-filter:blur(40px);border:1px solid rgba(255,224,190,.14);box-shadow:0 50px 120px #000a,inset 0 1px 0 rgba(255,235,210,.12)}
+.search{display:flex;align-items:center;gap:14px;height:62px;padding:0 14px 0 24px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);margin-bottom:12px}
+.search svg{flex:none}
+.q{flex:1;font-size:19px;font-weight:500;letter-spacing:.005em}
+.q em{font-style:normal;color:var(--mu);font-weight:400}
+.caret{display:inline-block;width:2px;height:20px;background:var(--am);vertical-align:-4px;margin-left:2px}
+.pill{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--mu);background:var(--tile)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px}
+.tile{border-radius:28px;background:var(--tile);border:1px solid var(--line);padding:16px 12px 12px}
+h3{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:0 12px 8px;display:flex;justify-content:space-between}
+.r{display:flex;align-items:center;gap:12px;height:48px;padding:0 12px 0 8px;border-radius:999px}
+.r.on{background:linear-gradient(90deg,rgba(240,165,80,.2),rgba(226,96,63,.12));box-shadow:inset 0 0 0 1px rgba(240,165,80,.35)}
+.ic{width:32px;height:32px;border-radius:50%;background:rgba(255,224,190,.07);display:grid;place-items:center;flex:none;color:var(--am)}
+.on .ic{background:var(--am);color:#2a1307}
+.r b{font-weight:500;flex:1}.r b small{display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:1px}
+.r mark{background:none;color:var(--am)}
+kbd{font:500 11.5px var(--f);color:var(--mu);padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-left:3px;background:rgba(0,0,0,.2)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#2a1307;flex:none}
+.pv{padding:18px 20px 16px;background:linear-gradient(170deg,rgba(240,165,80,.1),rgba(226,96,63,.04))}
+.pv h4{font-size:16px;font-weight:600}.pv p{color:var(--mu);font-size:12.5px;margin:2px 0 12px}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stats div{flex:1;padding:10px 14px;border-radius:22px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.stats span{font-size:11px;color:var(--mu);display:block}.stats strong{font-size:17px;font-weight:500}
+.meter{height:6px;border-radius:9px;background:rgba(255,224,190,.1);margin-top:7px;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--am),var(--rd))}
+.foot{display:flex;gap:18px;padding:12px 18px 2px;font-size:12px;color:var(--dim)}.foot kbd{margin:0 6px 0 0}
+</style></head><body>
+<div class="app"><div class="glow" style="left:-100px;top:500px"></div><div class="glow" style="right:-120px;top:-150px"></div>
+<i style="left:40px;top:40px;width:260px;height:820px"></i><i style="left:330px;top:40px;width:520px;height:250px"></i><i style="left:880px;top:40px;width:520px;height:250px"></i><i style="left:330px;top:320px;width:1070px;height:540px"></i></div>
+<div class="dim"></div>
+<div class="pal">
+<div class="search">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0a550" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<div class="q">roast guji<span class="caret"></span> <em>in Ember Roastworks</em></div><span class="pill">All results · 9</span><span class="pill">esc</span></div>
+<div class="grid">
+<div class="col">
+<div class="tile"><h3>Actions <span>3</span></h3>
+<div class="r"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>Start <mark>roast</mark> batch<small>Probat P12 · charge 12.0 kg</small></b><kbd>⌘</kbd><kbd>R</kbd></div>
+<div class="r"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>Log <mark>roast</mark> to <mark>Guji</mark> lot #2291</b><kbd>⌘</kbd><kbd>L</kbd></div>
+<div class="r"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16"/></svg></span><b>Schedule <mark>roast</mark> for Tue 8 Dec</b><kbd>⌘</kbd><kbd>⇧</kbd><kbd>S</kbd></div></div>
+<div class="tile"><h3>Files <span>3</span></h3>
+<div class="r on"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c4 0 4-10 9-10s4 10 9 10"/></svg></span><b><mark>Guji</mark> Natural — Profile v14<small>.roast · edited 2 h ago</small></b><kbd>↵</kbd></div>
+<div class="r"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/></svg></span><b><mark>Guji</mark> lot 2291 — cupping notes<small>Doc · 86.5 SCA</small></b><kbd>⌘</kbd><kbd>1</kbd></div>
+<div class="r"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><b>Q4 <mark>roast</mark> log.csv<small>412 batches · 3 Dec</small></b><kbd>⌘</kbd><kbd>2</kbd></div></div>
+</div>
+<div class="col">
+<div class="tile pv"><h4>Guji Natural — Profile v14</h4><p>Bean temperature · 10 min 42 s</p>
+<svg width="100%" viewBox="0 0 380 130" fill="none"><g stroke="rgba(255,224,190,.08)"><path d="M0 20h380M0 55h380M0 90h380M0 125h380"/></g>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a550" stop-opacity=".35"/><stop offset="1" stop-color="#f0a550" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 40C30 110 70 118 120 98S210 60 260 40 340 18 380 12V130H0z" fill="url(#g)"/>
+<path d="M0 40C30 110 70 118 120 98S210 60 260 40 340 18 380 12" stroke="#f0a550" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M0 124C60 100 120 70 190 62S320 70 380 90" stroke="#e2603f" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="260" cy="40" r="5" fill="#120c09" stroke="#f0a550" stroke-width="2.5"/></svg>
+<div class="stats"><div><span>Drop temp</span><strong>208.4°C</strong></div><div><span>Development</span><strong>18.2%</strong><div class="meter"><i style="width:73%"></i></div></div></div></div>
+<div class="tile"><h3>People <span>3</span></h3>
+<div class="r"><span class="av" style="background:#f0a550">MO</span><b>Marisol Okafor<small>Head roaster</small></b><svg width="52" height="20" viewBox="0 0 52 20" fill="none" stroke="#f0a550" stroke-width="2" stroke-linecap="round"><path d="M1 15l8-4 8 2 8-8 8 4 8-6 10 3"/></svg></div>
+<div class="r"><span class="av" style="background:#e2603f">TL</span><b>Teodor Lindqvist<small>Green coffee buyer</small></b><svg width="52" height="20" viewBox="0 0 52 20" fill="none" stroke="#a08c7c" stroke-width="2" stroke-linecap="round"><path d="M1 8l8 4 8-6 8 8 8-4 8 2 10-8"/></svg></div>
+</div></div></div>
+<div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd>navigate</span><span><kbd>↵</kbd>open</span><span><kbd>⌘</kbd><kbd>↵</kbd>open in split</span><span style="margin-left:auto">Tue 8 Dec · 3 roasts queued</span></div>
+</div>
+<!-- traits: luxurious, elegant, warm, crafted, calm, soft, precise, quiet -->
+</body></html>
