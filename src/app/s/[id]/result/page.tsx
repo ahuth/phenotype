@@ -32,11 +32,11 @@ export default async function RevealPage({
   if (!owned) notFound()
   // Came to the reveal before concepts were started in the background: start them now.
   const session = await ensureConcepts(owned)
-  if (hasStalledWork(session)) after(() => runPending(id))
+  if (hasStalledWork(session)) after(() => runPending(session))
 
   const {specimens} = await loadLibrary(session.formFactor)
   const design = currentDesign(session)
-  const html = design ? await readDesignHtml(id, design.id) : null
+  const html = design ? await readDesignHtml(session, design.id) : null
   const tokens = html ? extractTokens(html) : []
   const closest = rankSpecimens(session, specimens).slice(0, 3)
   const profile = insights(session.posterior).filter((i) => i.confidence >= 0.6)

@@ -6,8 +6,8 @@ import type {Session, SessionState} from '@/lib/session/types'
 
 /**
  * Sessions are rows in `sessions`, with the algorithm's working state as one JSON document. Design
- * HTML lives in `designs`. Functions that take a userId enforce ownership; the others are for
- * background work on a session whose ownership was already checked.
+ * HTML lives in `designs`. Every function takes the owner and scopes its queries by it, including
+ * background work, so there's no way to read or write another user's data by id alone.
  */
 
 /** Sessions untouched for this long are deleted when their owner starts a new one. */
@@ -47,12 +47,19 @@ function toState(session: Session): SessionState {
   }
 }
 
-async function loadRow(id: string) {
-  const [row] = await db
-    .select()
-    .from(sessions)
-    .where(eq(sessions.id, id))
-    .limit(1)
+/**
+ * Identifies a session and its owner. Every query on user data takes the owner and puts it in the
+ * `where` clause, so a session (or its designs) can never be found or changed through another
+ * user's id. A loaded `Session` is itself a `SessionRef`.
+ */
+export type SessionRef = Pick<Session, 'id' | 'userId'>
+
+function owned(ref: SessionRef) {
+  return and(eq(sessions.id, ref.id), eq(sessions.clerkUserId, ref.userId))
+}
+
+async function loadRow(ref: SessionRef) {
+  const [row] = await db.select().from(sessions).where(owned(ref)).limit(1)
   return row
 }
 
@@ -68,19 +75,10 @@ export async function insertSession(session: Session) {
   })
 }
 
-/** Load a session without an ownership check. Only for background work. */
-export async function loadSession(id: string): Promise<Session | null> {
-  const row = await loadRow(id)
+/** The session, or null if it doesn't exist or belongs to someone else. */
+export async function loadSession(ref: SessionRef): Promise<Session | null> {
+  const row = await loadRow(ref)
   return row ? toSession(row) : null
-}
-
-/** Load a session if it belongs to the user. */
-export async function loadOwnedSession(
-  id: string,
-  userId: string,
-): Promise<Session | null> {
-  const session = await loadSession(id)
-  return session?.userId === userId ? session : null
 }
 
 /**
@@ -89,11 +87,11 @@ export async function loadOwnedSession(
  * overwriting each other. `fn` may run more than once.
  */
 export async function updateSession<T>(
-  id: string,
+  ref: SessionRef,
   fn: (session: Session) => T,
 ): Promise<T> {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const row = await loadRow(id)
+    const row = await loadRow(ref)
     if (!row) throw new Error('Session not found')
     const session = toSession(row)
     const result = fn(session)
@@ -104,7 +102,7 @@ export async function updateSession<T>(
         state: toState(session),
         version: row.version + 1,
       })
-      .where(and(eq(sessions.id, id), eq(sessions.version, row.version)))
+      .where(and(owned(ref), eq(sessions.version, row.version)))
       .returning({id: sessions.id})
     if (written.length) return result
   }
@@ -132,25 +130,34 @@ export async function deleteStaleSessions(userId: string) {
     )
 }
 
+/** A design's HTML, or null if it doesn't exist or its session belongs to someone else. */
 export async function readDesignHtml(
-  sessionId: string,
+  ref: SessionRef,
   designId: string,
 ): Promise<string | null> {
   const [row] = await db
     .select({html: designs.html})
     .from(designs)
-    .where(and(eq(designs.id, designId), eq(designs.sessionId, sessionId)))
+    .innerJoin(sessions, eq(designs.sessionId, sessions.id))
+    .where(and(eq(designs.id, designId), owned(ref)))
     .limit(1)
   return row?.html ?? null
 }
 
 export async function writeDesignHtml(
-  sessionId: string,
+  ref: SessionRef,
   designId: string,
   html: string,
 ) {
+  // An insert can't have a where clause, so check ownership first. The update on conflict is also
+  // limited to this session's own design.
+  if (!(await loadRow(ref))) throw new Error('Session not found')
   await db
     .insert(designs)
-    .values({html, id: designId, sessionId})
-    .onConflictDoUpdate({set: {html}, target: designs.id})
+    .values({html, id: designId, sessionId: ref.id})
+    .onConflictDoUpdate({
+      set: {html},
+      setWhere: eq(designs.sessionId, ref.id),
+      target: designs.id,
+    })
 }

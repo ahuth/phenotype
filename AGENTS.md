@@ -37,7 +37,8 @@ Code organization (same conventions as ~/workspace/prism):
 - Use structured logging in server actions: `console.log({action, status, error?})` before returning.
 - Data lives in SQLite via Drizzle (`src/db`): Turso in production, `sqlite.db` locally.
   See [src/db/AGENTS.md](src/db/AGENTS.md).
-- Every user is signed in with Clerk. Check ownership at every entry point (`getOwnedSession`).
+- Every user is signed in with Clerk. Ownership is enforced in the database: every query on user data
+  takes the user id and scopes its `where` clause by it. See [src/db/AGENTS.md](src/db/AGENTS.md).
 - Generation state (in-flight concepts) is in memory, so generation assumes
   one server process.
 

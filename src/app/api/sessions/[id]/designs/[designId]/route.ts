@@ -1,16 +1,14 @@
-import {getOwnedSession} from '@/lib/session'
+import {requireUser} from '@/lib/auth'
 import {readDesignHtml} from '@/lib/session/store'
 import {UNTRUSTED_HTML_HEADERS} from '@/lib/untrusted-html'
 
-/** Serves a generated concept. Model output is untrusted: no scripts, sandboxed, own origin. */
+/** Serves a generated design of the user's product. Model output is untrusted: no scripts, sandboxed, own origin. */
 export async function GET(
   request: Request,
   {params}: {params: Promise<{designId: string; id: string}>},
 ) {
   const {designId, id} = await params
-  const html = (await getOwnedSession(id))
-    ? await readDesignHtml(id, designId)
-    : null
+  const html = await readDesignHtml({id, userId: await requireUser()}, designId)
   if (!html) return new Response('Not found', {status: 404})
   const headers: Record<string, string> = {...UNTRUSTED_HTML_HEADERS}
   if (new URL(request.url).searchParams.has('download')) {

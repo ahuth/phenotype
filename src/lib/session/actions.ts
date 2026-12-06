@@ -3,24 +3,26 @@
 import {redirect} from 'next/navigation'
 import {after} from 'next/server'
 import {z} from 'zod'
+import {requireUser} from '@/lib/auth'
 import {FORM_FACTOR_KEYS} from '@/lib/form-factors'
 import {loadLibrary} from '@/lib/library'
 import {
   choose,
   chooseDesign,
   createSession,
-  getOwnedSession,
   makeConcepts,
   rate,
   retry,
   runPending,
   writeBrief,
 } from '@/lib/session'
+import type {SessionRef} from '@/lib/session/store'
 import {arenaState, type ArenaState} from '@/lib/session/view'
 import {paths} from '@/paths'
 
-async function requireOwned(sessionId: string) {
-  if (!(await getOwnedSession(sessionId))) throw new Error('Session not found')
+/** The session as the signed-in user's: every query made with it is scoped to them. */
+async function owned(sessionId: string): Promise<SessionRef> {
+  return {id: sessionId, userId: await requireUser()}
 }
 
 function message(error: unknown) {
@@ -46,7 +48,7 @@ export async function startExploration(formData: FormData) {
     parsed.data.formFactor,
   )
   // Prepare the product's screen content now, while the person compares specimens.
-  after(() => runPending(session.id))
+  after(() => runPending(session))
   console.log({action: 'startExploration', status: 'ok', sessionId: session.id})
   redirect(paths.session(session.id))
 }
@@ -68,10 +70,10 @@ export async function submitChoice(
     return {error: 'Invalid choice'}
   }
   try {
-    await requireOwned(sessionId)
-    const session = await choose(sessionId, roundIndex, parsed.data)
+    const ref = await owned(sessionId)
+    const session = await choose(ref, roundIndex, parsed.data)
     if (session.designs.some((d) => d.status === 'pending'))
-      after(() => runPending(sessionId))
+      after(() => runPending(ref))
     const {specimens} = await loadLibrary(session.formFactor)
     console.log({action: 'submitChoice', status: 'ok', sessionId, roundIndex})
     return arenaState(session, specimens)
@@ -91,9 +93,9 @@ export async function refreshConcepts(
   sessionId: string,
 ): Promise<{error?: string}> {
   try {
-    await requireOwned(sessionId)
-    await makeConcepts(sessionId)
-    after(() => runPending(sessionId))
+    const ref = await owned(sessionId)
+    await makeConcepts(ref)
+    after(() => runPending(ref))
     console.log({action: 'refreshConcepts', status: 'ok', sessionId})
     return {}
   } catch (error) {
@@ -108,15 +110,14 @@ export async function refreshConcepts(
 }
 
 export async function retryFailed(sessionId: string) {
-  await requireOwned(sessionId)
-  await retry(sessionId)
-  after(() => runPending(sessionId))
+  const ref = await owned(sessionId)
+  await retry(ref)
+  after(() => runPending(ref))
   console.log({action: 'retryFailed', status: 'ok', sessionId})
 }
 
 export async function pickDesign(sessionId: string, designId: string) {
-  await requireOwned(sessionId)
-  await chooseDesign(sessionId, designId)
+  await chooseDesign(await owned(sessionId), designId)
   console.log({action: 'pickDesign', status: 'ok', sessionId, designId})
 }
 
@@ -124,8 +125,7 @@ export async function generateBrief(
   sessionId: string,
 ): Promise<{error?: string}> {
   try {
-    await requireOwned(sessionId)
-    await writeBrief(sessionId)
+    await writeBrief(await owned(sessionId))
     console.log({action: 'generateBrief', status: 'ok', sessionId})
     return {}
   } catch (error) {
@@ -140,7 +140,6 @@ export async function generateBrief(
 }
 
 export async function rateSession(sessionId: string, rating: number) {
-  await requireOwned(sessionId)
-  await rate(sessionId, rating)
+  await rate(await owned(sessionId), rating)
   console.log({action: 'rateSession', status: 'ok', sessionId, rating})
 }

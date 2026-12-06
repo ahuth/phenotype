@@ -27,11 +27,11 @@ import {requireUser} from '@/lib/auth'
 import {
   deleteStaleSessions,
   insertSession,
-  loadOwnedSession,
   loadSession,
   readDesignHtml,
   updateSession,
   writeDesignHtml,
+  type SessionRef,
 } from '@/lib/session/store'
 import type {
   Choice,
@@ -79,7 +79,7 @@ function usageEvent(
 
 /** The session if the signed-in user owns it, otherwise null. */
 export async function getOwnedSession(id: string) {
-  return loadOwnedSession(id, await requireUser())
+  return loadSession({id, userId: await requireUser()})
 }
 
 export async function createSession(
@@ -121,19 +121,17 @@ const ContentSchema = z.object({
 })
 
 /** Prepare the session's screen content once, sharing one job between concurrent callers. */
-function ensureContent(sessionId: string): Promise<boolean> {
-  let job = runtime.contentJobs.get(sessionId)
+function ensureContent(ref: SessionRef): Promise<boolean> {
+  let job = runtime.contentJobs.get(ref.id)
   if (!job) {
-    job = prepareContent(sessionId).finally(() =>
-      runtime.contentJobs.delete(sessionId),
-    )
-    runtime.contentJobs.set(sessionId, job)
+    job = prepareContent(ref).finally(() => runtime.contentJobs.delete(ref.id))
+    runtime.contentJobs.set(ref.id, job)
   }
   return job
 }
 
-async function prepareContent(sessionId: string): Promise<boolean> {
-  const session = await loadSession(sessionId)
+async function prepareContent(ref: SessionRef): Promise<boolean> {
+  const session = await loadSession(ref)
   if (!session) return false
   if (session.content) return true
   if (session.contentError) return false
@@ -146,14 +144,14 @@ async function prepareContent(sessionId: string): Promise<boolean> {
       system: CONTENT_SYSTEM,
     })
     const content = ContentSchema.parse(extractJson(text))
-    await updateSession(sessionId, (s) => {
+    await updateSession(ref, (s) => {
       s.content = content
       s.usage.push(usageEvent(usage, 'content', {}))
     })
     return true
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    await updateSession(sessionId, (s) => {
+    await updateSession(ref, (s) => {
       s.contentError = message
       if (error instanceof CompletionError)
         s.usage.push(usageEvent(error.usage, 'content', {error: message}))
@@ -162,11 +160,11 @@ async function prepareContent(sessionId: string): Promise<boolean> {
   }
 }
 
-async function generateDesign(sessionId: string, designId: string) {
+async function generateDesign(ref: SessionRef, designId: string) {
   if (runtime.inflight.has(designId)) return
   runtime.inflight.add(designId)
   try {
-    const session = await loadSession(sessionId)
+    const session = await loadSession(ref)
     const design = session?.designs.find((d) => d.id === designId)
     if (!session?.content || !design) throw new Error('Session is not ready')
     const {text, usage} = await provider.complete({
@@ -188,8 +186,8 @@ async function generateDesign(sessionId: string, designId: string) {
     const html = extractHtml(text)
     if (!/<\/html>/i.test(html))
       throw new CompletionError('Response was not an HTML document', usage)
-    await writeDesignHtml(sessionId, designId, html)
-    await updateSession(sessionId, (s) => {
+    await writeDesignHtml(ref, designId, html)
+    await updateSession(ref, (s) => {
       const d = s.designs.find((x) => x.id === designId)!
       d.status = 'ready'
       d.traits = observeTraits(html)
@@ -197,7 +195,7 @@ async function generateDesign(sessionId: string, designId: string) {
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    await updateSession(sessionId, (s) => {
+    await updateSession(ref, (s) => {
       const d = s.designs.find((x) => x.id === designId)
       if (d) {
         d.status = 'error'
@@ -221,14 +219,14 @@ async function generateDesign(sessionId: string, designId: string) {
 }
 
 /** Prepare content and generate pending designs. Safe to call repeatedly; resumes after a restart. */
-export async function runPending(sessionId: string) {
-  if (!(await ensureContent(sessionId))) return
-  const session = await loadSession(sessionId)
+export async function runPending(ref: SessionRef) {
+  if (!(await ensureContent(ref))) return
+  const session = await loadSession(ref)
   if (!session) return
   const pending = session.designs.filter(
     (d) => d.status === 'pending' && !runtime.inflight.has(d.id),
   )
-  await Promise.all(pending.map((d) => generateDesign(sessionId, d.id)))
+  await Promise.all(pending.map((d) => generateDesign(ref, d.id)))
 }
 
 /** True if something is pending that no one is working on (e.g. after a server restart). */
@@ -256,14 +254,14 @@ function addDesigns(
 }
 
 export async function choose(
-  sessionId: string,
+  ref: SessionRef,
   roundIndex: number,
   choice: Choice,
 ) {
-  const current = await loadSession(sessionId)
+  const current = await loadSession(ref)
   if (!current) throw new Error('Session not found')
   const {specimens} = await loadLibrary(current.formFactor)
-  return updateSession(sessionId, (session) => {
+  return updateSession(ref, (session) => {
     const round = session.rounds[roundIndex]
     if (!round || round.choice || roundIndex !== session.rounds.length - 1) {
       throw new Error('This round is no longer open')
@@ -299,7 +297,7 @@ export async function choose(
     console.log({
       action: 'session.choose',
       status: 'ok',
-      sessionId,
+      sessionId: ref.id,
       round: roundIndex,
       choice: choice.kind,
     })
@@ -308,8 +306,8 @@ export async function choose(
 }
 
 /** Make new concepts from everything learned so far. */
-export async function makeConcepts(sessionId: string) {
-  return updateSession(sessionId, (session) => {
+export async function makeConcepts(ref: SessionRef) {
+  return updateSession(ref, (session) => {
     if (!session.rounds.some((r) => r.choice))
       throw new Error('Make a few choices first')
     if (
@@ -335,11 +333,11 @@ export async function ensureConcepts(session: Session) {
     !session.rounds.some((r) => r.choice)
   )
     return session
-  return makeConcepts(session.id)
+  return makeConcepts(session)
 }
 
-export async function retry(sessionId: string) {
-  return updateSession(sessionId, (session) => {
+export async function retry(ref: SessionRef) {
+  return updateSession(ref, (session) => {
     delete session.contentError
     for (const d of session.designs) {
       if (d.status === 'error') {
@@ -351,14 +349,14 @@ export async function retry(sessionId: string) {
   })
 }
 
-export async function rate(sessionId: string, rating: number) {
-  await updateSession(sessionId, (session) => {
+export async function rate(ref: SessionRef, rating: number) {
+  await updateSession(ref, (session) => {
     session.rating = Math.max(1, Math.min(5, Math.round(rating)))
   })
 }
 
-export async function chooseDesign(sessionId: string, designId: string) {
-  await updateSession(sessionId, (session) => {
+export async function chooseDesign(ref: SessionRef, designId: string) {
+  await updateSession(ref, (session) => {
     const design = session.designs.find((d) => d.id === designId)
     if (design?.status !== 'ready') throw new Error('Design is not ready')
     session.chosenDesignId = designId
@@ -395,11 +393,11 @@ export function likedSpecimenIds(session: Session): Set<string> {
   return ids
 }
 
-export async function writeBrief(sessionId: string) {
-  const session = await loadSession(sessionId)
+export async function writeBrief(ref: SessionRef) {
+  const session = await loadSession(ref)
   const design = session && currentDesign(session)
   if (!session || !design) throw new Error('No design to summarize yet')
-  const html = await readDesignHtml(sessionId, design.id)
+  const html = await readDesignHtml(ref, design.id)
   if (!html) throw new Error('Design is missing')
   try {
     const {text, usage} = await provider.complete({
@@ -414,13 +412,13 @@ export async function writeBrief(sessionId: string) {
       ),
       system: BRIEF_SYSTEM,
     })
-    await updateSession(sessionId, (s) => {
+    await updateSession(ref, (s) => {
       s.brief = text.trim()
       s.usage.push(usageEvent(usage, 'brief', {}))
     })
   } catch (error) {
     if (error instanceof CompletionError) {
-      await updateSession(sessionId, (s) => {
+      await updateSession(ref, (s) => {
         s.usage.push(usageEvent(error.usage, 'brief', {error: error.message}))
       })
     }
