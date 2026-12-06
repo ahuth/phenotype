@@ -1,7 +1,7 @@
 import type {Session} from '@/lib/session/types'
 
 export type CostSummary = {
-  avgConceptLatencyMs: number | null
+  avgDesignLatencyMs: number | null
   cacheReadTokens: number
   calls: number
   comparisons: number
@@ -17,15 +17,15 @@ export type CostSummary = {
 
 export function summarizeUsage(session: Session): CostSummary {
   const comparisons = session.rounds.filter((r) => r.choice).length
-  const concepts = session.usage.filter(
-    (u) => u.purpose === 'concept' && !u.error,
+  const designs = session.usage.filter(
+    (u) => u.purpose === 'design' && !u.error,
   )
   const sum = (f: (u: Session['usage'][number]) => number) =>
     session.usage.reduce((total, u) => total + f(u), 0)
   const totalUsd = sum((u) => u.costUsd ?? 0)
   return {
-    avgConceptLatencyMs: concepts.length
-      ? concepts.reduce((total, u) => total + u.latencyMs, 0) / concepts.length
+    avgDesignLatencyMs: designs.length
+      ? designs.reduce((total, u) => total + u.latencyMs, 0) / designs.length
       : null,
     cacheReadTokens: sum((u) => u.cacheReadTokens),
     calls: session.usage.length,

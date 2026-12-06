@@ -8,11 +8,11 @@ import RatingControl from '@/components/RatingControl'
 import {loadLibrary} from '@/lib/library'
 import {insights} from '@/lib/preference'
 import {
-  currentConcept,
+  currentDesign,
   ensureConcepts,
   getOwnedSession,
   hasStalledWork,
-  latestConcepts,
+  revealedDesigns,
   runPending,
 } from '@/lib/session'
 import {readDesignHtml} from '@/lib/session/store'
@@ -35,8 +35,8 @@ export default async function RevealPage({
   if (hasStalledWork(session)) after(() => runPending(id))
 
   const {specimens} = await loadLibrary(session.formFactor)
-  const concept = currentConcept(session)
-  const html = concept ? await readDesignHtml(id, concept.id) : null
+  const design = currentDesign(session)
+  const html = design ? await readDesignHtml(id, design.id) : null
   const tokens = html ? extractTokens(html) : []
   const closest = rankSpecimens(session, specimens).slice(0, 3)
   const profile = insights(session.posterior).filter((i) => i.confidence >= 0.6)
@@ -152,26 +152,27 @@ export default async function RevealPage({
       </section>
 
       <ConceptsPanel
-        chosenId={session.chosenConceptId}
-        concepts={latestConcepts(session).map((c) => ({
-          error: c.error,
-          id: c.id,
-          status: c.status,
-        }))}
+        chosenId={session.chosenDesignId}
         contentError={session.contentError}
+        designs={revealedDesigns(session).map((d) => ({
+          error: d.error,
+          id: d.id,
+          kind: d.kind,
+          status: d.status,
+        }))}
         formFactor={session.formFactor}
         sessionId={id}
       />
 
-      {concept && (
+      {design && (
         <>
           <RatingControl initial={session.rating} sessionId={id} />
           <section className="flex flex-col gap-3">
             <h2 className="text-muted text-xs font-medium tracking-wide uppercase">
               Tokens{' '}
-              {session.chosenConceptId
-                ? 'of the chosen concept'
-                : 'of the first concept'}
+              {session.chosenDesignId
+                ? 'of the chosen design'
+                : 'of the top design'}
             </h2>
             {tokens.length === 0 && (
               <p className="text-muted">No tokens found in the design.</p>
@@ -206,7 +207,7 @@ export default async function RevealPage({
         </h2>
         <dl className="grid max-w-md grid-cols-2 gap-y-1 tabular-nums">
           <dt className="text-muted">Comparisons</dt>
-          <dd>{cost.comparisons} (free: pre-built library)</dd>
+          <dd>{cost.comparisons}</dd>
           <dt className="text-muted">Total cost</dt>
           <dd>{formatUsd(cost.totalUsd)}</dd>
           <dt className="text-muted">Model calls</dt>
@@ -217,11 +218,11 @@ export default async function RevealPage({
           <dd>
             {formatTokens(cost.inputTokens)} / {formatTokens(cost.outputTokens)}
           </dd>
-          <dt className="text-muted">Avg time per concept</dt>
+          <dt className="text-muted">Avg time per design</dt>
           <dd>
-            {cost.avgConceptLatencyMs === null
+            {cost.avgDesignLatencyMs === null
               ? '—'
-              : `${Math.round(cost.avgConceptLatencyMs / 1000)}s`}
+              : `${Math.round(cost.avgDesignLatencyMs / 1000)}s`}
           </dd>
           <dt className="text-muted">Setup</dt>
           <dd>

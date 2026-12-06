@@ -21,6 +21,8 @@ type SessionRow = typeof sessions.$inferSelect
 function toSession(row: SessionRow): Session {
   return {
     ...row.state,
+    // Sessions from before product designs had concepts instead; start them without any.
+    designs: row.state.designs ?? [],
     createdAt: row.createdAt.toISOString(),
     id: row.id,
     model: row.model,
@@ -34,10 +36,10 @@ function toSession(row: SessionRow): Session {
 function toState(session: Session): SessionState {
   return {
     brief: session.brief,
-    chosenConceptId: session.chosenConceptId,
-    concepts: session.concepts,
+    chosenDesignId: session.chosenDesignId,
     content: session.content,
     contentError: session.contentError,
+    designs: session.designs,
     formFactor: session.formFactor,
     posterior: session.posterior,
     rounds: session.rounds,

@@ -7,7 +7,7 @@ import {FORM_FACTOR_KEYS} from '@/lib/form-factors'
 import {loadLibrary} from '@/lib/library'
 import {
   choose,
-  chooseConcept,
+  chooseDesign,
   createSession,
   getOwnedSession,
   makeConcepts,
@@ -70,7 +70,7 @@ export async function submitChoice(
   try {
     await requireOwned(sessionId)
     const session = await choose(sessionId, roundIndex, parsed.data)
-    if (session.concepts.some((c) => c.status === 'pending'))
+    if (session.designs.some((d) => d.status === 'pending'))
       after(() => runPending(sessionId))
     const {specimens} = await loadLibrary(session.formFactor)
     console.log({action: 'submitChoice', status: 'ok', sessionId, roundIndex})
@@ -86,7 +86,7 @@ export async function submitChoice(
   }
 }
 
-/** Make a new batch of concepts from everything learned so far. */
+/** Make new concepts from everything learned so far. */
 export async function refreshConcepts(
   sessionId: string,
 ): Promise<{error?: string}> {
@@ -114,10 +114,10 @@ export async function retryFailed(sessionId: string) {
   console.log({action: 'retryFailed', status: 'ok', sessionId})
 }
 
-export async function pickConcept(sessionId: string, conceptId: string) {
+export async function pickDesign(sessionId: string, designId: string) {
   await requireOwned(sessionId)
-  await chooseConcept(sessionId, conceptId)
-  console.log({action: 'pickConcept', status: 'ok', sessionId, conceptId})
+  await chooseDesign(sessionId, designId)
+  console.log({action: 'pickDesign', status: 'ok', sessionId, designId})
 }
 
 export async function generateBrief(

@@ -3,8 +3,8 @@ import type {FormFactor} from '@/lib/form-factors'
 import {GENES, diffGenes} from '@/lib/genome'
 import type {Specimen} from '@/lib/library'
 import {insights, traitInsights, type GeneInsight} from '@/lib/preference'
-import {CONCEPTS_AFTER} from '@/lib/session'
-import type {Session} from '@/lib/session/types'
+import type {RoundKind, Session} from '@/lib/session/types'
+import {schedule} from '@/lib/strategy'
 import {traitLabel} from '@/lib/traits'
 import {summarizeUsage, type CostSummary} from '@/lib/usage'
 
@@ -36,9 +36,12 @@ export type ArenaState = {
   differing: string[]
   formFactor: FormFactor
   insights: GeneInsight[]
-  /** Null when every pair in the library has been compared. */
+  /** Designs of the person's own product, by status. */
+  product: {pending: number; ready: number}
+  /** Null when every pair has been compared. */
   round: {
     index: number
+    kind: RoundKind
     left: string
     rationale: string
     right: string
@@ -53,21 +56,28 @@ export function arenaState(
 ): ArenaState {
   const round = session.rounds.at(-1)
   const open = round && !round.choice ? round : null
-  const byId = new Map(specimens.map((s) => [s.id, s]))
+  const byId = new Map(
+    [...specimens, ...session.designs].map((d) => [d.id, d] as const),
+  )
   const a = open && byId.get(open.aId)
   const b = open && byId.get(open.bId)
   const decided = session.rounds.filter((r) => r.choice).length
   return {
-    conceptsAfter: CONCEPTS_AFTER,
+    conceptsAfter: schedule.conceptsAfter,
     cost: summarizeUsage(session),
     decided,
     differing:
       a && b ? diffGenes(a.genome, b.genome).map((g) => GENES[g].label) : [],
     formFactor: session.formFactor,
     insights: decided ? insights(session.posterior) : [],
+    product: {
+      pending: session.designs.filter((d) => d.status === 'pending').length,
+      ready: session.designs.filter((d) => d.status === 'ready').length,
+    },
     round: open
       ? {
           index: open.index,
+          kind: open.kind ?? 'library',
           left: open.flip ? open.bId : open.aId,
           rationale: open.rationale,
           right: open.flip ? open.aId : open.bId,

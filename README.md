@@ -24,10 +24,12 @@ plan. There's no API key support. `PHENOTYPE_MODEL` picks the model (`claude-son
 ## Using it
 
 - `←` / `→` pick a side, `B` both are good, `N` neither, `F` view full size, `Space` flip between them.
-- Comparisons are instant: they come from a pre-built library of design languages (`library/`).
+- Comparisons are instant: they come from a pre-built library of design languages (`library/`). After
+  4 choices, six versions of your own product are designed in the background, in varied styles that fit
+  your picks; once ready, rounds alternate between the library and your product.
 - **Lab notes** shows what each round is testing and what's been learned.
-- **Reveal my taste** shows what your choices revealed and three concepts for your product (started in
-  the background after 10 choices). Choose one, rate it 1-5, take its tokens, or write a brief for a
+- **Reveal my taste** shows what your choices revealed and the three designs of your product that best
+  fit it (concepts start in the background after 12 choices). Choose one, rate it 1-5, take its tokens, or write a brief for a
   coding agent.
 
 ## Other commands

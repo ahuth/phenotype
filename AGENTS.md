@@ -2,8 +2,9 @@
 
 Phenotype is design through selection: the user describes what they're designing, then repeatedly picks
 which of two designs they prefer. The choices reveal their taste; the system then designs concepts for
-their product in that taste. Comparisons come from a pre-built specimen library (`library/`), so they
-are instant and free; only concepts are generated per session.
+their product in that taste. Comparisons start from a pre-built specimen library (`library/`), so they
+are instant and free; after a few choices, designs of the user's own product (generated in the
+background) join the comparisons.
 See [docs/approach.md](docs/approach.md) for the concept, the algorithm and open questions.
 
 Product principles:

@@ -18,15 +18,17 @@ git history.
 1. **Describe.** One sentence about what you're designing, and the form factor (desktop web app or
    mobile app).
 2. **Compare.** Two design languages side by side from a pre-built library. Pick one, both, or neither.
-   Instant and free: nothing is generated while you compare. Sides are randomized to cancel position
-   bias, and you never see a design twice while there are unseen ones left.
+   Instant and free: nothing is generated while you wait. Sides are randomized to cancel position bias,
+   and you never see a design twice while there are unseen ones left.
 3. **Learn, then choose the next pair.** Conventional code, no AI.
-4. **Meanwhile**, the product's screen content is written in the background (one cheap call), and after
-   10 choices three concepts for the product start generating, so they're ready at the reveal.
-5. **Reveal.** What your choices revealed (design qualities and observed traits), the closest library
-   designs, and three concepts for your product: the model's best guess and two plausible alternatives.
-   Choose one, make new ones from later choices, rate it, take its tokens, or get a brief for a coding
-   agent.
+4. **Meanwhile**, in the background: the product's screen content is written (one cheap call); after 4
+   choices, six _explorations_ of your product are designed in varied styles that fit your picks so far;
+   after 12, three _concepts_.
+5. **Your product joins the comparisons.** Once two or more designs of your product are ready, rounds
+   alternate between library pairs and pairs of your product. Both kinds of choice teach the same model.
+6. **Reveal.** What your choices revealed (design qualities and observed traits), the closest library
+   designs, and the three designs of your product the model ranks best. Choose one, make new concepts
+   from later choices, rate it, take its tokens, or get a brief for a coding agent.
 
 ## The specimen library
 
@@ -79,11 +81,24 @@ The pair whose outcome the model can't predict, on the features it's least sure 
 information, scored as `sd × (1 − |2p − 1|)` of the utility difference, among designs you haven't seen
 yet. The first pair is simply the two most different designs. No pair is ever shown twice.
 
-## Concepts
+## Designs of your product
 
-Three genomes from the learned weights: the best level of every gene (the model's best guess), then
-two Thompson samples (plausible tastes) that differ from the others by at least 3 genes. Each is
-rendered for the person's own product content, with their learned leanings and traits in the prompt.
+Judging only the library leaves two gaps: the person never sees their own product until the end, and
+it's untested whether taste judged on sample content transfers. So the product joins the comparisons.
+
+- **Explorations** (after 4 choices, 6 of them): Thompson samples from the model, each at least 4 genes
+  from the others. Plausible given the picks so far, but varied, so comparing them still teaches
+  something. They're prompted like library specimens (genes only), on the product's own content.
+- **Concepts** (after 12 choices, 3 of them): the best level of every gene (the model's best guess),
+  then two Thompson samples at least 3 genes from it and from every design already made. Prompted with
+  the learned leanings and traits.
+
+Every ready design is measured for traits like a specimen, so it has the same features. Product pairs
+are chosen like library pairs, among the ready designs; concepts join them too. The reveal shows the
+three ready designs the model ranks best, whatever their kind.
+
+Generation takes a while and people choose in a few seconds, so explorations typically arrive around
+choice 10-15. Until then rounds are all library.
 
 ## Does it work? Simulation
 
@@ -96,13 +111,16 @@ of code, so the strategy can be tested over hundreds of sessions at no AI cost. 
   (15% per gene), and some rendered genes are observable, like the measured traits.
 - A per-specimen "execution quality" the genes can't see, and noise in every choice.
 
+- Designs of the product, requested on the real schedule and shown 6 rounds after they're requested.
+
 The metric is the taste match of the best of the 3 concepts made from what was learned: 0 = an average
 random design, 1 = the best design local search can find for that user.
 
-| Strategy                    | Round 5 | Round 10 | Round 15 | Round 20 |
-| --------------------------- | ------- | -------- | -------- | -------- |
-| Phenotype (informative)     | 0.30    | 0.34     | 0.40     | 0.41     |
-| Random pairs of unseen ones | 0.30    | 0.33     | 0.39     | 0.42     |
+| Strategy                         | Round 5 | Round 10 | Round 15 | Round 20 |
+| -------------------------------- | ------- | -------- | -------- | -------- |
+| Phenotype (library + product)    | 0.29    | 0.35     | 0.40     | 0.45     |
+| Library only (informative pairs) | 0.30    | 0.35     | 0.41     | 0.44     |
+| Random pairs of unseen specimens | 0.29    | 0.33     | 0.37     | 0.42     |
 
 Honest reading:
 
@@ -113,22 +131,28 @@ Honest reading:
   in the library and the model, not the pair selection. Keep the selection simple unless live sessions
   show otherwise.
 - A 25-design library does worse than 50; 100 is no better than 50.
+- Product rounds are at least as informative as library rounds, but not clearly more (+0.01 at round
+  20, within noise). That's expected: the simulation can't model their real purpose, which is letting
+  the person judge their own product and testing whether library taste transfers to it.
 
 ## Cost and latency
 
 Every call is metered (model, tokens, estimated cost, latency) and shown in Lab notes and on the reveal
-page. Comparisons cost nothing. A session costs the screen content (one cheap call), three concepts,
-and the brief if asked for. The library is a one-time cost per form factor: about 50 designs.
+page. Library comparisons cost nothing. A session costs the screen content (one cheap call), six
+explorations, three concepts, and the brief if asked for: nine designs. The library is a one-time cost
+per form factor: about 50 designs.
 
 Measured earlier, per design via `claude -p`: Opus 5.5 about 100s and $0.30-0.45; Sonnet 5.5 about
-50-90s and $0.10-0.19. Concepts generate in parallel in the background after 10 choices, so at a
-normal pace they're ready or nearly ready at the reveal.
+50-90s and $0.10-0.19. Designs generate in parallel in the background, so at a normal pace
+explorations join the comparisons partway through and concepts are ready or nearly ready at the
+reveal.
 
 ## Evaluating it
 
 - **Per session**: the 1-5 "would you build this?" rating of the chosen concept, number of comparisons,
   and cost.
 - **Does library taste transfer?** Do concepts for your product feel like the specimens you picked?
+  Session data can answer it: do product-round choices agree with what library rounds predicted?
 - **Vs. prompting**: for the same description, spend 15 minutes prompting a coding agent directly, then
   15 minutes in Phenotype. Which result would you build?
 - **Qualitative**: did it surface something you wouldn't have asked for? Did the revealed taste ring

@@ -29,6 +29,10 @@ export default function Arena({initial, prompt}: Props) {
   const {formFactor, round} = state
   const canChoose = !!round && !pending
   const suggestReveal = state.decided >= state.conceptsAfter
+  const src = (id: string) =>
+    round?.kind === 'product'
+      ? paths.design(state.sessionId, id)
+      : paths.specimen(formFactor, id)
 
   const decide = useCallback(
     (choice: Side | 'both' | 'neither') => {
@@ -118,10 +122,14 @@ export default function Arena({initial, prompt}: Props) {
 
       <main className="flex flex-1 flex-col gap-4 p-5">
         <p className="text-muted text-center">
-          Which do you prefer? Go with your gut; it's about the look, not the
-          content.
-          {suggestReveal &&
-            ' Concepts for your product are being made: reveal your taste whenever you like.'}
+          {round?.kind === 'product'
+            ? 'Two versions of your own product. Which do you prefer?'
+            : "Which do you prefer? Go with your gut; it's about the look, not the content."}
+          {suggestReveal
+            ? ' Concepts for your product are being made: reveal your taste whenever you like.'
+            : state.product.pending > 0 && state.product.ready === 0
+              ? ' Versions of your product are being designed in your taste so far; they’ll join the comparisons soon.'
+              : ''}
         </p>
         {round ? (
           <>
@@ -139,7 +147,7 @@ export default function Arena({initial, prompt}: Props) {
                   key={round[side]}
                   onChoose={() => decide(side)}
                   onExpand={() => setFocus(side)}
-                  specimenId={round[side]}
+                  src={src(round[side])}
                 />
               ))}
             </div>
@@ -198,7 +206,7 @@ export default function Arena({initial, prompt}: Props) {
             <DesignFrame
               actualSize
               formFactor={formFactor}
-              src={paths.specimen(formFactor, round[focus])}
+              src={src(round[focus])}
               title="Design"
             />
           </div>
@@ -214,7 +222,7 @@ type CandidateProps = {
   hotkey: string
   onChoose: () => void
   onExpand: () => void
-  specimenId: string
+  src: string
 }
 
 function Candidate({
@@ -223,7 +231,7 @@ function Candidate({
   hotkey,
   onChoose,
   onExpand,
-  specimenId,
+  src,
 }: CandidateProps) {
   return (
     <section
@@ -233,11 +241,7 @@ function Candidate({
       )}
     >
       <div className="border-border overflow-hidden rounded-lg border shadow-sm">
-        <DesignFrame
-          formFactor={formFactor}
-          src={paths.specimen(formFactor, specimenId)}
-          title="Design"
-        />
+        <DesignFrame formFactor={formFactor} src={src} title="Design" />
       </div>
       <div className="flex gap-2">
         <button
@@ -306,8 +310,9 @@ function LabNotes({state}: {state: ArenaState}) {
           Cost
         </h2>
         <p className="text-muted">
-          Comparisons are free: every design here comes from a pre-built
-          library. The cost is writing your product's content and its concepts.
+          Library comparisons are free: those designs are pre-built. The cost is
+          writing your product's content and designing it, first in a few varied
+          styles to compare, then as concepts.
         </p>
         <p className="tabular-nums">
           {formatUsd(state.cost.totalUsd)} so far, {state.cost.calls} model{' '}

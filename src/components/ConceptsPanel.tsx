@@ -5,32 +5,32 @@ import {useRouter} from 'next/navigation'
 import {useEffect, useState, useTransition} from 'react'
 import DesignFrame from '@/components/DesignFrame'
 import type {FormFactor} from '@/lib/form-factors'
-import {pickConcept, refreshConcepts, retryFailed} from '@/lib/session/actions'
-import type {Concept} from '@/lib/session/types'
+import {pickDesign, refreshConcepts, retryFailed} from '@/lib/session/actions'
+import type {Design} from '@/lib/session/types'
 import {paths} from '@/paths'
 
 type Props = {
   chosenId?: string
-  concepts: Pick<Concept, 'error' | 'id' | 'status'>[]
   contentError?: string
+  designs: Pick<Design, 'error' | 'id' | 'kind' | 'status'>[]
   formFactor: FormFactor
   sessionId: string
 }
 
 const POLL_MS = 3000
 
-/** The latest batch of concepts for the person's product, generated from their revealed taste. */
+/** The best designs of the person's product by what the model learned, and any still being made. */
 export default function ConceptsPanel({
   chosenId,
-  concepts,
   contentError,
+  designs,
   formFactor,
   sessionId,
 }: Props) {
   const router = useRouter()
   const [error, setError] = useState<string>()
   const [pending, startTransition] = useTransition()
-  const working = concepts.some((c) => c.status === 'pending')
+  const working = designs.some((c) => c.status === 'pending')
 
   useEffect(() => {
     if (!working || contentError) return
@@ -49,7 +49,7 @@ export default function ConceptsPanel({
     <section className="flex flex-col gap-4">
       <div className="flex items-end gap-4">
         <h2 className="flex-1 text-2xl font-semibold tracking-tight">
-          Concepts for your product
+          Your product, in your taste
         </h2>
         <button
           className="border-border rounded-md border px-3 py-1 disabled:opacity-50"
@@ -62,8 +62,10 @@ export default function ConceptsPanel({
         </button>
       </div>
       <p className="text-muted">
-        Three interpretations of your taste: the model's best guess, and two
-        plausible alternatives. Choose the one you'd build on.
+        The designs of your product that best fit everything your choices
+        revealed, best first: concepts made from the model's picture of your
+        taste, and explorations you may have compared along the way. Choose the
+        one you'd build on.
       </p>
       {contentError && (
         <p className="text-muted">
@@ -84,21 +86,21 @@ export default function ConceptsPanel({
           formFactor === 'mobile' && 'mx-auto w-full max-w-4xl',
         )}
       >
-        {concepts.map((concept, i) => (
-          <div className="flex flex-col gap-2" key={concept.id}>
+        {designs.map((design, i) => (
+          <div className="flex flex-col gap-2" key={design.id}>
             <div
               className={clsx(
                 'overflow-hidden rounded-lg border shadow-sm',
-                concept.id === chosenId
+                design.id === chosenId
                   ? 'border-foreground ring-foreground ring-2'
                   : 'border-border',
               )}
             >
-              {concept.status === 'ready' ? (
+              {design.status === 'ready' ? (
                 <DesignFrame
                   formFactor={formFactor}
-                  src={paths.design(sessionId, concept.id)}
-                  title={`Concept ${i + 1}`}
+                  src={paths.design(sessionId, design.id)}
+                  title={`Design ${i + 1}`}
                 />
               ) : (
                 <div
@@ -107,14 +109,14 @@ export default function ConceptsPanel({
                     formFactor === 'mobile'
                       ? 'aspect-[390/844]'
                       : 'aspect-[1440/900]',
-                    concept.status === 'pending' && 'animate-pulse',
+                    design.status === 'pending' && 'animate-pulse',
                   )}
                 >
-                  {concept.status === 'pending' ? (
+                  {design.status === 'pending' ? (
                     <span className="text-muted">Designing…</span>
                   ) : (
                     <span className="text-muted">
-                      Failed: {concept.error}{' '}
+                      Failed: {design.error}{' '}
                       <button
                         className="underline"
                         onClick={() => run(() => retryFailed(sessionId))}
@@ -127,31 +129,34 @@ export default function ConceptsPanel({
                 </div>
               )}
             </div>
-            {concept.status === 'ready' && (
+            {design.status === 'ready' && (
               <div className="flex items-center gap-3 text-sm">
+                <span className="text-muted">
+                  {design.kind === 'concept' ? 'Concept' : 'Exploration'}
+                </span>
                 <button
                   className={clsx(
                     'rounded-md px-3 py-1 font-medium',
-                    concept.id === chosenId
+                    design.id === chosenId
                       ? 'bg-foreground text-background'
                       : 'border-border border',
                   )}
                   disabled={pending}
-                  onClick={() => run(() => pickConcept(sessionId, concept.id))}
+                  onClick={() => run(() => pickDesign(sessionId, design.id))}
                   type="button"
                 >
-                  {concept.id === chosenId ? 'Chosen' : 'Choose this'}
+                  {design.id === chosenId ? 'Chosen' : 'Choose this'}
                 </button>
                 <a
                   className="text-muted underline"
-                  href={paths.design(sessionId, concept.id)}
+                  href={paths.design(sessionId, design.id)}
                   target="_blank"
                 >
                   Full size
                 </a>
                 <a
                   className="text-muted underline"
-                  href={paths.designDownload(sessionId, concept.id)}
+                  href={paths.designDownload(sessionId, design.id)}
                 >
                   HTML
                 </a>

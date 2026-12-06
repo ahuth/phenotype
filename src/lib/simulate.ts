@@ -11,6 +11,10 @@
  * - Execution quality: each specimen has its own "quirk" the genes can't see.
  * - Noise: the same user doesn't always make the same choice.
  *
+ * - Product designs: from a few choices in, Phenotype designs the person's own product and mixes
+ *   those designs into the comparisons. They arrive a few rounds after they're requested (generation
+ *   takes a while and people choose fast), and render with drift and quirks like specimens.
+ *
  * The metric is the taste match of the best of the 3 concepts Phenotype would generate from what it
  * learned: 0 = an average random design, 1 = the best design local search can find for the user.
  */
@@ -29,13 +33,18 @@ import {
   observePreference,
   priorPosterior,
 } from '@/lib/preference'
-import type {Choice, Session} from '@/lib/session/types'
-import {conceptGenomes, nextRound, specimenFeatures} from '@/lib/strategy'
+import type {Choice, Design, Session} from '@/lib/session/types'
+import {conceptGenomes, designsDue, features, nextRound} from '@/lib/strategy'
 
-/** phenotype: the real strategy. random: a random pair of unseen specimens every round. */
-export type SimMode = 'phenotype' | 'random'
+/**
+ * phenotype: the real strategy, library and product rounds. library: library rounds only.
+ * random: a random pair of unseen specimens every round.
+ */
+export type SimMode = 'phenotype' | 'library' | 'random'
 
 export type SimOptions = {
+  /** Rounds between requesting a product design and being able to show it. */
+  designLatency: number
   /** Probability that each gene of a specimen rendered as a different level than requested. */
   drift: number
   /** Number of interacting pairs of gene levels in the user's taste. */
@@ -51,6 +60,7 @@ export type SimOptions = {
 }
 
 export const defaultSimOptions: SimOptions = {
+  designLatency: 6,
   drift: 0.15,
   interactions: 25,
   interactionSd: 1.5,
@@ -141,25 +151,32 @@ function tasteMatch(user: SimUser, genome: Genome) {
   )
 }
 
-type SimSpecimen = Specimen & {quirk: number; rendered: Genome}
+type Rendering = {quirk: number; rendered: Genome; traits: string[]}
+
+/** How a genome came out: drifted genes, a quirk, and measured traits of what was rendered. */
+function render(genome: Genome, options: SimOptions): Rendering {
+  const rendered = {...genome}
+  for (const gene of GENE_KEYS) {
+    if (Math.random() < options.drift) rendered[gene] = pick(levelsOf(gene))
+  }
+  return {
+    quirk: gaussian() * options.quirkSd,
+    rendered,
+    traits: options.measured.map((g) => `measured:${g}:${rendered[g]}`),
+  }
+}
+
+type SimSpecimen = Specimen & Rendering
 
 /** A library like the real one: covering genomes, rendered with drift, with measured traits. */
 function makeLibrary(options: SimOptions): SimSpecimen[] {
-  return coveringGenomes([], options.librarySize).map((genome, i) => {
-    const rendered = {...genome}
-    for (const gene of GENE_KEYS) {
-      if (Math.random() < options.drift) rendered[gene] = pick(levelsOf(gene))
-    }
-    return {
-      createdAt: '',
-      genome,
-      id: `s${i}`,
-      model: 'sim',
-      quirk: gaussian() * options.quirkSd,
-      rendered,
-      traits: options.measured.map((g) => `measured:${g}:${rendered[g]}`),
-    }
-  })
+  return coveringGenomes([], options.librarySize).map((genome, i) => ({
+    createdAt: '',
+    genome,
+    id: `s${i}`,
+    model: 'sim',
+    ...render(genome, options),
+  }))
 }
 
 function randomRound(session: Session, library: SimSpecimen[]) {
@@ -173,6 +190,7 @@ function randomRound(session: Session, library: SimSpecimen[]) {
     bId: b.id,
     flip: false,
     index: session.rounds.length,
+    kind: 'library',
     rationale: '',
     startedAt: '',
   })
@@ -185,10 +203,10 @@ export function simulate(
 ) {
   const user = makeUser(options)
   const library = makeLibrary(options)
-  const byId = new Map(library.map((s) => [s.id, s]))
+  const byId = new Map<string, Rendering>(library.map((s) => [s.id, s]))
   const session: Session = {
-    concepts: [],
     createdAt: '',
+    designs: [],
     formFactor: 'desktop',
     id: 'sim',
     model: 'sim',
@@ -199,14 +217,25 @@ export function simulate(
     usage: [],
     userId: 'sim',
   }
+  const readyAt = new Map<Design, number>()
   const matchByRound: number[] = []
   for (let i = 0; i < rounds; i++) {
-    if (mode === 'phenotype') nextRound(session, library)
-    else randomRound(session, library)
+    for (const [design, at] of readyAt) {
+      if (at > i || design.status === 'ready') continue
+      const rendering = render(design.genome, options)
+      design.status = 'ready'
+      design.traits = rendering.traits
+      byId.set(design.id, rendering)
+    }
+    if (mode === 'random') randomRound(session, library)
+    else nextRound(session, library)
     const round = session.rounds.at(-1)!
-    const a = byId.get(round.aId)!
-    const b = byId.get(round.bId)!
-    const felt = (s: SimSpecimen) =>
+    const pool = round.kind === 'product' ? session.designs : library
+    const [a, b] = [round.aId, round.bId].map((id) => ({
+      ...pool.find((x) => x.id === id)!,
+      ...byId.get(id)!,
+    }))
+    const felt = (s: Rendering) =>
       tasteUtility(user, s.rendered) + s.quirk + gaussian() * options.noise
     const pa = tasteMatch(user, a.rendered)
     const pb = tasteMatch(user, b.rendered)
@@ -214,30 +243,41 @@ export function simulate(
     if (pa < -0.2 && pb < -0.2) {
       choice = {kind: 'neither'}
       session.posterior = observeDisliked(
-        observeDisliked(session.posterior, specimenFeatures(a)),
-        specimenFeatures(b),
+        observeDisliked(session.posterior, features(a)),
+        features(b),
       )
     } else if (pa > 0.7 && pb > 0.7) {
       choice = {kind: 'both'}
       session.posterior = observeLiked(
-        observeLiked(session.posterior, specimenFeatures(a)),
-        specimenFeatures(b),
+        observeLiked(session.posterior, features(a)),
+        features(b),
       )
     } else {
       const [winner, loser] = felt(a) >= felt(b) ? [a, b] : [b, a]
       choice = {kind: 'pick', winnerId: winner.id}
       session.posterior = observePreference(
         session.posterior,
-        specimenFeatures(winner),
-        specimenFeatures(loser),
+        features(winner),
+        features(loser),
       )
     }
     round.choice = choice
+    if (mode === 'phenotype') {
+      for (const {genome, kind} of designsDue(session)) {
+        const design: Design = {
+          createdAt: '',
+          genome,
+          id: `d${session.designs.length}`,
+          kind,
+          status: 'pending',
+        }
+        session.designs.push(design)
+        readyAt.set(design, i + 1 + options.designLatency)
+      }
+    }
     // The person takes away the best of the concepts made from what was learned.
     matchByRound.push(
-      Math.max(
-        ...conceptGenomes(session.posterior, 3).map((g) => tasteMatch(user, g)),
-      ),
+      Math.max(...conceptGenomes(session).map((g) => tasteMatch(user, g))),
     )
   }
   return {matchByRound}

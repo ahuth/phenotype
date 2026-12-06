@@ -2,21 +2,31 @@ import type {FormFactor} from '@/lib/form-factors'
 import type {Genome} from '@/lib/genome'
 import type {Posterior} from '@/lib/preference'
 
-/** A design for the person's own product, generated from their revealed taste. */
-export type Concept = {
-  /** Concepts are made in batches; the reveal page shows the latest one. */
-  batch: number
+/**
+ * exploration: a plausible but varied style, made early so the person judges their own product.
+ * concept: the model's best guess (and alternatives) once it has learned enough.
+ */
+export type DesignKind = 'exploration' | 'concept'
+
+/** A design of the person's own product, generated from their revealed taste. */
+export type Design = {
   createdAt: string
   error?: string
   genome: Genome
   id: string
+  kind: DesignKind
   status: 'pending' | 'ready' | 'error'
+  /** Observed in the rendered HTML (see traits.ts), once ready. */
+  traits?: string[]
 }
 
 export type Choice =
   {kind: 'pick'; winnerId: string} | {kind: 'both'} | {kind: 'neither'}
 
-/** One comparison of two library specimens. */
+/** library: two specimens from the library. product: two designs of the person's product. */
+export type RoundKind = 'library' | 'product'
+
+/** One comparison of two designs. */
 export type Round = {
   aId: string
   bId: string
@@ -25,6 +35,7 @@ export type Round = {
   /** If true, b is shown on the left. Randomized to cancel out position bias. */
   flip: boolean
   index: number
+  kind: RoundKind
   rationale: string
   startedAt: string
 }
@@ -49,17 +60,17 @@ export type UsageEvent = {
   model: string
   outputTokens: number
   provider: string
-  purpose: 'content' | 'concept' | 'brief'
+  purpose: 'content' | 'design' | 'brief'
 }
 
 export type Session = {
   brief?: string
-  /** The concept the person picked on the reveal page. */
-  chosenConceptId?: string
-  concepts: Concept[]
+  /** The design the person picked on the reveal page. */
+  chosenDesignId?: string
   content?: ContentSpec
   contentError?: string
   createdAt: string
+  designs: Design[]
   formFactor: FormFactor
   id: string
   model: string
@@ -78,10 +89,10 @@ export type Session = {
 export type SessionState = Pick<
   Session,
   | 'brief'
-  | 'chosenConceptId'
-  | 'concepts'
+  | 'chosenDesignId'
   | 'content'
   | 'contentError'
+  | 'designs'
   | 'formFactor'
   | 'posterior'
   | 'rounds'
