@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proofbox Metrics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1510;--mute:#8a6f64;--line:#f0e3d8;--cream:#fff8f0;--red:#e8412c;--orange:#ff8a1f;--amber:#ffc21a;--rose:#d92b6a;--ok:#2f7d4f;--d:'Bricolage Grotesque',sans-serif;--b:'Instrument Sans',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#fbe3cc;font:12px/1.35 var(--b);color:var(--ink);position:relative}
+.bg{position:absolute;inset:0}
+.app{position:absolute;left:40px;top:34px;width:1360px;height:832px;background:var(--cream);border-radius:28px;display:grid;grid-template-columns:224px 1fr 292px;box-shadow:0 2px 4px #7a2a1014,0 14px 30px #7a2a1022,0 50px 90px #7a2a1033;overflow:hidden}
+.pane{padding:20px 16px;min-width:0}
+.left{background:#fff;border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font:800 20px var(--d);letter-spacing:-.02em;margin-bottom:18px}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--red);position:relative;overflow:hidden}
+.logo i:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--amber);right:-6px;bottom:-6px}
+h6{font:600 10px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:16px 6px 6px}
+.nav div{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:11px;font-weight:500}
+.nav b{width:9px;height:9px;border-radius:3px}
+.nav .on{background:var(--ink);color:#fff}
+.nav em{margin-left:auto;font-style:normal;color:var(--mute);font-size:11px}
+.nav .on em{color:#ffc9a8}
+.me{position:absolute;bottom:18px;left:16px;width:192px;display:flex;gap:9px;align-items:center;padding:8px;border-radius:14px;background:var(--cream)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font:700 12px var(--d)}
+.main{display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:flex-end;justify-content:space-between}
+h1{font:800 34px/1 var(--d);letter-spacing:-.035em}
+.sub{color:var(--mute);margin-top:5px}
+.seg{display:flex;background:#fff;border-radius:99px;padding:3px;box-shadow:0 1px 3px #7a2a1022}
+.seg span{padding:5px 11px;border-radius:99px;font-weight:600;font-size:11px;color:var(--mute)}
+.seg .on{background:var(--orange);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:#fff;border-radius:20px;padding:13px 14px 10px;box-shadow:0 1px 2px #7a2a1014,0 8px 20px #7a2a1018;position:relative;overflow:hidden}
+.card.f{color:#fff}
+.card .l{display:flex;justify-content:space-between;font-weight:600;font-size:11px;opacity:.85}
+.v{font:800 29px/1 var(--d);letter-spacing:-.03em;margin:9px 0 6px}
+.pill{display:inline-block;padding:2px 7px;border-radius:99px;font-weight:600;font-size:10.5px;background:#2f7d4f1a;color:var(--ok)}
+.f .pill{background:#ffffff33;color:#fff}
+.card small{margin-left:5px;color:var(--mute);font-size:10.5px}.f small{color:#ffffffcc}
+.card svg{display:block;margin-top:8px}
+.chart{background:#fff;border-radius:22px;padding:16px 18px;flex:1;box-shadow:0 1px 2px #7a2a1014,0 10px 26px #7a2a1018;display:flex;flex-direction:column}
+.ch{display:flex;justify-content:space-between;align-items:flex-start}
+h2{font:700 19px var(--d);letter-spacing:-.02em}
+.key{display:flex;gap:12px;color:var(--mute);font-size:11px}.key i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
+.chart svg{margin-top:auto;width:100%}
+text{font:500 10px var(--b);fill:var(--mute)}
+.right{background:linear-gradient(#fff2e2,#ffe9d3);border-left:1px solid var(--line)}
+.big{font:800 44px/1 var(--d);letter-spacing:-.04em;margin:6px 0 4px}
+.panel{background:#fff;border-radius:18px;padding:12px;margin-top:10px;box-shadow:0 1px 2px #7a2a1014,0 6px 16px #7a2a1014}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin-bottom:9px;font-weight:500}
+.row span:nth-child(even){font-weight:600}
+.bar{grid-column:1/3;height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.note{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.note:first-of-type{border:0}
+.note b{width:22px;height:22px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 11px var(--d)}
+</style>
+</head>
+<body>
+<svg class="bg" width="1440" height="900"><circle cx="1380" cy="60" r="150" fill="#ffc21a" opacity=".55"/><circle cx="30" cy="860" r="170" fill="#ff8a1f" opacity=".45"/><path d="M0 120 L120 0 L0 0Z" fill="#e8412c"/><rect x="1330" y="820" width="140" height="140" rx="40" fill="#d92b6a" opacity=".5" transform="rotate(20 1400 880)"/></svg>
+<div class="app">
+<aside class="pane left">
+<div class="logo"><i></i>Proofbox</div>
+<div class="nav">
+<div class="on"><b style="background:var(--amber)"></b>Overview<em>⌘1</em></div>
+<div><b style="background:var(--orange)"></b>Subscribers<em>⌘2</em></div>
+<div><b style="background:var(--red)"></b>Deliveries<em>⌘3</em></div>
+<div><b style="background:var(--rose)"></b>Bakers &amp; ovens<em>⌘4</em></div>
+</div>
+<h6>Segments</h6>
+<div class="nav">
+<div><b style="background:var(--orange)"></b>Weekly Loaf<em>4,812</em></div>
+<div><b style="background:var(--red)"></b>Pastry Box<em>2,106</em></div>
+<div><b style="background:var(--rose)"></b>Office Drop<em>388</em></div>
+<div><b style="background:var(--amber)"></b>Gift Subscriptions<em>941</em></div>
+</div>
+<h6>Saved views</h6>
+<div class="nav">
+<div><b style="background:#d9c3b4"></b>Seattle Eastside<em>3</em></div>
+<div><b style="background:#d9c3b4"></b>Holiday ramp-up<em>7</em></div>
+<div><b style="background:#d9c3b4"></b>Paused &gt; 30 days<em>12</em></div>
+</div>
+<div class="me"><div class="av">MO</div><div><b>Mariela Oduya</b><br><span style="color:var(--mute)">Head of Growth</span></div></div>
+</aside>
+
+<main class="pane main">
+<div class="top"><div><h1>Warm numbers.</h1><div class="sub">Proofbox · All segments · Nov 2026 vs Oct 2026 · updated 6:40 AM</div></div>
+<div class="seg"><span>7D</span><span>30D</span><span class="on">12M</span><span>YTD</span></div></div>
+
+<div class="cards">
+<div class="card f" style="background:var(--red)"><div class="l"><span>Revenue (MRR)</span><span>●</span></div><div class="v">$268.4k</div><span class="pill">▲ 11.3%</span><small>vs $241.2k</small>
+<svg width="100%" height="34" viewBox="0 0 160 34" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,28 15,27 30,24 45,25 60,21 75,18 90,17 105,13 120,10 140,8 160,2"/></svg></div>
+<div class="card f" style="background:var(--amber);color:var(--ink)"><div class="l"><span>Active users</span><span>●</span></div><div class="v">8,247</div><span class="pill" style="background:#2b15101a;color:var(--ink)">▲ 4.8%</span><small style="color:#6b4a10">vs 7,869</small>
+<svg width="100%" height="34" viewBox="0 0 160 34" preserveAspectRatio="none"><g fill="#2b1510"><rect x="0" y="22" width="10" height="12" rx="3"/><rect x="16" y="20" width="10" height="14" rx="3"/><rect x="32" y="21" width="10" height="13" rx="3"/><rect x="48" y="17" width="10" height="17" rx="3"/><rect x="64" y="15" width="10" height="19" rx="3"/><rect x="80" y="14" width="10" height="20" rx="3"/><rect x="96" y="11" width="10" height="23" rx="3"/><rect x="112" y="9" width="10" height="25" rx="3"/><rect x="128" y="7" width="10" height="27" rx="3"/><rect x="144" y="3" width="10" height="31" rx="3"/></g></svg></div>
+<div class="card f" style="background:var(--orange)"><div class="l"><span>Trial → paid</span><span>●</span></div><div class="v">6.9%</div><span class="pill">▲ 0.6 pt</span><small>vs 6.3%</small>
+<svg width="100%" height="34" viewBox="0 0 160 34" preserveAspectRatio="none"><path d="M0 26 C20 28 30 14 50 18 S80 26 100 14 S140 8 160 4 V34 H0Z" fill="#ffffff44"/><path d="M0 26 C20 28 30 14 50 18 S80 26 100 14 S140 8 160 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div class="card f" style="background:var(--rose)"><div class="l"><span>Monthly churn</span><span>●</span></div><div class="v">2.4%</div><span class="pill">▼ 0.5 pt</span><small>vs 2.9%</small>
+<svg width="100%" height="34" viewBox="0 0 160 34" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,6 15,9 30,8 45,14 60,12 75,18 90,17 105,22 120,21 140,26 160,28"/></svg></div>
+</div>
+
+<div class="chart">
+<div class="ch"><div><h2>Monthly recurring revenue, Dec 2025 – Nov 2026</h2><div class="sub">Up 81% in twelve months · best month: November</div></div>
+<div class="key"><span><i style="background:var(--orange)"></i>MRR</span><span><i style="background:var(--red)"></i>Nov</span><span><i style="background:var(--ink);border-radius:9px"></i>Plan</span></div></div>
+<svg viewBox="0 0 760 270" height="270">
+<g stroke="#f0e3d8"><line x1="40" x2="760" y1="30" y2="30"/><line x1="40" x2="760" y1="80" y2="80"/><line x1="40" x2="760" y1="130" y2="130"/><line x1="40" x2="760" y1="180" y2="180"/><line x1="40" x2="760" y1="230"/></g>
+<text x="0" y="34">$300k</text><text x="0" y="84">$225k</text><text x="0" y="134">$150k</text><text x="0" y="184">$75k</text>
+<g fill="var(--orange)">
+<rect x="48" y="131" width="38" height="99" rx="10"/><rect x="108" y="128" width="38" height="102" rx="10"/><rect x="168" y="123" width="38" height="107" rx="10"/><rect x="228" y="125" width="38" height="105" rx="10"/><rect x="288" y="117" width="38" height="113" rx="10"/><rect x="348" y="107" width="38" height="123" rx="10"/><rect x="408" y="102" width="38" height="128" rx="10"/><rect x="468" y="96" width="38" height="134" rx="10"/><rect x="528" y="88" width="38" height="142" rx="10" fill="var(--amber)"/><rect x="588" y="79" width="38" height="151" rx="10"/><rect x="648" y="69" width="38" height="161" rx="10"/></g>
+<rect x="708" y="51" width="38" height="179" rx="10" fill="var(--red)"/>
+<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" points="67,135 127,130 187,124 247,118 307,111 367,104 427,97 487,90 547,84 607,77 667,69 727,58"/>
+<rect x="662" y="8" width="96" height="30" rx="10" fill="var(--ink)"/><text x="672" y="20" style="fill:#ffc9a8">Nov 2026</text><text x="672" y="32" style="fill:#fff;font-weight:600;font-size:11px">$268.4k · +11.3%</text>
+<g text-anchor="middle"><text x="67" y="250">Dec</text><text x="127" y="250">Jan</text><text x="187" y="250">Feb</text><text x="247" y="250">Mar</text><text x="307" y="250">Apr</text><text x="367" y="250">May</text><text x="427" y="250">Jun</text><text x="487" y="250">Jul</text><text x="547" y="250">Aug</text><text x="607" y="250">Sep</text><text x="667" y="250">Oct</text><text x="727" y="250">Nov</text></g>
+<circle cx="560" cy="60" r="0"/></svg>
+</div>
+</main>
+
+<aside class="pane right">
+<h6 style="margin-left:0">November 2026</h6>
+<div class="sub" style="margin:0">Monthly recurring revenue</div>
+<div class="big">$268.4k</div>
+<span class="pill">▲ $27.2k net new</span>
+<div class="panel">
+<h6 style="margin:0 0 9px">Revenue by plan</h6>
+<div class="row"><span>Weekly Loaf</span><span>$118.2k</span><div class="bar"><i style="width:44%;background:var(--orange)"></i></div></div>
+<div class="row"><span>Pastry Box</span><span>$84.6k</span><div class="bar"><i style="width:32%;background:var(--red)"></i></div></div>
+<div class="row"><span>Office Drop</span><span>$41.9k</span><div class="bar"><i style="width:16%;background:var(--rose)"></i></div></div>
+<div class="row" style="margin:0"><span>Gift Subscriptions</span><span>$23.7k</span><div class="bar"><i style="width:9%;background:var(--amber)"></i></div></div>
+</div>
+<div class="panel">
+<h6 style="margin:0 0 4px">What moved</h6>
+<div class="note"><b style="background:var(--red)">1</b><div><b style="all:unset;font-weight:600">Holiday gift boxes</b><br><span style="color:var(--mute)">+612 gift signups after the Nov 14 launch</span></div></div>
+<div class="note"><b style="background:var(--orange)">2</b><div><b style="all:unset;font-weight:600">Referral credit, $8</b><br><span style="color:var(--mute)">Lifted trial conversion in Bellevue by 1.4 pt</span></div></div>
+<div class="note"><b style="background:var(--rose)">3</b><div><b style="all:unset;font-weight:600">Skipped Thursday drops</b><br><span style="color:var(--mute)">Churn fell as skip-a-week reached 38% of users</span></div></div>
+</div>
+<div class="panel" style="background:var(--ink);color:#fff;position:relative;overflow:hidden">
+<svg width="90" height="90" style="position:absolute;right:-14px;top:-14px"><circle cx="55" cy="35" r="40" fill="var(--red)"/><circle cx="68" cy="22" r="24" fill="var(--amber)"/></svg>
+<h6 style="margin:0 0 4px;color:#ffc9a8">December forecast</h6>
+<div style="font:800 26px var(--d);letter-spacing:-.03em">$291k</div>
+<div style="color:#ffd9bf;margin-top:2px">Plan $288k · 94% confidence</div>
+</div>
+</aside>
+</div>
+<!-- traits: bold, warm, friendly, dense, crafted, energetic, soft, geometric -->
+</body>
+</html>

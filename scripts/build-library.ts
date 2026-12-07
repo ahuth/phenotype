@@ -3,8 +3,9 @@
  *
  *   npm run library:build -- desktop 100
  *   npm run library:build -- mobile 60 --model claude-opus-5-5 --concurrency 4
+ *   npm run library:build -- desktop 12 --subject landing-page
  *
- * Tops the library up to the target count. Each new specimen goes to the subject with the fewest
+ * Tops the library up to the target count (with --subject, that subject up to the target count). Each new specimen goes to the subject with the fewest
  * specimens (see subjects.ts), so the library stays balanced across whole pages and UI elements, and
  * gets the genome farthest from everything already in the library, so it covers the design space.
  * To refresh, delete specimens from the manifest (and their HTML) and run it again.
@@ -38,6 +39,7 @@ const {positionals, values} = parseArgs({
     concurrency: {default: '4', type: 'string'},
     effort: {default: 'medium', type: 'string'},
     model: {default: 'claude-sonnet-5-5', type: 'string'},
+    subject: {type: 'string'},
   },
 })
 const [arg, target = '60'] = positionals
@@ -46,14 +48,20 @@ if (!isFormFactor(arg)) {
   process.exit(1)
 }
 const formFactor: FormFactor = arg
+const only = values.subject as SubjectId | undefined
+if (only && !(only in SUBJECTS)) {
+  console.error(`Unknown subject. One of: ${SUBJECT_KEYS.join(', ')}`)
+  process.exit(1)
+}
 
 /** Every 5th specimen also gets a cross-domain influence, to escape the generic aesthetic. */
 const INFLUENCE_EVERY = 5
 
 const manifest = await loadLibrary(formFactor)
-const count = Number(target) - manifest.specimens.length
+const existing = manifest.specimens.filter((s) => !only || s.subject === only)
+const count = Number(target) - existing.length
 if (count <= 0) {
-  console.log(`Library already has ${manifest.specimens.length} specimens.`)
+  console.log(`Already ${existing.length} ${only ?? ''} specimens.`)
   process.exit(0)
 }
 await mkdir(path.dirname(manifestPath(formFactor)), {recursive: true})
@@ -63,6 +71,7 @@ const perSubject = new Map<SubjectId, number>(SUBJECT_KEYS.map((k) => [k, 0]))
 for (const s of manifest.specimens)
   perSubject.set(s.subject, (perSubject.get(s.subject) ?? 0) + 1)
 const subjects = Array.from({length: count}, () => {
+  if (only) return only
   const [subject] = [...perSubject].sort((a, b) => a[1] - b[1])[0]
   perSubject.set(subject, perSubject.get(subject)! + 1)
   return subject

@@ -3,6 +3,7 @@ import {and, desc, eq, lt} from 'drizzle-orm'
 import {db} from '@/db'
 import {designs, sessions} from '@/db/schema'
 import type {Session, SessionState} from '@/lib/session/types'
+import {SESSION_LENGTH} from '@/lib/strategy'
 
 /**
  * Sessions are rows in `sessions`, with the algorithm's working state as one JSON document. Design
@@ -23,6 +24,7 @@ function toSession(row: SessionRow): Session {
     ...row.state,
     // Sessions from before product designs had concepts instead; start them without any.
     designs: row.state.designs ?? [],
+    choiceLimit: row.state.choiceLimit ?? SESSION_LENGTH,
     createdAt: row.createdAt.toISOString(),
     id: row.id,
     model: row.model,
@@ -36,10 +38,12 @@ function toSession(row: SessionRow): Session {
 function toState(session: Session): SessionState {
   return {
     brief: session.brief,
+    choiceLimit: session.choiceLimit,
     chosenDesignId: session.chosenDesignId,
     content: session.content,
     contentError: session.contentError,
     designs: session.designs,
+    evolution: session.evolution,
     formFactor: session.formFactor,
     posterior: session.posterior,
     rounds: session.rounds,

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tumbler Lamp — Hollow Goods</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4e4e2;--ink:#161616;--mute:#76766f;--line:rgba(0,0,0,.09);--glass:rgba(255,255,255,.58);--r:18px;--tom:#ff5a3c;--mar:#ffb61f;--pool:#2bb5e8;--moss:#59b36a;--pink:#ff8fb8;--f:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:12px/1.4 var(--f);color:var(--ink);background:var(--bg);display:grid;grid-template-columns:208px 1fr;position:relative}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(300px 300px at 1000px 120px,#fff,transparent),radial-gradient(400px 300px at 300px 800px,#cfcfcc,transparent)}
+aside,main{position:relative}
+aside{margin:10px 0 10px 10px;padding:14px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid #fff9;border-radius:24px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.03em;margin-bottom:14px}
+.logo i{width:24px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--ink)}
+.lbl{font:500 10px var(--f);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:12px 8px 4px}
+aside a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:12px;color:#333}
+aside a.on{background:var(--ink);color:#fff}
+aside a span{font:400 10px 'Geist Mono';opacity:.6}
+.cart{margin-top:auto;background:#fff;border-radius:16px;padding:10px;display:grid;gap:6px}
+.cart div{display:flex;justify-content:space-between;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.note{font-size:11px;color:var(--mute);margin:10px 4px 0}
+main{padding:10px 10px 10px 10px;display:grid;grid-template-rows:36px 1fr 214px;gap:10px;min-width:0}
+.top{display:flex;align-items:center;gap:10px}
+.crumb{color:var(--mute)}.crumb b{color:var(--ink);font-weight:500}
+.search{margin-left:auto;width:260px;height:34px;border-radius:17px;background:var(--glass);border:1px solid #fff9;padding:8px 14px;color:var(--mute)}
+.pill{height:34px;padding:8px 14px;border-radius:17px;background:var(--ink);color:#fff;font-weight:500}
+.row{display:grid;grid-template-columns:480px 1fr 330px;gap:10px;min-height:0}
+.p{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #fffa;border-radius:var(--r);padding:14px;min-height:0;position:relative;overflow:hidden}
+.gal{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px}
+.th{display:grid;gap:8px;align-content:start}
+.th div{height:56px;border-radius:14px;background:#fff;border:1.5px solid transparent;overflow:hidden}
+.th .on{border-color:var(--ink)}
+.stage{border-radius:14px;background:#d4d4d1;position:relative;overflow:hidden}
+.stage svg,.th svg{display:block;width:100%;height:100%}
+.tag{position:absolute;left:10px;top:10px;background:#fffc;backdrop-filter:blur(8px);border-radius:12px;padding:4px 9px;font-weight:500;font-size:11px}
+.tag.b{top:auto;bottom:10px}
+h1{font-size:26px;font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:6px 0 4px}
+.sub{color:var(--mute);font-size:12.5px}
+.price{display:flex;align-items:baseline;gap:8px;margin:12px 0;font-size:22px;font-weight:500;letter-spacing:-.03em}
+.price s{font-size:12px;color:var(--mute);font-weight:400}.price em{font:500 10px 'Geist Mono';font-style:normal;background:var(--ink);color:#fff;padding:3px 7px;border-radius:9px}
+.opt{border-top:1px solid var(--line);padding:9px 0}
+.opt h4{display:flex;justify-content:space-between;font-weight:500;margin-bottom:7px}
+.opt h4 span{color:var(--mute);font-weight:400}
+.sw{display:flex;gap:7px}.sw i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sw i.on{box-shadow:0 0 0 2px var(--ink)}
+.seg{display:flex;gap:6px}.seg span{flex:1;padding:7px 10px;border-radius:12px;background:#fff9;border:1px solid var(--line)}
+.seg span.on{background:var(--ink);color:#fff}.seg small{display:block;opacity:.6;font-size:10px}
+.buy{display:flex;gap:6px;margin-top:4px}
+.qty{width:92px;border-radius:22px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-weight:500}
+.add{flex:1;height:44px;border-radius:22px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-weight:500;font-size:13px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px;font-size:11.5px}
+.spec div{display:flex;justify-content:space-between;border-bottom:1px dotted #0003;padding-bottom:3px}.spec span{color:var(--mute)}
+.rv h3,.rel h3{font-size:13px;font-weight:500;display:flex;justify-content:space-between}.rv h3 span,.rel h3 span{color:var(--mute);font-weight:400}
+.score{display:grid;grid-template-columns:76px 1fr;gap:12px;margin:10px 0;align-items:center}
+.score b{font-size:40px;font-weight:500;letter-spacing:-.05em;line-height:1}
+.bar{display:grid;grid-template-columns:10px 1fr 24px;gap:6px;align-items:center;font:400 10px 'Geist Mono';color:var(--mute)}
+.bar i{height:6px;border-radius:3px;background:#0001;position:relative}.bar i:after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink);border-radius:3px}
+.q{background:#fffb;border-radius:14px;padding:9px 11px;margin-top:7px}
+.q p{margin:3px 0 4px;font-size:12px}.q small{color:var(--mute);display:flex;justify-content:space-between}.q strong{font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;height:150px}
+.c{background:#fffb;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.c svg{width:100%;flex:1;min-height:0;border-radius:10px;display:block}
+.c div{display:flex;justify-content:space-between;padding:0 4px 2px;font-weight:500}.c span{color:var(--mute);font-weight:400}
+.rel{padding:12px 14px}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo"><i></i>Hollow Goods</div>
+<a>Shop all <span>212</span></a><a class="on">Lighting <span>18</span></a><a>Ceramics <span>64</span></a><a>Textiles <span>37</span></a><a>Desk &amp; shelf <span>41</span></a>
+<div class="lbl">Studio</div>
+<a>Journal</a><a>Stockists</a><a>Repairs &amp; spares</a>
+<p class="note">Knock it over. It gets back up. Mostly.</p>
+<div class="cart" style="margin-top:auto"><div><b>Cart · 2</b><span>$98.00</span></div><div><span><i class="dot" style="background:var(--mar)"></i>Dish Pebble, M</span><span>$34</span></div><div><span><i class="dot" style="background:var(--pool)"></i>Tumbler Lamp, S</span><span>$64</span></div></div>
+</aside>
+<main>
+<div class="top"><div class="crumb">Shop / Lighting / <b>Tumbler Lamp</b></div><div class="search">Search 212 objects…</div><div class="pill">Cart (2)</div></div>
+<div class="row">
+<section class="p gal">
+<div class="th">
+<div class="on"><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#d4d4d1"/><ellipse cx="5" cy="6" rx="2.6" ry="3" fill="#ff5a3c"/></svg></div>
+<div><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#222"/><ellipse cx="5" cy="5" rx="3" ry="3" fill="#ffb61f"/></svg></div>
+<div><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff"/><ellipse cx="3.5" cy="6" rx="2" ry="2.4" fill="#2bb5e8"/><ellipse cx="7" cy="7" rx="1.5" ry="1.8" fill="#ff8fb8"/></svg></div>
+<div><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#bbb"/><path d="M1 8h8M2 5h6" stroke="#161616" stroke-width=".5"/></svg></div>
+</div>
+<div class="stage">
+<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#e83a1c"/></linearGradient></defs>
+<rect width="400" height="560" fill="#d4d4d1"/>
+<circle cx="200" cy="250" r="230" fill="url(#g)"/>
+<circle cx="320" cy="110" r="46" fill="#ffb61f"/><circle cx="70" cy="440" r="34" fill="#2bb5e8"/><rect x="40" y="90" width="52" height="52" rx="16" fill="#59b36a" transform="rotate(14 66 116)"/>
+<rect x="30" y="360" width="340" height="150" rx="26" fill="#fff" opacity=".35"/>
+<path d="M60 470h280" stroke="#161616" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M120 440q80 40 160 0" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="2 5"/>
+<ellipse cx="200" cy="476" rx="92" ry="12" fill="#0002"/>
+<path d="M200 150c64 0 100 70 100 150 0 80-40 170-100 170S100 380 100 300c0-80 36-150 100-150z" fill="url(#b)"/>
+<path d="M200 150c64 0 100 70 100 150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<rect x="150" y="205" width="100" height="26" rx="13" fill="#fff6c8"/><rect x="150" y="205" width="100" height="26" rx="13" fill="none" stroke="#fff" stroke-width="3"/>
+<circle cx="170" cy="318" r="5" fill="#161616"/><circle cx="230" cy="318" r="5" fill="#161616"/><path d="M185 340q15 12 30 0" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round"/>
+<path d="M310 190q28 20 20 52M326 236l-6 12 14-2" fill="none" stroke="#161616" stroke-width="2"/>
+</svg>
+<div class="tag">Self-righting · 1 of 4</div><div class="tag b">Shown: Tomato, S</div>
+</div>
+</section>
+<section class="p">
+<div class="sub">Hollow Goods × Wick &amp; Verge Studio</div>
+<h1>Tumbler Lamp</h1>
+<div class="sub">A rechargeable ceramic table lamp with a weighted belly. Tip it, it wobbles upright. Tap the crown to dim.</div>
+<div class="price">$64.00 <s>Ships free over $90</s><em>IN STOCK · 41</em></div>
+<div class="opt"><h4>Colour <span>Tomato</span></h4><div class="sw"><i class="on" style="background:var(--tom)"></i><i style="background:var(--mar)"></i><i style="background:var(--pool)"></i><i style="background:var(--moss)"></i><i style="background:var(--pink)"></i><i style="background:#f1efe8"></i></div></div>
+<div class="opt"><h4>Size <span>Size guide</span></h4><div class="seg"><span class="on">Small<small>14 cm · 620 g</small></span><span>Medium<small>19 cm · 1.1 kg · +$20</small></span></div></div>
+<div class="opt"><h4>Charging <span>Included</span></h4><div class="seg"><span class="on">USB-C dock<small>Magnetic</small></span><span>Cable only<small>−$6</small></span></div></div>
+<div class="buy"><div class="qty"><span>−</span>1<span>+</span></div><div class="add"><span>Add to cart</span><span>$64.00</span></div></div>
+<div class="spec"><div><span>Material</span>Glazed stoneware</div><div><span>Battery</span>30 h at low</div><div><span>Light</span>2700 K · 180 lm</div><div><span>Dispatch</span>Mon 14 Dec</div></div>
+</section>
+<section class="p rv">
+<h3>Reviews <span>All 218 →</span></h3>
+<div class="score"><div><b>4.7</b><div class="sub">of 5</div></div>
+<div><div class="bar">5<i style="--w:78%"></i>170</div><div class="bar">4<i style="--w:14%"></i>31</div><div class="bar">3<i style="--w:4%"></i>9</div><div class="bar">2<i style="--w:2%"></i>5</div><div class="bar">1<i style="--w:1%"></i>3</div></div></div>
+<div class="q"><strong>Named it Gerald.</strong><p>Our cat hits it daily and it just bounces back. Battery lasted the whole week at low.</p><small><span>Marisol Teague · ★★★★★</span>2 Dec</small></div>
+<div class="q"><strong>Lovely, a bit top-heavy on rugs</strong><p>Glaze is gorgeous. On thick carpet it needs a second to settle.</p><small><span>Dov Achterberg · ★★★★</span>27 Nov</small></div>
+<div class="q"><strong>Gift that landed</strong><p>Bought the Marigold for my sister’s flat. She sent three videos of it wobbling.</p><small><span>Wen Okafor-Lind · ★★★★★</span>19 Nov</small></div>
+</section>
+</div>
+<section class="p rel">
+<h3>Goes well with <span>5 of 12 →</span></h3>
+<div class="cards">
+<div class="c"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#ffb61f"/><circle cx="50" cy="48" r="26" fill="#fff"/><circle cx="50" cy="48" r="14" fill="#161616"/></svg><div>Dish Pebble<span>$34</span></div></div>
+<div class="c"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#2bb5e8"/><rect x="30" y="14" width="40" height="54" rx="20" fill="#fff"/></svg><div>Sip Vase, tall<span>$48</span></div></div>
+<div class="c"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#ddd"/><path d="M0 60Q25 30 50 60T100 60V80H0z" fill="#59b36a"/><path d="M0 44Q25 14 50 44T100 44" stroke="#161616" fill="none"/></svg><div>Ripple Throw<span>$112</span></div></div>
+<div class="c"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#ff8fb8"/><rect x="20" y="40" width="60" height="26" rx="13" fill="#161616"/><circle cx="50" cy="28" r="12" fill="#fff"/></svg><div>Perch Tray<span>$22</span></div></div>
+<div class="c"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#ff5a3c"/><ellipse cx="50" cy="46" rx="22" ry="26" fill="#fff"/><rect x="44" y="12" width="12" height="10" rx="5" fill="#161616"/></svg><div>Tumbler Mini<span>$39</span></div></div>
+</div>
+</section>
+</main>
+</body>
+<!-- traits: playful, dense, crafted, soft, precise, cool, friendly, geometric -->
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kilnlog Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3e1c9;--bg2:#ecd0b0;--ink:#26120a;--red:#d8391b;--amb:#f0a22e;--cream:#fff4e3;--rule:#26120a;--f:'Outfit',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 12px/1.35 var(--f);display:grid;grid-template-rows:44px 128px 1fr 64px 34px}
+input{position:absolute;opacity:0;pointer-events:none}
+.band{border-bottom:1.5px solid var(--rule);display:flex;align-items:center;padding:0 32px}
+.top{justify-content:space-between;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:500}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;text-transform:none;display:flex;align-items:center;gap:8px}
+.logo i{width:18px;height:18px;border-radius:50% 50% 50% 4px;background:var(--red)}
+.top nav{display:flex;gap:26px}.top nav b{border-bottom:2px solid var(--red)}
+.hero{justify-content:space-between;background:var(--bg2)}
+h1{font-size:84px;line-height:.9;font-weight:900;letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--red)}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:340px;text-align:right}
+.hr p{font-size:12px}
+.tog{display:flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;background:var(--cream)}
+.tog label{padding:7px 18px;border-radius:99px;font-weight:600;font-size:12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.tog small{background:var(--amb);border-radius:99px;padding:1px 7px;font-size:10px;font-weight:700}
+#m:checked~.hero label[for=m],#y:checked~.hero label[for=y]{background:var(--ink);color:var(--cream)}
+#m:checked~.plans .py,#y:checked~.plans .pm{display:none}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--rule)}
+.plan{padding:20px 32px 18px;border-right:1.5px solid var(--rule);display:flex;flex-direction:column}
+.plan:last-child{border:0}
+.rec{background:var(--red);color:var(--cream)}
+.hd{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:11px}
+.hd span{border:1.5px solid currentColor;border-radius:99px;padding:2px 10px}
+.rec .hd span{background:var(--cream);color:var(--red);border-color:var(--cream)}
+h2{font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1}
+.sub{margin-top:3px;min-height:32px;opacity:.8;font-size:12px}
+.price{display:flex;align-items:flex-start;margin:6px 0 0;line-height:.85}
+.price sup{font-size:30px;font-weight:600;margin:12px 4px 0 0}
+.price b{font-size:128px;font-weight:900;letter-spacing:-.07em}
+.price div{align-self:flex-end;padding-bottom:12px;margin-left:8px;font-size:11px;line-height:1.3;font-weight:500}
+.price s{opacity:.6}
+.cta{display:block;text-align:center;margin:8px 0 12px;padding:11px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:13px;letter-spacing:.02em;background:transparent;color:inherit;text-decoration:none}
+.rec .cta{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.cta.k{background:var(--ink);color:var(--cream)}
+.chart{border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;padding:6px 0;display:flex;align-items:center;gap:12px}
+.chart svg{flex:1;height:44px}
+.chart span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;width:84px;line-height:1.25}
+.m{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid currentColor;font-weight:500}
+.m i{height:9px;border-radius:9px;border:1.5px solid currentColor;position:relative;overflow:hidden}
+.m i:after{content:"";position:absolute;inset:0;width:var(--w);background:currentColor}
+.m b{text-align:right;font-weight:800;font-size:13px}
+ul{list-style:none;margin-top:6px}
+li{display:flex;gap:9px;align-items:center;padding:4.5px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
+.rec li:before{background:var(--amb)}
+li.x{opacity:.4;text-decoration:line-through}li.x:before{background:none;border:1.5px solid currentColor}
+li em{margin-left:auto;font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.strip{background:var(--ink);color:var(--cream);justify-content:space-between;gap:24px}
+.strip div{display:flex;align-items:baseline;gap:10px}
+.strip b{font-size:36px;font-weight:900;letter-spacing:-.04em;color:var(--amb)}
+.strip span{font-size:11px;max-width:150px;line-height:1.25;opacity:.85}
+.strip hr{width:1px;height:36px;border:0;background:var(--cream);opacity:.3}
+.foot{border:0;justify-content:space-between;font-size:11px;font-weight:500}
+.foot span:last-child{opacity:.7}
+</style>
+</head>
+<body>
+<input type="radio" name="b" id="m"><input type="radio" name="b" id="y" checked>
+<header class="band top"><div class="logo"><i></i>Kilnlog</div><nav><span>Product</span><span>Probes</span><b>Pricing</b><span>Docs</span><span>Sign in</span></nav></header>
+<section class="band hero">
+<h1>Pay per kiln.<br><em>Not per guess.</em></h1>
+<div class="hr"><p>Live firing curves, cone-accurate alerts and 7 years of burn logs for 2,140 studios. Cancel any firing cycle.</p>
+<div class="tog"><label for="m">Monthly</label><label for="y">Yearly <small>−20%</small></label></div></div>
+</section>
+<main class="plans">
+<article class="plan">
+<div class="hd">Plan 01<span>Hobby+</span></div>
+<h2>Studio</h2><p class="sub">One potter, one or two kilns, zero ruined glaze loads.</p>
+<div class="price pm"><sup>$</sup><b>19</b><div>/ month<br>billed monthly</div></div>
+<div class="price py"><sup>$</sup><b>15</b><div>/ month<br><s>$19</s> · $180 yearly</div></div>
+<a class="cta" href="#">Start 14-day trial</a>
+<div class="chart"><span>Cone 6 curve<br>2,232°F peak</span><svg viewBox="0 0 200 44" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="0,42 30,38 70,26 110,14 150,6 170,5 200,24"/></svg></div>
+<div class="m"><span>Kilns</span><i style="--w:17%"></i><b>2</b></div>
+<div class="m"><span>Probes</span><i style="--w:12%"></i><b>4</b></div>
+<div class="m"><span>History</span><i style="--w:8%"></i><b>30d</b></div>
+<ul><li>Phone alerts at overshoot</li><li>Preset cone 022 – 10 curves</li><li>CSV export</li><li class="x">Team seats</li><li class="x">Glaze-lot tagging</li></ul>
+</article>
+<article class="plan rec">
+<div class="hd">Plan 02<span>Most chosen · 61%</span></div>
+<h2>Workshop</h2><p class="sub">Teaching studios and small production shops running weekly firings.</p>
+<div class="price pm"><sup>$</sup><b>64</b><div>/ month<br>billed monthly</div></div>
+<div class="price py"><sup>$</sup><b>51</b><div>/ month<br><s>$64</s> · $612 yearly</div></div>
+<a class="cta" href="#">Start 14-day trial →</a>
+<div class="chart"><span>Cone 10 curve<br>2,381°F peak</span><svg viewBox="0 0 200 44" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="0,42 25,36 60,28 100,18 140,8 165,3 200,30"/><polyline stroke-dasharray="3 4" points="0,42 25,38 60,31 100,21 140,11 165,6 200,34"/></svg></div>
+<div class="m"><span>Kilns</span><i style="--w:50%"></i><b>12</b></div>
+<div class="m"><span>Probes</span><i style="--w:45%"></i><b>36</b></div>
+<div class="m"><span>History</span><i style="--w:40%"></i><b>2y</b></div>
+<ul><li>Everything in Studio</li><li>10 team seats<em>+$4 each</em></li><li>Glaze-lot &amp; clay-body tagging</li><li>Predicted cone finish ±1.5 min</li><li>Slack and SMS alerts</li></ul>
+</article>
+<article class="plan">
+<div class="hd">Plan 03<span>Production</span></div>
+<h2>Foundry</h2><p class="sub">Tile plants and multi-site potteries needing audit-grade records.</p>
+<div class="price pm"><sup>$</sup><b>240</b><div>/ month<br>billed monthly</div></div>
+<div class="price py"><sup>$</sup><b>192</b><div>/ month<br><s>$240</s> · $2,304 yearly</div></div>
+<a class="cta k" href="#">Talk to Mireille in sales</a>
+<div class="chart"><span>Fleet, 48 kilns<br>14.2 MWh / wk</span><svg viewBox="0 0 200 44" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2"><polyline points="0,30 20,22 40,34 60,14 80,26 100,10 120,24 140,8 160,20 180,12 200,18"/><polyline points="0,40 40,36 80,30 120,28 160,22 200,20"/></svg></div>
+<div class="m"><span>Kilns</span><i style="--w:100%"></i><b>∞</b></div>
+<div class="m"><span>Probes</span><i style="--w:100%"></i><b>∞</b></div>
+<div class="m"><span>History</span><i style="--w:100%"></i><b>7y</b></div>
+<ul><li>Everything in Workshop</li><li>SSO and signed audit PDFs</li><li>Energy cost per firing</li><li>99.95% uptime SLA</li><li>Dedicated line, 1-hr response</li></ul>
+</article>
+</main>
+<section class="band strip">
+<div><b>2,140</b><span>studios firing on Kilnlog</span></div><hr>
+<div><b>38k</b><span>firings logged in Nov 2026</span></div><hr>
+<div><b>0.4%</b><span>average cone overshoot after 3 months</span></div><hr>
+<div><b>14d</b><span>free trial, no card, keep your logs</span></div>
+</section>
+<footer class="band foot"><span>Prices in USD · taxes extra · Education studios get 30% off</span><span>Kilnlog Ltd · Rev. 12.2026 · Rotterdam / Asheville</span></footer>
+<!-- traits: bold, raw, dense, geometric, technical, warm, precise, crafted -->
+</body>
+</html>

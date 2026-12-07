@@ -3,7 +3,7 @@ import {nanoid} from 'nanoid'
 import {config, extractHtml, extractJson, provider} from '@/lib/ai'
 import {CompletionError, type CompletionUsage} from '@/lib/ai/types'
 import type {FormFactor} from '@/lib/form-factors'
-import type {Genome} from '@/lib/genome'
+import {diffGenes, type Genome} from '@/lib/genome'
 import {loadLibrary} from '@/lib/library'
 import {
   insights,
@@ -20,7 +20,9 @@ import {
   briefPrompt,
   conceptPrompt,
   contentPrompt,
+  crossoverPrompt,
   designSystem,
+  mutationPrompt,
   specimenPrompt,
 } from '@/lib/prompts'
 import {requireUser} from '@/lib/auth'
@@ -33,21 +35,22 @@ import {
   writeDesignHtml,
   type SessionRef,
 } from '@/lib/session/store'
-import type {
-  Choice,
-  Design,
-  DesignKind,
-  Session,
-  UsageEvent,
-} from '@/lib/session/types'
+import type {Choice, Design, Session, UsageEvent} from '@/lib/session/types'
+import {conceptLines, evolve, seedsDue, type DesignPlan} from '@/lib/evolution'
 import {
+  SESSION_LENGTH,
   conceptGenomes,
-  designsDue,
-  features,
+  conceptsDue,
+  contenders,
+  decided,
   nextRound,
   rankDesigns,
+  roundFeatures,
 } from '@/lib/strategy'
 import {observeTraits, steering} from '@/lib/traits'
+
+/** Choices added when the person asks for more after the reveal. */
+const EXTENSION = 10
 
 type Runtime = {
   contentJobs: Map<string, Promise<boolean>>
@@ -95,8 +98,10 @@ export async function createSession(
   }
   await deleteStaleSessions(userId)
   const session: Session = {
+    choiceLimit: SESSION_LENGTH,
     createdAt: new Date().toISOString(),
     designs: [],
+    evolution: 'archive',
     formFactor,
     id: nanoid(12),
     model: config.model,
@@ -153,6 +158,45 @@ async function prepareContent(ref: SessionRef): Promise<boolean> {
   }
 }
 
+/**
+ * Seeds, newcomers and older explorations are styles to judge, like library specimens. Mutations and
+ * crossovers edit their parents' actual HTML. Concepts are also told what was learned.
+ */
+async function designPrompt(
+  ref: SessionRef,
+  session: Session,
+  design: Design,
+): Promise<string> {
+  const content = session.content!
+  const parents = await Promise.all(
+    (design.parentIds ?? []).map(async (id) => {
+      const html = await readDesignHtml(ref, id)
+      if (!html) throw new Error('A parent design is missing')
+      return {
+        genome: session.designs.find((d) => d.id === id)!.genome,
+        html,
+      }
+    }),
+  )
+  if (design.kind === 'mutation' || design.kind === 'disambiguation') {
+    const [parent] = parents
+    return mutationPrompt(
+      parent.html,
+      diffGenes(parent.genome, design.genome).map((g) => [g, design.genome[g]]),
+    )
+  }
+  if (design.kind === 'crossover')
+    return crossoverPrompt(parents[0].html, parents[1].html)
+  if (design.kind === 'concept')
+    return conceptPrompt(
+      content,
+      design.genome,
+      steering(traitInsights(session.posterior)),
+      insights(session.posterior),
+    )
+  return specimenPrompt(content, design.genome)
+}
+
 async function generateDesign(ref: SessionRef, designId: string) {
   if (runtime.inflight.has(designId)) return
   runtime.inflight.add(designId)
@@ -164,16 +208,7 @@ async function generateDesign(ref: SessionRef, designId: string) {
       effort: config.designEffort,
       maxTokens: 32000,
       model: session.model,
-      // Explorations are styles to judge, like library specimens; concepts are told what was learned.
-      prompt:
-        design.kind === 'exploration'
-          ? specimenPrompt(session.content, design.genome)
-          : conceptPrompt(
-              session.content,
-              design.genome,
-              steering(traitInsights(session.posterior)),
-              insights(session.posterior),
-            ),
+      prompt: await designPrompt(ref, session, design),
       system: designSystem(session.formFactor),
     })
     const html = extractHtml(text)
@@ -231,16 +266,12 @@ export function hasStalledWork(session: Session) {
   )
 }
 
-function addDesigns(
-  session: Session,
-  designs: {genome: Genome; kind: DesignKind}[],
-) {
-  for (const {genome, kind} of designs) {
+function addDesigns(session: Session, plans: DesignPlan[]) {
+  for (const plan of plans) {
     session.designs.push({
+      ...plan,
       createdAt: new Date().toISOString(),
-      genome,
       id: nanoid(10),
-      kind,
       status: 'pending',
     })
   }
@@ -269,23 +300,27 @@ export async function choose(
       if (winner.id !== choice.winnerId) throw new Error('Unknown design')
       session.posterior = observePreference(
         session.posterior,
-        features(winner),
-        features(loser),
+        roundFeatures(round, winner),
+        roundFeatures(round, loser),
       )
     } else if (choice.kind === 'both') {
       session.posterior = observeLiked(
-        observeLiked(session.posterior, features(a)),
-        features(b),
+        observeLiked(session.posterior, roundFeatures(round, a)),
+        roundFeatures(round, b),
       )
     } else {
       session.posterior = observeDisliked(
-        observeDisliked(session.posterior, features(a)),
-        features(b),
+        observeDisliked(session.posterior, roundFeatures(round, a)),
+        roundFeatures(round, b),
       )
     }
     round.choice = choice
     round.decidedAt = new Date().toISOString()
-    addDesigns(session, designsDue(session))
+    addDesigns(session, [
+      ...evolve(session, round),
+      ...seedsDue(session),
+      ...conceptLines(session, conceptsDue(session)),
+    ])
     nextRound(session, specimens)
     console.log({
       action: 'session.choose',
@@ -309,24 +344,31 @@ export async function makeConcepts(ref: SessionRef) {
       )
     )
       throw new Error('Concepts are already being made')
-    addDesigns(
-      session,
-      conceptGenomes(session).map((genome) => ({genome, kind: 'concept'})),
-    )
+    addDesigns(session, conceptLines(session, conceptGenomes(session)))
     delete session.chosenDesignId
     delete session.brief
     return session
   })
 }
 
-/** Make concepts if there are none yet (the person went to the reveal early). */
+/** Make concepts if the product has no designs yet (the person went to the reveal very early). */
 export async function ensureConcepts(session: Session) {
-  if (
-    session.designs.some((d) => d.kind === 'concept') ||
-    !session.rounds.some((r) => r.choice)
-  )
+  if (session.designs.length || !session.rounds.some((r) => r.choice))
     return session
   return makeConcepts(session)
+}
+
+/** Ten more choices, after the session ended. */
+export async function extend(ref: SessionRef) {
+  const current = await loadSession(ref)
+  if (!current) throw new Error('Session not found')
+  const {specimens} = await loadLibrary(current.formFactor)
+  return updateSession(ref, (session) => {
+    session.choiceLimit = decided(session) + EXTENSION
+    const last = session.rounds.at(-1)
+    if (!last || last.choice) nextRound(session, specimens)
+    return session
+  })
 }
 
 export async function retry(ref: SessionRef) {
@@ -357,19 +399,24 @@ export async function chooseDesign(ref: SessionRef, designId: string) {
   })
 }
 
-/** The designs of the person's product shown at the reveal: the model's top picks, then any in progress. */
+/**
+ * The designs of the person's product shown at the reveal: the latest designs of the lines the model
+ * ranks best, then concepts in progress (or anything in progress, if nothing is ready yet).
+ */
 export function revealedDesigns(session: Session, count = 3): Design[] {
-  return [
-    ...rankDesigns(session).slice(0, count),
-    ...session.designs.filter((d) => d.status !== 'ready'),
-  ]
+  const live = new Set(contenders(session))
+  const top = rankDesigns(session).filter((d) => live.has(d))
+  const pending = session.designs.filter(
+    (d) => d.status !== 'ready' && (d.kind === 'concept' || !top.length),
+  )
+  return [...top.slice(0, count), ...pending]
 }
 
 /** The chosen design, or the one the model ranks best. */
 export function currentDesign(session: Session): Design | undefined {
   return (
     session.designs.find((d) => d.id === session.chosenDesignId) ??
-    rankDesigns(session)[0]
+    revealedDesigns(session).find((d) => d.status === 'ready')
   )
 }
 

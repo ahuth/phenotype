@@ -1,9 +1,20 @@
 import {z} from 'zod'
 import {FORM_FACTORS, type FormFactor} from '@/lib/form-factors'
-import {describeGenome, type Genome} from '@/lib/genome'
+import {
+  GENES,
+  describeGenome,
+  level,
+  type GeneKey,
+  type Genome,
+} from '@/lib/genome'
 import type {GeneInsight} from '@/lib/preference'
 import type {ContentSpec} from '@/lib/session/types'
-import type {Subject} from '@/lib/subjects'
+import {
+  SUBJECTS,
+  SUBJECT_KEYS,
+  type Subject,
+  type SubjectId,
+} from '@/lib/subjects'
 import {TRAIT_WORDS} from '@/lib/traits'
 
 /** What has been learned about the person's taste in observed traits, to lean into. */
@@ -19,14 +30,18 @@ export function contentPrompt(description: string, formFactor: FormFactor) {
 ${description}
 </description>
 
-Choose the single most representative screen of this product to design (usually the main screen a user would spend time in). Then write the exact content that screen should contain: a product name, navigation items, headings, labels, buttons, and realistic, specific sample data (real-sounding names, numbers, dates, statuses — never "Lorem ipsum" or "Item 1"). Include enough content to fill a ${ff.width}×${ff.height} screen, and no more. Do not describe layout, color, typography or style.
+If the description names the screen or page to design (a landing page, a settings screen, an onboarding flow's first step), design exactly that one. Otherwise choose the single most representative screen of this product (usually the main screen a user would spend time in). Then write the exact content that screen should contain: a product name, navigation items, headings, labels, buttons, and realistic, specific sample data (real-sounding names, numbers, dates, statuses — never "Lorem ipsum" or "Item 1"). Include enough content to fill a ${ff.width}×${ff.height} screen, and no more. Do not describe layout, color, typography or style.
+
+Also pick the 1-3 of these subjects that are most like the screen you chose, most similar first. Designs of them will be shown for comparison:
+${SUBJECT_KEYS.map((k) => `- ${k}: ${SUBJECTS[k].label}`).join('\n')}
 
 Respond with only a JSON object:
 {
   "productName": string,
   "screenName": string,           // e.g. "Inbox", "Project dashboard"
   "summary": string,              // one sentence: what the screen is for and who uses it
-  "content": string               // the full content as a structured markdown outline
+  "content": string,              // the full content as a structured markdown outline
+  "subjects": string[]            // ids from the list above
 }`
 }
 
@@ -35,6 +50,13 @@ export const ContentSchema = z.object({
   content: z.string(),
   productName: z.string(),
   screenName: z.string(),
+  // Unknown ids are dropped rather than failing the content.
+  subjects: z
+    .array(z.string())
+    .default([])
+    .transform((ids) =>
+      ids.filter((id): id is SubjectId => id in SUBJECTS).slice(0, 3),
+    ),
   summary: z.string(),
 })
 
@@ -102,6 +124,39 @@ export function specimenPrompt(
 Design this screen with these genes:
 ${describeGenome(genome)}
 ${influence ? `\nAlso draw unexpected inspiration from ${influence}. Translate it into software UI; don't make a pastiche.\n` : ''}
+Output the HTML document, ending with the traits comment just before </html>.`
+}
+
+/** An edit of a design: change a gene or two, keep the rest. */
+export function mutationPrompt(html: string, genes: [GeneKey, string][]) {
+  return `Here is a design of a screen:
+
+<design>
+${html}
+</design>
+
+Revise it. Make exactly these changes, fully and with craft, so the design is coherent again around them:
+${genes.map(([g, lvl]) => `- ${GENES[g].label}: ${level(g, lvl).direction}`).join('\n')}
+
+Keep everything else as it is: the content, and every other aspect of the design. Then update the traits comment to describe the revised design.
+
+Output the full revised HTML document, ending with the traits comment just before </html>.`
+}
+
+/** Two designs combined: the structure of one, the look of the other. */
+export function crossoverPrompt(structureHtml: string, lookHtml: string) {
+  return `Here are two designs of the same screen.
+
+<design id="A">
+${structureHtml}
+</design>
+
+<design id="B">
+${lookHtml}
+</design>
+
+Make one design that combines them: the structure of A (its composition, layout, density and hierarchy) with the look of B (its typography, color, shapes, surfaces, ornament and personality). It must be one coherent, finished design, not a collage. Use A's content.
+
 Output the HTML document, ending with the traits comment just before </html>.`
 }
 

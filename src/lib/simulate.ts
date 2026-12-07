@@ -34,15 +34,30 @@ import {
   priorPosterior,
 } from '@/lib/preference'
 import type {Choice, Design, Session} from '@/lib/session/types'
-import {conceptGenomes, designsDue, features, nextRound} from '@/lib/strategy'
+import {
+  DEFAULT_MIX,
+  STRUCTURE,
+  conceptLines,
+  evolve,
+  seedsDue,
+  type ModeMix,
+} from '@/lib/evolution'
+import {
+  conceptGenomes,
+  conceptsDue,
+  nextRound,
+  roundFeatures,
+} from '@/lib/strategy'
 
 /**
  * phenotype: the real strategy, library and product rounds. library: library rounds only.
  * random: a random pair of unseen specimens every round.
  */
-export type SimMode = 'phenotype' | 'library' | 'random'
+export type SimMode = 'archive' | 'library' | 'lines' | 'random'
 
 export type SimOptions = {
+  /** Archive mode: relative weights of disambiguate, explore, exploit and recombine. */
+  mix: ModeMix
   /** Rounds between requesting a product design and being able to show it. */
   designLatency: number
   /** Probability that each gene of a specimen rendered as a different level than requested. */
@@ -60,6 +75,7 @@ export type SimOptions = {
 }
 
 export const defaultSimOptions: SimOptions = {
+  mix: DEFAULT_MIX,
   designLatency: 6,
   drift: 0.15,
   interactions: 25,
@@ -166,6 +182,36 @@ function render(genome: Genome, options: SimOptions): Rendering {
   }
 }
 
+/**
+ * How a design of the product came out. An edit keeps what it doesn't change, mostly including its
+ * execution: genes it inherits unchanged render as they did in the parent, and only changed genes can
+ * drift. A crossover inherits structure from its first parent and look from its second.
+ */
+function renderChild(
+  design: Design,
+  parents: {genome: Genome; rendering: Rendering}[],
+  options: SimOptions,
+): Rendering {
+  const fresh = render(design.genome, options)
+  if (!parents.length) return fresh
+  const rendered = {...fresh.rendered}
+  for (const gene of GENE_KEYS) {
+    const source =
+      design.kind === 'crossover' && !STRUCTURE.includes(gene)
+        ? parents[1]
+        : parents[0]
+    if (source.genome[gene] === design.genome[gene])
+      rendered[gene] = source.rendering.rendered[gene]
+  }
+  const inherited =
+    parents.reduce((sum, p) => sum + p.rendering.quirk, 0) / parents.length
+  return {
+    quirk: inherited * 0.7 + fresh.quirk * 0.3,
+    rendered,
+    traits: options.measured.map((g) => `measured:${g}:${rendered[g]}`),
+  }
+}
+
 type SimSpecimen = Specimen & Rendering
 
 /** A library like the real one: covering genomes, rendered with drift, with measured traits. */
@@ -206,8 +252,11 @@ export function simulate(
   const library = makeLibrary(options)
   const byId = new Map<string, Rendering>(library.map((s) => [s.id, s]))
   const session: Session = {
+    // The simulation runs a fixed number of rounds instead of ending the session.
+    choiceLimit: Infinity,
     createdAt: '',
     designs: [],
+    evolution: mode === 'archive' ? 'archive' : 'lines',
     formFactor: 'desktop',
     id: 'sim',
     model: 'sim',
@@ -220,10 +269,15 @@ export function simulate(
   }
   const readyAt = new Map<Design, number>()
   const matchByRound: number[] = []
+  const bestDesignByRound: number[] = []
   for (let i = 0; i < rounds; i++) {
     for (const [design, at] of readyAt) {
       if (at > i || design.status === 'ready') continue
-      const rendering = render(design.genome, options)
+      const parents = (design.parentIds ?? []).map((id) => ({
+        genome: session.designs.find((d) => d.id === id)!.genome,
+        rendering: byId.get(id)!,
+      }))
+      const rendering = renderChild(design, parents, options)
       design.status = 'ready'
       design.traits = rendering.traits
       byId.set(design.id, rendering)
@@ -244,44 +298,57 @@ export function simulate(
     if (pa < -0.2 && pb < -0.2) {
       choice = {kind: 'neither'}
       session.posterior = observeDisliked(
-        observeDisliked(session.posterior, features(a)),
-        features(b),
+        observeDisliked(session.posterior, roundFeatures(round, a)),
+        roundFeatures(round, b),
       )
     } else if (pa > 0.7 && pb > 0.7) {
       choice = {kind: 'both'}
       session.posterior = observeLiked(
-        observeLiked(session.posterior, features(a)),
-        features(b),
+        observeLiked(session.posterior, roundFeatures(round, a)),
+        roundFeatures(round, b),
       )
     } else {
       const [winner, loser] = felt(a) >= felt(b) ? [a, b] : [b, a]
       choice = {kind: 'pick', winnerId: winner.id}
       session.posterior = observePreference(
         session.posterior,
-        features(winner),
-        features(loser),
+        roundFeatures(round, winner),
+        roundFeatures(round, loser),
       )
     }
     round.choice = choice
-    if (mode === 'phenotype') {
-      for (const {genome, kind} of designsDue(session)) {
+    if (mode === 'archive' || mode === 'lines') {
+      const plans = [
+        ...evolve(session, round, options.mix),
+        ...seedsDue(session),
+      ]
+      plans.push(...conceptLines(session, conceptsDue(session)))
+      for (const plan of plans) {
         const design: Design = {
+          ...plan,
           createdAt: '',
-          genome,
           id: `d${session.designs.length}`,
-          kind,
           status: 'pending',
         }
         session.designs.push(design)
         readyAt.set(design, i + 1 + options.designLatency)
       }
     }
+    // The best design of the product actually made so far (none: NaN).
+    const made = session.designs.filter((d) => d.status === 'ready')
+    bestDesignByRound.push(
+      made.length
+        ? Math.max(
+            ...made.map((d) => tasteMatch(user, byId.get(d.id)!.rendered)),
+          )
+        : NaN,
+    )
     // The person takes away the best of the concepts made from what was learned.
     matchByRound.push(
       Math.max(...conceptGenomes(session).map((g) => tasteMatch(user, g))),
     )
   }
-  return {matchByRound}
+  return {bestDesignByRound, matchByRound}
 }
 
 export function compare(
@@ -291,12 +358,16 @@ export function compare(
   options: SimOptions = defaultSimOptions,
 ) {
   return modes.map((mode) => {
-    const totals = new Array(rounds).fill(0)
+    const match = new Array(rounds).fill(0)
+    const best = new Array(rounds).fill(0)
     for (let t = 0; t < trials; t++) {
-      simulate(mode, rounds, options).matchByRound.forEach(
-        (m, i) => (totals[i] += m),
+      const run = simulate(mode, rounds, options)
+      run.matchByRound.forEach((m, i) => (match[i] += m / trials))
+      // No design of the product yet counts as an average design (0).
+      run.bestDesignByRound.forEach(
+        (m, i) => (best[i] += (Number.isNaN(m) ? 0 : m) / trials),
       )
     }
-    return {match: totals.map((sum) => sum / trials), mode}
+    return {best, match, mode}
   })
 }

@@ -5,6 +5,7 @@ import BriefPanel from '@/components/BriefPanel'
 import ConceptsPanel from '@/components/ConceptsPanel'
 import DesignFrame from '@/components/DesignFrame'
 import RatingControl from '@/components/RatingControl'
+import SubmitButton from '@/components/SubmitButton'
 import {loadLibrary} from '@/lib/library'
 import {insights} from '@/lib/preference'
 import {
@@ -15,9 +16,10 @@ import {
   revealedDesigns,
   runPending,
 } from '@/lib/session'
+import {extendSession} from '@/lib/session/actions'
 import {readDesignHtml} from '@/lib/session/store'
 import {traitViews} from '@/lib/session/view'
-import {rankSpecimens} from '@/lib/strategy'
+import {decided, rankSpecimens} from '@/lib/strategy'
 import {extractTokens} from '@/lib/tokens'
 import {formatTokens, formatUsd, summarizeUsage} from '@/lib/usage'
 import {paths} from '@/paths'
@@ -50,12 +52,18 @@ export default async function RevealPage({
           Phenotype
         </Link>
         <p className="text-muted min-w-0 flex-1 truncate">{session.prompt}</p>
-        <Link
-          className="border-border rounded-md border px-3 py-1"
-          href={paths.session(id)}
-        >
-          Keep choosing
-        </Link>
+        {decided(session) >= session.choiceLimit ? (
+          <form action={extendSession.bind(null, id)}>
+            <SubmitButton>10 more choices</SubmitButton>
+          </form>
+        ) : (
+          <Link
+            className="border-border rounded-md border px-3 py-1"
+            href={paths.session(id)}
+          >
+            Keep choosing
+          </Link>
+        )}
       </header>
 
       <section className="flex flex-col gap-6">
@@ -155,6 +163,7 @@ export default async function RevealPage({
         chosenId={session.chosenDesignId}
         contentError={session.contentError}
         designs={revealedDesigns(session).map((d) => ({
+          change: d.change,
           error: d.error,
           id: d.id,
           kind: d.kind,

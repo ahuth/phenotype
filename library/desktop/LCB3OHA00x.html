@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hollow Oak Books · Special orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1e6d0;--card:#fffaf0;--ink:#3b2a1d;--mute:#8a7560;--line:#eadcc2;--olive:#6d7a2c;--terra:#c2542d;--ochre:#dc9a1c;--clay:#8c4a31;--moss:#3f4d2a;--f:'Figtree',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);background-image:radial-gradient(circle at 12% 8%,#f8f0de,transparent 55%);font-family:var(--f);color:var(--ink);display:flex;gap:64px;padding:64px 64px 0 72px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{width:310px;padding-top:6px;display:flex;flex-direction:column}
+.tag{align-self:flex-start;display:flex;align-items:center;gap:8px;background:var(--moss);color:#f6ecd4;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px 9px 12px;border-radius:4px 14px 14px 4px;transform:rotate(-2deg)}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--paper)}
+h1{font-size:58px;line-height:.98;font-weight:900;letter-spacing:-.035em;margin:30px 0 20px}
+h1 em{font-style:normal;color:var(--terra)}
+aside p{font-size:16px;line-height:1.55;color:#6a5340;max-width:270px}
+.stats{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{border-radius:22px;padding:18px 18px 16px;color:#fff8e8;box-shadow:0 2px 3px #3b2a1d22,0 14px 28px -10px #3b2a1d55;position:relative}
+.st:first-child{grid-column:span 2;display:flex;align-items:flex-end;justify-content:space-between;background:var(--terra);transform:rotate(-1deg)}
+.st:nth-child(2){background:var(--olive)}.st:nth-child(3){background:var(--ochre);color:#3b2a1d}
+.st strong{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1;display:block}
+.st span{font-size:13px;font-weight:600;opacity:.9}
+.st .i{width:34px;height:34px;stroke-width:1.4;opacity:.85}
+.note{margin-top:34px;border:1.5px dashed #b99d78;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.5;color:#6a5340;display:flex;gap:12px}
+.note .i{color:var(--clay);margin-top:2px}
+main{flex:1;background:var(--card);border-radius:32px;box-shadow:0 1px 2px #3b2a1d1f,0 8px 16px -4px #3b2a1d26,0 40px 70px -20px #3b2a1d55;padding:30px 32px 26px;align-self:flex-start;margin-top:22px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1;display:flex;gap:10px;align-items:center;background:#f6ebd5;border-radius:999px;padding:0 18px;height:46px;color:var(--mute);font-size:15px}
+.chip{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600;background:#fff;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff3da}
+.chip .i{width:16px;height:16px}
+table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:14.5px}
+th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:6px 14px 10px;white-space:nowrap}
+th .i{width:13px;height:13px;vertical-align:-2px;margin-left:4px;opacity:.5}
+th.act{color:var(--terra)}th.act .i{opacity:1}
+td{padding:0 14px;height:54px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.r td:first-child{border-radius:16px 0 0 16px}tr.r td:last-child{border-radius:0 16px 16px 0}
+td.id{font-weight:700;color:var(--clay);font-variant-numeric:tabular-nums;font-size:13.5px}
+td.bk{font-weight:600;white-space:normal;line-height:1.25;max-width:230px}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}th.n{text-align:right}
+td.d{color:var(--mute)}
+.cb{width:20px;height:20px;border:1.8px solid #c9b595;border-radius:7px;display:grid;place-items:center;color:#fff}
+.cb .i{width:13px;height:13px;stroke-width:3;display:none}
+tr.sel td{background:#fbe9bd;border-color:transparent}
+tr.sel{filter:drop-shadow(0 8px 10px #b9801f40)}
+tr.sel .cb{background:var(--terra);border-color:var(--terra)}tr.sel .cb .i{display:block}
+tr.sel td.bk::after{content:"Signed copy";display:inline-block;margin-left:8px;background:var(--terra);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px 9px 9px 3px;transform:rotate(-2deg);vertical-align:2px}
+.b{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+.b .i{width:14px;height:14px;stroke-width:2.1}
+.b.rd{background:var(--terra);color:#fff}.b.ar{background:var(--olive);color:#fff}.b.or{background:#f3d58a;color:#6b4300}.b.bo{background:var(--clay);color:#fff}.b.co{background:#eadcc2;color:#6a5340}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:var(--mute);font-weight:500}
+.pg b{color:var(--ink)}
+.pages{display:flex;gap:6px;align-items:center}
+.pages a{min-width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:14px}
+.pages a.c{background:var(--olive);color:#fff;box-shadow:0 6px 12px -4px #6d7a2c99}
+.pages a.ar{border:1.5px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M4 5a1 1 0 011-1h7l8 8-7 7-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M8 5v14M4 15l4 4 4-4M16 19V5M12 9l4-4 4 4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11a1 1 0 011 1v15a1 1 0 00-1-1H5.5A1.5 1.5 0 014 17.500zM20 5.5c0-.8-.7-1.500-1.500-1.500H13a1 1 0 00-1 1v15a1 1 0 011-1h5.500a1.500 1.500 0 001.500-1.500z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 016 0v1"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9v6M14 9v6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 3l2.500 5.500 6 .7-4.500 4 1.300 5.900L12 16.200 6.700 19.100 8 13.200 3.500 9.200l6-.7z"/></symbol>
+</defs></svg>
+
+<aside>
+  <div class="tag"><b></b>Hollow Oak Books · Special orders</div>
+  <h1>What’s waiting on the <em>counter.</em></h1>
+  <p>Every book a neighbour asked us to find, from the first phone call to the paper bag. Week of 1 December.</p>
+  <div class="stats">
+    <div class="st"><div><strong>11</strong><span>ready for pickup</span></div><svg class="i"><use href="#bag"/></svg></div>
+    <div class="st"><strong>7</strong><span>arrived today</span></div>
+    <div class="st"><strong>3</strong><span>still on backorder</span></div>
+  </div>
+  <div class="note"><svg class="i"><use href="#pin"/></svg><span>Held bags are kept for 14 days. Ring Ines before shelving anything signed.</span></div>
+</aside>
+
+<main>
+  <div class="bar">
+    <div class="search"><svg class="i"><use href="#search"/></svg>Search customer, title or order no.</div>
+    <div class="chip on"><svg class="i"><use href="#tag"/></svg>All statuses<svg class="i"><use href="#chev"/></svg></div>
+    <div class="chip"><svg class="i"><use href="#cal"/></svg>Last 14 days<svg class="i"><use href="#chev"/></svg></div>
+  </div>
+  <table>
+    <tr><th style="width:24px"></th><th>Order<svg class="i"><use href="#sort"/></svg></th><th>Customer<svg class="i"><use href="#sort"/></svg></th><th>Title</th><th class="act">Placed<svg class="i"><use href="#down"/></svg></th><th class="n">Total<svg class="i"><use href="#sort"/></svg></th><th>Status</th></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4127</td><td>Marguerite Oyelaran</td><td class="bk">The Salt Road Atlas</td><td class="d">Dec 4</td><td class="n">$38.00</td><td><span class="b rd"><svg class="i"><use href="#bag"/></svg>Ready for pickup</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4126</td><td>Teodor Brandvold</td><td class="bk">Field Notes on Moss</td><td class="d">Dec 3</td><td class="n">$24.50</td><td><span class="b or"><svg class="i"><use href="#truck"/></svg>Ordered</span></td></tr>
+    <tr class="r sel"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4125</td><td>Priya Anselmo</td><td class="bk">Bread &amp; Salt</td><td class="d">Dec 3</td><td class="n">$41.00</td><td><span class="b ar"><svg class="i"><use href="#book"/></svg>Arrived</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4124</td><td>Callum Ferreira-Doyle</td><td class="bk">Letters from a Slow River</td><td class="d">Dec 2</td><td class="n">$19.95</td><td><span class="b bo"><svg class="i"><use href="#pause"/></svg>Backordered</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4123</td><td>Wren Takahashi-Moore</td><td class="bk">The Orchard Keeper’s Almanac</td><td class="d">Dec 1</td><td class="n">$32.00</td><td><span class="b co"><svg class="i"><use href="#check"/></svg>Collected</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4122</td><td>Osei Lindqvist</td><td class="bk">A Small Atlas of Weather</td><td class="d">Nov 30</td><td class="n">$27.00</td><td><span class="b rd"><svg class="i"><use href="#bag"/></svg>Ready for pickup</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4121</td><td>Beatriz Calloway</td><td class="bk">Clay &amp; Kiln: A Potter’s Year</td><td class="d">Nov 29</td><td class="n">$55.00</td><td><span class="b or"><svg class="i"><use href="#truck"/></svg>Ordered</span></td></tr>
+    <tr class="r"><td><div class="cb"><svg class="i"><use href="#check"/></svg></div></td><td class="id">HO-4120</td><td>Dov Hartigan</td><td class="bk">Night Ferry</td><td class="d">Nov 28</td><td class="n">$16.00</td><td><span class="b co"><svg class="i"><use href="#check"/></svg>Collected</span></td></tr>
+  </table>
+  <div class="pg">
+    <span>Showing <b>1–8</b> of <b>46</b> orders · 1 selected</span>
+    <div class="pages"><a class="ar"><svg class="i"><use href="#left"/></svg></a><a class="c">1</a><a>2</a><a>3</a><a>…</a><a>6</a><a class="ar"><svg class="i"><use href="#right"/></svg></a></div>
+  </div>
+</main>
+<!-- traits: warm, crafted, airy, friendly, editorial, soft, organic, bold -->
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidewell: a shared canvas for small teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06121a;--panel:#0d2230;--panel2:#12303f;--line:#2b5a6b;--ink:#e7f5f7;--mute:#8cb0b9;--cyan:#5fe3e0;--mint:#bff3e4;--shadow:#020a10;--r:6px;--f:'Geist',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--f);background-image:radial-gradient(#18394a 1.2px,transparent 1.3px);background-size:28px 28px}
+.a{position:absolute}
+nav{position:absolute;top:0;left:0;right:0;height:64px;padding:0 64px;display:flex;align-items:center;gap:32px;color:var(--mute)}
+nav b{color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.btn{font:500 14px var(--f);color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:var(--r);padding:9px 16px;box-shadow:3px 3px 0 var(--shadow);display:inline-block}
+.pri{background:var(--cyan);color:#04222a;border-color:#a9f6f2}
+.p{position:absolute;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);box-shadow:6px 6px 0 var(--shadow)}
+.lbl{font:500 11px var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+h1{font-weight:500;font-size:44px;line-height:1.08;letter-spacing:-.035em}
+h1 span{color:var(--cyan)}
+.mute{color:var(--mute)}
+.hero p.mute{font-size:16px;margin:18px 0 24px;max-width:470px}
+.ft{width:168px;height:148px;padding:14px}
+.ft svg{display:block;margin-bottom:12px}
+.ft h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.ft p{font-size:12.5px;color:var(--mute);line-height:1.4}
+.col{position:absolute;top:44px;width:122px}
+.col i{display:block;font:500 10px var(--f);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-bottom:6px;font-style:normal}
+.c{background:var(--panel2);border:1.5px solid var(--line);border-radius:4px;padding:7px 8px;font-size:12px;margin-bottom:7px;line-height:1.3}
+.c small{display:block;color:var(--mute);font-size:10.5px;margin-top:2px}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);margin-right:-6px;font:600 10px/18px var(--f);text-align:center;color:#04222a}
+.price{top:622px;width:272px;height:246px;padding:18px}
+.price .n{font-size:13px;color:var(--mute);font-weight:500}
+.price .v{font-size:34px;font-weight:500;letter-spacing:-.03em;margin:4px 0 2px}
+.price .v small{font-size:12px;color:var(--mute);letter-spacing:0;font-weight:400}
+.price ul{list-style:none;padding:0;margin:12px 0 0;font-size:13px;color:var(--mute)}
+.price li{padding:5px 0;border-top:1.5px dashed #1d4252}
+.price .btn{position:absolute;left:18px;bottom:16px;right:18px;text-align:center}
+.cur{position:absolute;font:500 11px var(--f);color:#04222a;padding:2px 8px;border-radius:3px;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg class="a" style="left:560px;top:0" width="880" height="620" fill="none" stroke="#1d4a5a" stroke-width="2"><circle cx="560" cy="250" r="230"/><circle cx="560" cy="250" r="150" stroke-dasharray="3 9"/><path d="M60 560 A150 150 0 0 1 210 410" stroke="#5fe3e0" opacity=".5"/><path d="M130 420 L130 520 M80 470 L180 470"/></svg>
+
+<nav><b><svg width="24" height="24" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#5fe3e0"/><path d="M5 14c3-4 5 4 7 0s4 3 7-1" stroke="#04222a" stroke-width="2.4" fill="none"/></svg>Tidewell</b><span>Features</span><span>Customers</span><span>Pricing</span><span>Sign in</span><a class="btn pri">Start free</a></nav>
+
+<section class="a hero" style="left:64px;top:104px;width:540px">
+<div class="lbl" style="margin-bottom:16px">New · Tidewell 2.0 · Teams of 2–25</div>
+<h1>Plan the week together, on one <span>calm canvas.</span></h1>
+<p class="mute">Tidewell puts your tasks, notes and decisions on a shared canvas, so a small team can see the whole week and stop chasing updates.</p>
+<a class="btn pri">Start free for 14 days</a> <a class="btn" style="margin-left:8px">Watch the 2-min tour</a>
+<div class="mute" style="font-size:12.5px;margin-top:14px">No card needed. Import from Trello in one click.</div>
+</section>
+
+<div class="a lbl" style="left:64px;top:392px">What you get</div>
+<div class="p ft" style="left:64px;top:416px"><svg width="26" height="26" fill="none" stroke="#5fe3e0" stroke-width="2"><rect x="2" y="2" width="14" height="14" rx="2"/><rect x="10" y="10" width="14" height="14" rx="2" fill="#0d2230"/></svg><h3>Infinite canvas</h3><p>Drop cards, notes and links anywhere. Zoom out to see the week.</p></div>
+<div class="p ft" style="left:250px;top:432px;transform:rotate(-1.2deg)"><svg width="26" height="26" fill="none" stroke="#5fe3e0" stroke-width="2"><circle cx="9" cy="13" r="7"/><circle cx="17" cy="13" r="7"/></svg><h3>Live together</h3><p>Cursors, comments and a built-in huddle for quick calls.</p></div>
+<div class="p ft" style="left:436px;top:420px"><svg width="26" height="26" fill="none" stroke="#5fe3e0" stroke-width="2"><path d="M3 21V9l10-6 10 6v12z"/><path d="M3 15h20" stroke-dasharray="2 4"/></svg><h3>Weekly rhythm</h3><p>Monday plans roll into Friday recaps without any copying.</p></div>
+
+<div class="p" style="left:660px;top:104px;width:440px;height:290px;transform:rotate(-1deg)">
+<div style="padding:12px 14px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between"><b style="font-weight:600">Week 49 · Ship the Harbor release</b><span class="mute" style="font:400 12px 'Geist Mono'">Dec 1–5</span></div>
+<div class="col" style="left:14px"><i>To do</i><div class="c">Fix invoice export<small>Mara</small></div><div class="c">Draft launch email<small>Idris</small></div></div>
+<div class="col" style="left:150px"><i>Doing</i><div class="c" style="border-color:var(--cyan)">Onboarding checklist<small>Noor · 60%</small></div><div class="c">Pricing page copy<small>Tomás</small></div><div class="c">QA on Android<small>Mara</small></div></div>
+<div class="col" style="left:286px"><i>Done</i><div class="c" style="opacity:.7">SSO login fix<small>Tomás · Tue</small></div><div class="c" style="opacity:.7">Update help docs<small>Noor · Mon</small></div></div>
+</div>
+<div class="p" style="left:1118px;top:84px;width:200px;padding:14px;background:var(--mint);border-color:#eafff8;color:#082a30;transform:rotate(3.5deg)"><b style="font-weight:600">Thursday demo moved to 2:30pm.</b><div style="font-size:12px;margin-top:6px;opacity:.75">Pinned by Idris · 9:12am</div></div>
+<div class="p" style="left:980px;top:268px;width:340px;padding:14px;transform:rotate(1deg)">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:600">Monday standup</b><span class="lbl">● 6 in huddle</span></div>
+<div style="margin:12px 0 10px"><span class="dot" style="background:#5fe3e0">NO</span><span class="dot" style="background:#bff3e4">TO</span><span class="dot" style="background:#7fb8ff">MA</span><span class="dot" style="background:#a6f0c2">ID</span><span class="dot" style="background:#9fd8ff">PR</span><span class="dot" style="background:#d4f5f0">LE</span></div>
+<div style="height:8px;border:1.5px solid var(--line);border-radius:3px;overflow:hidden"><div style="width:68%;height:100%;background:var(--cyan)"></div></div>
+<div class="mute" style="font-size:12px;margin-top:6px">17 of 25 cards planned for the week</div></div>
+<div class="cur" style="left:900px;top:246px;background:var(--cyan)">Noor</div>
+<svg class="a" style="left:884px;top:236px" width="16" height="16"><path d="M1 1l5 13 2-5 6-2z" fill="#5fe3e0" stroke="#04222a"/></svg>
+<div class="cur" style="left:1290px;top:200px;background:#7fb8ff">Tomás</div>
+
+<div class="a lbl" style="left:64px;top:598px">Loved by small teams</div>
+<div class="p" style="left:64px;top:622px;width:400px;height:246px;padding:20px;transform:rotate(-.6deg)">
+<svg width="26" height="20" fill="#5fe3e0"><path d="M0 20V9C0 3 4 0 10 0v4C7 4 6 6 6 8h5v12zm15 0V9c0-6 4-9 10-9v4c-3 0-4 2-4 4h5v12z"/></svg>
+<p style="font-size:17px;line-height:1.4;margin:10px 0 14px;letter-spacing:-.01em">We replaced three tools and a Friday meeting. Planning the week now takes twenty minutes, and everyone knows what's next.</p>
+<div style="font-weight:600">Priya Anand</div><div class="mute" style="font-size:12.5px">Operations lead, Kiln &amp; Co.</div>
+<div style="display:flex;gap:28px;margin-top:16px;padding-top:12px;border-top:1.5px dashed #1d4252"><div><b style="font-weight:500;font-size:20px">1,840</b><div class="mute" style="font-size:12px">teams planning weekly</div></div><div><b style="font-weight:500;font-size:20px">4.8 / 5</b><div class="mute" style="font-size:12px">from 612 reviews</div></div></div></div>
+
+<div class="p price" style="left:520px"><div class="n">Starter</div><div class="v">$0 <small>forever</small></div><ul><li>Up to 3 boards</li><li>5 teammates</li><li>7-day history</li></ul><a class="btn">Start free</a></div>
+<div class="p price" style="left:812px;top:606px;border-color:var(--cyan);background:var(--panel2)"><div class="lbl" style="position:absolute;right:16px;top:18px">Most teams</div><div class="n">Team</div><div class="v">$8 <small>per seat / month</small></div><ul><li>Unlimited boards</li><li>Huddles &amp; live cursors</li><li>1-year history</li></ul><a class="btn pri">Try Team free</a></div>
+<div class="p price" style="left:1104px"><div class="n">Studio</div><div class="v">$16 <small>per seat / month</small></div><ul><li>SSO &amp; audit log</li><li>Guest seats for clients</li><li>Priority support</li></ul><a class="btn">Talk to us</a></div>
+</body>
+<!-- traits: crafted, friendly, cool, precise, calm, geometric, warm, technical -->
+</html>

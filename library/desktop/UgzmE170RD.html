@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saltmarsh Sidebar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#e4d8bf;--cream:#f5eedd;--ink:#2a2418;--mute:#7d725c;--rule:#cfc2a4;--olive:#575629;--terra:#b4532a;--ochre:#c48a26;--sans:'Inter Tight',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--sand);font-family:var(--sans);color:var(--ink);position:relative}
+.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.grid{position:absolute;inset:0;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 90px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/120px 100%;opacity:.55}
+.route{position:absolute;left:0;top:0}
+.ghost{position:absolute;left:620px;top:120px;font-size:200px;font-weight:700;letter-spacing:-.06em;line-height:.85;color:var(--terra);opacity:.12}
+.under{position:absolute;left:196px;top:70px;width:340px;height:770px;background:var(--olive);}
+.under span{position:absolute;left:24px;bottom:18px;font:500 10px var(--mono);letter-spacing:.18em;color:var(--cream);opacity:.7;text-transform:uppercase}
+.panel{position:absolute;left:150px;top:44px;width:340px;height:770px;background:var(--cream);border:1px solid var(--ink);display:flex;flex-direction:column;box-shadow:24px 28px 0 -1px rgba(42,36,24,.08)}
+.panel>.grain{opacity:.35}
+.panel>*{position:relative}
+.ws{margin:0 -28px 0 28px;margin-top:28px;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:16px;padding:16px 18px;border-right:6px solid var(--terra)}
+.mark{width:40px;height:40px;background:var(--terra);display:grid;place-items:center;flex:none}
+.ws b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.ws small,.lbl{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.ws small{opacity:.6;display:block;margin-top:5px}
+.ws svg:last-child{margin-left:auto;opacity:.7}
+.lbl{color:var(--mute);padding:0 28px;display:flex;justify-content:space-between}
+nav{margin-top:34px}
+.it{display:flex;align-items:center;gap:14px;height:46px;padding:0 28px;font-size:15px;font-weight:500;letter-spacing:-.01em;border-top:1px solid var(--rule)}
+.it:last-child{border-bottom:1px solid var(--rule)}
+.it svg{flex:none}
+.it em{margin-left:auto;font:500 12px var(--mono);font-style:normal;color:var(--mute)}
+.it.cur{height:84px;background:var(--olive);color:var(--cream);border-color:var(--ink);margin:0 -1px 0 0;font-weight:600;font-size:17px;align-items:flex-end;padding-bottom:14px;position:relative}
+.it.cur em{font:600 54px/0.8 var(--sans);letter-spacing:-.05em;color:var(--cream)}
+.it.cur::before{content:"Now boarding";position:absolute;top:12px;left:28px;font:500 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.grp{margin-top:34px}
+.gh{display:flex;align-items:center;gap:10px;padding:0 28px 12px;font-size:13px;font-weight:600}
+.gh i{font:500 11px var(--mono);font-style:normal;color:var(--mute)}
+.gh svg{margin-left:auto}
+.pr{display:grid;grid-template-columns:44px 1fr auto;align-items:center;padding:12px 28px;border-top:1px solid var(--rule);gap:0}
+.pr code{font:500 11px var(--mono);color:var(--terra);letter-spacing:.06em}
+.pr b{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em}
+.pr small{font:400 10px var(--mono);color:var(--mute);letter-spacing:.04em}
+.pr s{width:8px;height:8px;background:var(--olive);text-decoration:none}
+.pr s.o{background:var(--ochre)}.pr s.t{background:var(--terra)}
+.col{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 28px;display:flex;align-items:center;font-size:13px;color:var(--mute);font-weight:500;gap:10px}
+.col svg{margin-left:auto}
+.me{margin-top:auto;border-top:1px dashed var(--ink);padding:22px 28px 24px;display:flex;align-items:center;gap:14px;background:rgba(196,138,38,.14)}
+.av{width:44px;height:44px;background:var(--ochre);display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:-.02em;border:1px solid var(--ink)}
+.me b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.me small{font:400 10px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:4px}
+.me svg{margin-left:auto}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<svg class="route" width="1440" height="900" fill="none"><path d="M560 760 C 760 420, 1000 820, 1300 200" stroke="#b4532a" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="560" cy="760" r="5" fill="#b4532a"/><circle cx="1300" cy="200" r="9" stroke="#b4532a"/><circle cx="1300" cy="200" r="2.5" fill="#b4532a"/></svg>
+<div class="ghost">Kiln<br>Plan</div>
+<div class="grain"></div>
+<div class="under"><span>Falmouth · Cornwall · Est. 2014</span></div>
+<aside class="panel">
+<div class="grain"></div>
+<div class="ws"><div class="mark"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#f5eedd" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3v16"/></svg></div><div><b>Saltmarsh Ceramics</b><small>Studio · 9 members</small></div><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#f5eedd" stroke-width="1.4"><path d="M3 7l4-4 4 4M3 11l4 4 4-4"/></svg></div>
+<nav>
+<div class="lbl" style="margin-bottom:12px"><span>Navigate</span><span>06 Aug</span></div>
+<div class="it cur"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#f5eedd" stroke-width="1.5"><rect x="2" y="3" width="14" height="13"/><path d="M2 7h14M6 1v4M12 1v4"/></svg>Today<em>07</em></div>
+<div class="it"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10l2-7h10l2 7v5H2zM2 10h4l1 2h4l1-2h4"/></svg>Inbox<em>14</em></div>
+<div class="it"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5l6-3 6 3v8l-6 3-6-3zM3 5l6 3 6-3M9 8v8"/></svg>Orders<em>38</em></div>
+<div class="it"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16V8a5 5 0 0110 0v8zM7 16v-4h4v4"/></svg>Kiln schedule<em>06</em></div>
+<div class="it"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2h4M8 2v5l-4 8h10l-4-8V2"/></svg>Glaze library<em>112</em></div>
+</nav>
+<section class="grp">
+<div class="gh">Projects <i>03</i><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a2418" stroke-width="1.4"><path d="M2 4l4 4 4-4"/></svg></div>
+<div class="pr"><code>HHT</code><div><b>Harbour Hotel tiles</b><small>412 pcs · due 18 Dec</small></div><s class="o"></s></div>
+<div class="pr"><code>OGD</code><div><b>Olive Grove dinnerware</b><small>Glaze firing · due 09 Jan</small></div><s></s></div>
+<div class="pr"><code>CLC</code><div><b>Café Lumen counters</b><small>Delayed · due 22 Dec</small></div><s class="t"></s></div>
+<div class="col" style="margin-top:0">Archived <span style="font:500 11px var(--mono)">21</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#7d725c" stroke-width="1.4"><path d="M4 2l4 4-4 4"/></svg></div>
+</section>
+<div class="me"><div class="av">IV</div><div><b>Ines Valcourt</b><small>Studio lead · Online</small></div><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#2a2418" stroke-width="1.4"><circle cx="9" cy="9" r="2.5"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5M3.7 3.7l1.8 1.8M12.5 12.5l1.8 1.8M3.7 14.3l1.8-1.8M12.5 5.5l1.8-1.8"/></svg></div>
+</aside>
+<!-- traits: crafted, calm, airy, precise, warm, editorial, nostalgic -->
+</body>
+</html>

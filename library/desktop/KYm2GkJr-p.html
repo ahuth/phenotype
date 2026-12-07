@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Larch — glaze-trials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#e9e8e4;--pane:#f3f2ef;--card:#faf9f7;--ink:#1a1a19;--mid:#55544f;--mute:#8a8882;--rule:#d2d0ca;--wash:#e1dfd9;--r:4px;--f:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--ground);font:400 14px/1.5 var(--f);color:var(--ink);display:grid;grid-template-columns:264px 1fr 372px}
+aside,main,section{min-height:0;display:flex;flex-direction:column}
+aside{border-right:1px solid var(--rule)}
+section{border-left:1px solid var(--rule);background:var(--pane)}
+.ws{padding:22px 20px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule)}
+.ws b{font-size:18px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.1}
+.ws small{color:var(--mute);font-size:12px}
+.search{margin:14px 16px;border:1px solid var(--rule);border-radius:var(--r);padding:7px 10px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:16px 20px 6px;display:flex;justify-content:space-between}
+.it{display:flex;align-items:center;gap:10px;padding:5px 20px;color:var(--mid);font-size:14.5px}
+.it i{font-style:normal;color:var(--mute);width:12px;text-align:center}
+.it.u{color:var(--ink);font-weight:700}
+.it.on{background:var(--ink);color:var(--card);font-weight:600;margin:0 10px;padding:5px 10px;border-radius:var(--r)}
+.it.on i{color:var(--mute)}
+.n{margin-left:auto;font-size:11px;font-weight:700;background:var(--ink);color:var(--card);border-radius:3px;padding:0 6px}
+.av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#55544f;position:relative}
+.av.sq{border-radius:var(--r)}
+.dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mute);flex:none}
+.dot.on2{background:var(--ink);border-color:var(--ink)}
+.me{margin-top:auto;border-top:1px solid var(--rule);padding:14px 20px;display:flex;gap:10px;align-items:center}
+.me b{display:block;font-size:13.5px;line-height:1.2}.me small{color:var(--mute);font-size:12px}
+main{background:var(--pane)}
+.hd{padding:22px 40px 18px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-end}
+.hd h1{font-size:54px;line-height:.95;font-weight:800;letter-spacing:-.035em}
+.hd h1 span{color:var(--mute);font-weight:400}
+.hd p{color:var(--mid);margin-top:10px;max-width:520px}
+.meta{text-align:right;font-size:12px;color:var(--mute);line-height:1.5}
+.meta b{display:block;font-size:30px;color:var(--ink);font-weight:700;letter-spacing:-.02em;line-height:1}
+.feed{flex:1;overflow:hidden;padding:0 40px}
+.day{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.day:after{content:"";flex:1;height:1px;background:var(--rule)}
+.msg{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:12px 0}
+.msg .av{width:36px;height:36px;font-size:12px}
+.who{font-weight:700;font-size:15px}.who small{font-weight:400;color:var(--mute);font-size:12px;margin-left:8px}
+.msg p{color:#2c2c2a;font-size:15px;max-width:640px;margin-top:1px}
+.at{background:var(--wash);border-radius:3px;padding:0 4px;font-weight:600}
+.sw{display:flex;gap:6px;margin-top:10px}
+.sw svg{border:1px solid var(--rule);border-radius:var(--r);display:block}
+.rx{display:flex;gap:6px;margin-top:9px;align-items:center}
+.rx span{display:flex;gap:6px;align-items:center;border:1px solid var(--rule);border-radius:var(--r);padding:1px 8px 1px 6px;font-size:12px;font-weight:600;color:var(--mid);background:var(--card)}
+.rx .me2{border-color:var(--ink);color:var(--ink)}
+.rx a{font-size:12.5px;font-weight:600;color:var(--ink);margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.stat{display:flex;align-items:flex-end;gap:18px;margin-top:10px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:8px 0 10px;max-width:420px}
+.stat b{font-size:64px;line-height:.9;font-weight:800;letter-spacing:-.045em}
+.stat small{display:block;color:var(--mid);font-size:12.5px;line-height:1.4;padding-bottom:2px}
+.comp{margin:0 40px 24px;border:1px solid var(--ink);border-radius:var(--r);background:var(--card)}
+.comp div{padding:12px 14px;color:var(--mute);font-size:15px}
+.comp footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;color:var(--mute)}
+.comp footer b{color:var(--card);background:var(--ink);padding:2px 12px;border-radius:3px;font-weight:600}
+.cu{padding:22px 28px 0;position:relative;border-bottom:1px solid var(--rule);overflow:hidden;min-height:220px}
+.cu .lbl{padding:0}
+.cu .big{font-size:132px;line-height:.85;font-weight:800;letter-spacing:-.06em;margin-top:14px}
+.cu p{font-weight:600;font-size:16px;margin:8px 0 22px;max-width:190px;line-height:1.3}
+.cu svg{position:absolute;right:-30px;top:-10px}
+.mn{padding:14px 28px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.mn b{font-size:13px}.mn small{color:var(--mute);font-size:12px}
+.mn p{grid-column:1/3;color:var(--mid);font-size:13.5px;line-height:1.45}
+.mn.new b:before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);border-radius:50%;margin-right:7px}
+.th{padding:16px 28px;margin-top:auto;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.th b{display:block;font-size:15px}
+.bar{display:flex;gap:3px;margin-top:6px}.bar i{width:22px;height:4px;background:var(--ink)}.bar i.o{background:var(--rule)}
+</style>
+</head>
+<body>
+<aside>
+  <div class="ws">
+    <svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="4" fill="#1a1a19"/><path d="M17 6v22M17 12l-7 7M17 12l7 7M17 18l-5 6M17 18l5 6" stroke="#f3f2ef" stroke-width="1.6" fill="none"/></svg>
+    <div><b>Ostara Tile Works</b><small>14 members · Larch</small></div>
+  </div>
+  <div class="search"><span>Jump to…</span><span>⌘K</span></div>
+  <div class="lbl">Channels<span>+</span></div>
+  <div class="it u"><i>#</i>general<span class="n">2</span></div>
+  <div class="it on"><i>#</i>glaze-trials</div>
+  <div class="it u"><i>#</i>kiln-schedule<span class="n">4</span></div>
+  <div class="it"><i>#</i>orders-wholesale</div>
+  <div class="it"><i>#</i>studio-floor</div>
+  <div class="it"><i>#</i>suppliers</div>
+  <div class="lbl">Direct messages<span>+</span></div>
+  <div class="it u"><span class="dot on2"></span>Marguerite Oyelaran<span class="n">1</span></div>
+  <div class="it"><span class="dot on2"></span>Anneke Vasquez</div>
+  <div class="it"><span class="dot"></span>Tobias Lindqvist</div>
+  <div class="it"><span class="dot"></span>Priya Raman</div>
+  <div class="it"><span class="dot"></span>Dev Kalinowski</div>
+  <div class="me"><div class="av" style="background:#1a1a19">JW</div><div><b>Jonas Whitcombe</b><small>Glaze lead · Focusing until 2 pm</small></div></div>
+</aside>
+
+<main>
+  <div class="hd">
+    <div><h1><span>#</span>glaze-trials</h1><p>Celadon, ash and iron-wash tests for the Spring '27 relief collection. Post cone, firing and batch numbers.</p></div>
+    <div class="meta"><b>14</b>trials this season<br>9 members</div>
+  </div>
+  <div class="feed">
+    <div class="day">Saturday, 5 December</div>
+    <div class="msg"><div class="av" style="background:#3b3a37">MO</div><div>
+      <div class="who">Marguerite Oyelaran<small>9:12 AM</small></div>
+      <p>Trial 14 came out of the kiln this morning. Celadon base with 2% iron is finally pooling the way we wanted on the relief tiles. Photos below, batch CL-0412.</p>
+      <div class="sw">
+        <svg width="92" height="64"><rect width="92" height="64" fill="#cfd0c8"/><circle cx="46" cy="32" r="20" fill="none" stroke="#8d8f84" stroke-width="2"/><circle cx="46" cy="32" r="10" fill="#a9ab9f"/></svg>
+        <svg width="92" height="64"><rect width="92" height="64" fill="#bdbcb4"/><path d="M0 44Q23 20 46 36T92 22V64H0Z" fill="#9a998f"/></svg>
+        <svg width="92" height="64"><rect width="92" height="64" fill="#d9d8d1"/><path d="M10 54L46 10l36 44Z" fill="none" stroke="#7a796f" stroke-width="2"/></svg>
+      </div>
+      <div class="rx"><span class="me2"><svg width="10" height="10"><circle cx="5" cy="5" r="4.5" fill="#1a1a19"/></svg>9</span><span><svg width="10" height="10"><path d="M5 0L10 5 5 10 0 5Z" fill="#8a8882"/></svg>4</span><span><svg width="10" height="10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="#55544f" stroke-width="1.5"/></svg>2</span></div>
+    </div></div>
+    <div class="msg"><div class="av" style="background:#6d6c68">TL</div><div>
+      <div class="who">Tobias Lindqvist<small>9:26 AM</small></div>
+      <p><span class="at">@Anneke Vasquez</span> can we fire the full 40-tile run Tuesday? Kiln 2 is free after the 6 am bisque. <span class="at">@Jonas Whitcombe</span> I need your sign-off on the recipe first.</p>
+    </div></div>
+    <div class="msg"><div class="av" style="background:#4a4944">AV</div><div>
+      <div class="who">Anneke Vasquez<small>9:41 AM</small></div>
+      <p>Yes. Cone 6, 14-hour cycle, I'll load Monday night. Slow cool from 1,000°C to keep the crystals.</p>
+      <div class="rx"><span><svg width="10" height="10"><circle cx="5" cy="5" r="4.5" fill="#1a1a19"/></svg>5</span><a>3 replies · last 10:48 AM</a></div>
+    </div></div>
+    <div class="day">Today</div>
+    <div class="msg"><div class="av" style="background:#2c2c2a">PR</div><div>
+      <div class="who">Priya Raman<small>10:03 AM</small></div>
+      <p>Costing for the new frit is in. Down from $5.02 on the old recipe.</p>
+      <div class="stat"><b>$4.18</b><small>per 15 cm tile<br>−16.7% vs. Trial 9</small></div>
+      <div class="rx"><span class="me2"><svg width="10" height="10"><circle cx="5" cy="5" r="4.5" fill="#1a1a19"/></svg>7</span></div>
+    </div></div>
+  </div>
+  <div class="comp"><div>Message #glaze-trials</div><footer><span>Aa &nbsp; @ &nbsp; Attach</span><b>Send</b></footer></div>
+</main>
+
+<section>
+  <div class="cu">
+    <svg width="220" height="240" viewBox="0 0 220 240" fill="none" stroke="#1a1a19"><circle cx="150" cy="90" r="30" stroke-width="1"/><circle cx="150" cy="90" r="60" stroke-width="1"/><circle cx="150" cy="90" r="90" stroke="#b9b7b0" stroke-width="1"/><path d="M60 90h180" stroke-width="1"/><circle cx="150" cy="90" r="5" fill="#1a1a19"/></svg>
+    <div class="lbl">Catch up · since Friday</div>
+    <div class="big">5</div>
+    <p>mentions waiting for you</p>
+  </div>
+  <div class="mn new"><b>Tobias Lindqvist</b><small>9:26 AM</small><p>#glaze-trials — I need your sign-off on the recipe first.</p></div>
+  <div class="mn new"><b>Dev Kalinowski</b><small>Sat 4:50 PM</small><p>#suppliers — @Jonas can you confirm the 50 kg feldspar order before Monday?</p></div>
+  <div class="mn new"><b>Marguerite Oyelaran</b><small>Sat 2:15 PM</small><p>#kiln-schedule — Swapping slots with you on Thursday, okay?</p></div>
+  <div class="mn"><b>Priya Raman</b><small>Fri 5:02 PM</small><p>#orders-wholesale — Harbour &amp; Pine wants a 200-tile sample by 18 Dec.</p></div>
+  <div class="mn"><b>Anneke Vasquez</b><small>Fri 11:30 AM</small><p>#general — Studio closes at noon on 24 Dec.</p></div>
+  <div class="th"><div><b>Thread: Tuesday firing</b>3 replies · Anneke, Tobias, you<div class="bar"><i></i><i></i><i></i><i class="o"></i></div></div><span>Open →</span></div>
+</section>
+</body>
+<!-- traits: editorial, calm, crafted, precise, quiet, bold, minimal -->
+</html>

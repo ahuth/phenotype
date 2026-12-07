@@ -10,6 +10,7 @@ import {
   choose,
   chooseDesign,
   createSession,
+  extend,
   makeConcepts,
   rate,
   retry,
@@ -137,6 +138,13 @@ export async function generateBrief(
     })
     return {error: message(error)}
   }
+}
+
+/** Ten more choices on the product, after the session ended. */
+export async function extendSession(sessionId: string) {
+  await extend(await owned(sessionId))
+  console.log({action: 'extendSession', status: 'ok', sessionId})
+  redirect(paths.session(sessionId))
 }
 
 export async function rateSession(sessionId: string, rating: number) {

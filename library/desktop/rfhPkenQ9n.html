@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Furrow — ledgerline/payments-api</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17140f;--bone:#ece4d3;--card:#f7f2e6;--clay:#c2491f;--olive:#6b6b2a;--mute:#6f675a;--line:#17140f;--sh:0 1px 0 rgba(23,20,15,.25),0 4px 8px rgba(23,20,15,.12),0 18px 40px rgba(23,20,15,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bone);color:var(--ink);font:400 13px/1.35 "Inter Tight",sans-serif;position:relative;letter-spacing:-.005em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0}
+.bar{position:absolute;inset:0 0 auto 0;height:48px;background:var(--ink);color:var(--bone);display:flex;align-items:center;padding:0 24px;gap:28px;z-index:9}
+.bar b{font-weight:800;font-size:18px;letter-spacing:-.03em;text-transform:uppercase}
+.bar span{color:#a99f8c}.bar .r{margin-left:auto;display:flex;gap:28px}.bar em{font-style:normal;color:var(--bone)}
+.p{position:absolute;background:var(--card);border:2px solid var(--ink);box-shadow:var(--sh);overflow:hidden}
+.h{display:flex;justify-content:space-between;align-items:center;height:34px;padding:0 14px;border-bottom:2px solid var(--ink);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--bone)}
+.h i{font-style:normal;color:var(--mute);font-weight:500}
+.t{padding:12px 14px;border-bottom:1px solid var(--ink)}
+.t.on{background:var(--ink);color:var(--bone)}
+.t div{display:flex;justify-content:space-between;color:var(--mute)}.t.on div{color:#a99f8c}
+.t p{font-weight:600;font-size:14px;margin:4px 0 6px;letter-spacing:-.01em}
+.s{font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.07em}
+.cl{color:var(--clay)}.ol{color:var(--olive)}.t.on .cl{color:#ef7a4e}
+.d{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:20px}
+.d div{padding:0 14px 0 54px;position:relative;white-space:pre}
+.d div:before{content:attr(data-n);position:absolute;left:0;width:40px;text-align:right;color:var(--mute)}
+.d .a{background:#d9dcae}.d .x{background:#f0c3ad;color:#5b1e08}
+.btn{display:inline-block;padding:7px 14px;border:2px solid var(--ink);font-weight:600;font-size:12px;background:var(--bone)}
+.btn.k{background:var(--ink);color:var(--bone)}
+table{width:100%;border-collapse:collapse}td{padding:8px 14px;border-bottom:1px solid var(--ink);vertical-align:middle}
+.pb{display:inline-block;width:80px;height:8px;border:1.5px solid var(--ink);vertical-align:middle;margin-right:8px;position:relative}.pb u{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+</style></head><body>
+<div class="bar"><b>Furrow</b><span>ledgerline / <em>payments-api</em></span><span>Canvas</span><span>Threads</span><span>Review</span><span>Budgets</span>
+<div class="r"><span>Sat 6 Dec 2026 · 10:42</span><span>Spend today <em>$184.20 / $400</em></span><span>Marit Oyelaran</span></div></div>
+
+<div class="p" style="left:24px;top:72px;width:290px;height:540px"><div class="h">Threads <i>5 active</i></div>
+<div class="t on"><div class="mono"><span>T-418 · Sedge</span><span>$12.40</span></div><p>Retry idempotency keys on refund webhooks</p><span class="s cl">● Awaiting approval</span></div>
+<div class="t"><div class="mono"><span>T-421 · Basalt</span><span>$31.08</span></div><p>Migrate invoice PDFs to streaming renderer</p><span class="s">● Running 64%</span></div>
+<div class="t"><div class="mono"><span>T-415 · Yarrow</span><span>$4.77</span></div><p>Fix flaky ledger_reconcile_spec</p><span class="s">● Running 22%</span></div>
+<div class="t"><div class="mono"><span>T-409 · Madder</span><span>$8.15</span></div><p>Upgrade pg driver 8.11 → 8.13</p><span class="s cl">● Blocked: needs approval</span></div>
+<div class="t"><div class="mono"><span>T-402 · Loam</span><span>$22.60</span></div><p>Remove deprecated /v1/charges</p><span class="s ol">● Merged 09:12</span></div></div>
+
+<div class="p" style="left:338px;top:96px;width:670px;height:500px"><div class="h">Proposed change · T-418 <i>Sedge · 4 min ago</i></div>
+<div style="padding:14px;border-bottom:2px solid var(--ink)"><div style="font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05">Retry idempotency keys on refund webhooks</div><div class="mono" style="margin-top:8px;color:var(--mute)">src/refunds/webhook.ts &nbsp; <span class="ol">+42</span> <span class="cl">−11</span> &nbsp; 3 files · 14 tests passing</div></div>
+<div class="d" style="padding-top:8px">
+<div data-n="38">export async function handleRefund(evt: RefundEvent) {</div>
+<div class="x" data-n="39">  const key = evt.id;</div>
+<div class="x" data-n="40">  await ledger.apply(evt.refund, key);</div>
+<div class="a" data-n="39">  const key = deriveKey(evt.id, evt.attempt);</div>
+<div class="a" data-n="40">  const seen = await store.get(key);</div>
+<div class="a" data-n="41">  if (seen) return seen.result;</div>
+<div class="a" data-n="42">  const out = await retry(</div>
+<div class="a" data-n="43">    () => ledger.apply(evt.refund, key),</div>
+<div class="a" data-n="44">    { max: 5, backoff: "exp", jitter: 0.2 });</div>
+<div class="a" data-n="45">  await store.put(key, out, { ttl: "72h" });</div>
+<div data-n="46">  metrics.inc("refund.handled");</div>
+<div class="x" data-n="47">  return;</div>
+<div class="a" data-n="47">  return out;</div>
+<div data-n="48">}</div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px;border-top:2px solid var(--ink);background:var(--bone);display:flex;gap:10px;align-items:center"><span class="btn k">Approve &amp; open PR</span><span class="btn">Request changes</span><span class="mono" style="margin-left:auto;color:var(--mute)">Review time est. 3 min</span></div></div>
+
+<div class="p" style="left:980px;top:72px;width:436px;height:262px;background:var(--clay);color:var(--card);z-index:5"><div class="h" style="background:var(--ink);color:var(--bone)">Approvals waiting <i style="color:#ef7a4e">2</i></div>
+<div style="padding:14px 16px;border-bottom:2px solid var(--ink)"><div class="mono">T-418 · SEDGE · MERGE</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin:4px 0 12px">Open PR #2291 to main</div><span class="btn k">Approve</span> <span class="btn" style="background:var(--card);color:var(--ink)">Reject</span></div>
+<div style="padding:14px 16px"><div class="mono">T-409 · MADDER · SHELL</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin:4px 0 12px">Run npm install pg@8.13.1</div><span class="btn k">Approve</span> <span class="btn" style="background:var(--card);color:var(--ink)">Reject</span></div></div>
+
+<div class="p" style="left:1010px;top:360px;width:406px;height:252px;z-index:4"><div class="h">Spend <i>7 days</i></div>
+<div style="padding:12px 14px 0;display:flex;align-items:baseline;gap:10px"><span style="font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1">$184.20</span><span class="mono" style="color:var(--mute)">of $400 daily cap · 46%</span></div>
+<svg viewBox="0 0 378 96" width="378" style="margin:10px 14px 0;display:block"><path d="M0 95H378" stroke="#17140f" stroke-width="2"/><g fill="#17140f"><rect x="6" y="46" width="38" height="49"/><rect x="60" y="30" width="38" height="65"/><rect x="114" y="52" width="38" height="43"/><rect x="168" y="20" width="38" height="75"/><rect x="222" y="38" width="38" height="59"/><rect x="276" y="68" width="38" height="27"/></g><rect x="330" y="8" width="38" height="87" fill="#c2491f"/></svg>
+<div class="mono" style="display:flex;justify-content:space-between;padding:6px 20px;color:var(--mute)"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span style="color:var(--clay)">S</span></div></div>
+
+<div class="p" style="left:24px;top:640px;width:700px;height:236px"><div class="h">Task status <i>9 tasks · 2 queued</i></div>
+<table><tr><td class="mono">T-421</td><td><b>Streaming invoice renderer</b></td><td>Basalt</td><td><span class="pb"><u style="width:64%"></u></span><span class="mono">64%</span></td></tr>
+<tr><td class="mono">T-415</td><td><b>Fix ledger_reconcile_spec</b></td><td>Yarrow</td><td><span class="pb"><u style="width:22%"></u></span><span class="mono">22%</span></td></tr>
+<tr><td class="mono">T-418</td><td><b>Idempotent refund webhooks</b></td><td>Sedge</td><td class="cl s">In review</td></tr>
+<tr><td class="mono">T-409</td><td><b>Upgrade pg driver</b></td><td>Madder</td><td class="cl s">Blocked</td></tr>
+<tr><td class="mono">T-402</td><td><b>Remove /v1/charges</b></td><td>Loam</td><td class="ol s">Merged</td></tr></table></div>
+
+<div class="p" style="left:700px;top:628px;width:716px;height:248px;background:var(--ink);color:var(--bone);z-index:6"><div class="h" style="background:var(--ink);border-color:var(--bone);color:var(--bone)">Sedge · T-418 <i>live</i></div>
+<div class="mono" style="padding:12px 16px;line-height:22px;color:#a99f8c">
+<div>10:31 &nbsp;Read src/refunds/webhook.ts, store/idempotency.ts</div>
+<div>10:34 &nbsp;Found duplicate ledger writes when Stripe retries after 502</div>
+<div>10:37 &nbsp;Edited webhook.ts <span style="color:#d9dcae">+42</span> <span style="color:#ef7a4e">−11</span></div>
+<div>10:39 &nbsp;Ran <span style="color:var(--bone)">pnpm test refunds</span> — 14 passed, 0 failed</div>
+<div>10:41 &nbsp;<span style="color:var(--bone)">Duplicate refunds now return the stored result instead of re-applying. Keys expire after 72h.</span></div>
+<div style="color:#ef7a4e">10:42 &nbsp;Waiting on you: open PR #2291 ▍</div></div></div>
+</body>
+<!-- traits: brutalist, bold, precise, structural, technical, raw, serious, dense -->
+</html>

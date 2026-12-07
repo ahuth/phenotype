@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Verrel — Performance</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0911;--paper:#fff;--bg:#efe9f1;--mag:#b3167a;--mag-soft:#f7e3f0;--mute:#7b7283;--line:#ece6ee;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);font:12px/1.4 var(--sans);color:var(--ink);display:flex;padding:12px;gap:12px}
+svg{display:block}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{width:204px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 12px;display:flex;flex-direction:column;box-shadow:0 2px 4px #0d09112e,0 18px 40px -12px #0d091155}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font:500 18px var(--serif);letter-spacing:.01em}
+.brand b{width:28px;height:28px;border-radius:9px;background:var(--mag);display:grid;place-items:center;font-weight:500;font-style:italic}
+.grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8d8397;padding:14px 10px 6px}
+nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;color:#cfc7d6;font-weight:500}
+nav a.on{background:#fff;color:var(--ink)}
+nav a.on .i{color:var(--mag)}
+nav a em{margin-left:auto;font-style:normal;font-size:10px;color:#9a90a3}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:#1b1421}
+.me i{width:30px;height:30px;border-radius:50%;background:var(--mag);display:grid;place-items:center;font:italic 500 13px var(--serif)}
+.me small{display:block;color:#9a90a3;font-size:10.5px}
+main{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+header{display:flex;align-items:flex-end;justify-content:space-between;padding:6px 4px 2px}
+.crumb{color:var(--mute);font-size:11px;margin-bottom:2px}
+h1{font:400 28px/1.1 var(--serif);letter-spacing:-.01em}
+h1 i{color:var(--mag)}
+.tools{display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:16px;background:var(--paper);font-weight:500;box-shadow:0 1px 2px #0d09110f,0 6px 14px -6px #0d091122}
+.pill.dk{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card,.panel{background:var(--paper);border-radius:20px;box-shadow:0 1px 2px #0d09110d,0 4px 8px -2px #0d09110d,0 18px 36px -14px #3b0d2c40}
+.card{padding:14px 16px 12px}
+.ch{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:500}
+.ch .i{width:26px;height:26px;padding:5px;border-radius:9px;background:var(--bg);color:var(--ink)}
+.ch span:last-child{margin-left:auto;font-size:10.5px}
+.val{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.val b{font:400 28px/1 var(--serif);letter-spacing:-.01em}
+.d{display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-weight:600;font-size:11px;color:var(--mag);background:var(--mag-soft);border-radius:8px;padding:2px 7px}
+.d.k{color:var(--ink);background:var(--bg)}
+.d .i{width:11px;height:11px;stroke-width:2}
+.sub{color:var(--mute);margin-left:6px;font-size:11px}
+.panel{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;justify-content:space-between;align-items:flex-start}
+h2{font:400 20px/1.2 var(--serif)}
+.ph p{color:var(--mute);margin-top:2px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px}
+.seg span{padding:5px 12px;border-radius:9px;font-weight:500;color:var(--mute)}
+.seg .on{background:var(--ink);color:#fff}
+.lg{display:flex;gap:16px;margin:12px 0 2px;color:var(--mute);font-weight:500}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg s{width:16px;height:0;border-top:2px solid var(--mag)}
+.lg s.p{border-top:2px dashed var(--ink)}
+.chart{flex:1;min-height:0}
+.foot{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding-top:12px;gap:16px}
+.foot small{display:block;color:var(--mute);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.foot b{font:400 17px var(--serif)}
+text{font:500 10.5px var(--sans);fill:var(--mute)}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand"><b>V</b>Maison Verrel</div>
+<nav>
+<div class="grp" style="padding-top:4px">Workspace</div>
+<a class="on"><svg class="i" viewBox="0 0 16 16"><rect x="2" y="2" width="5inch" height="0"/><rect x="2" y="2" width="5" height="5" rx="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.5"/></svg>Performance</a>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M3 5h10l-.8 8.5H3.8zM5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Orders<em>212</em></a>
+<a><svg class="i" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c.4-2.5 2.2-4 4.5-4s4.100 1.500 4.500 4M11 3.500a2.500 2.500 0 010 4.500M13.500 12.500c-.2-1.500-1-2.500-2-3"/></svg>Customers</a>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M13 7a5 5 0 00-9-2.500M3 2.500v2.500h2.500M3 9a5 5 0 009 2.500M13 13.500V11h-2.500"/></svg>Subscriptions</a>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M6 2h4M7 2v4l-3.500 6.500A1 1 0 004.400 14h7.200a1 1 0 00.900-1.500L9 6V2M5.200 10h5.600"/></svg>Fragrances</a>
+<div class="grp">Insight</div>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M2 13.500h12M4 11V8M8 11V3.500M12 11V6"/></svg>Reports</a>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M2 8l3-3 3 3 5-5M10 3h3v3"/></svg>Forecasts</a>
+<a><svg class="i" viewBox="0 0 16 16"><path d="M8 2l1.800 3.800 4.200.6-3 3 .7 4.100L8 11.500 4.300 13.500 5 9.400l-3-3 4.200-.6z"/></svg>Campaigns</a>
+<div class="grp">Settings</div>
+<a><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.200"/><path d="M8 1.500v2M8 12.500v2M1.500 8h2M12.500 8h2M3.400 3.400l1.400 1.400M11.200 11.200l1.400 1.400M3.400 12.600l1.400-1.400M11.200 4.800l1.400-1.400"/></svg>Preferences</a>
+</nav>
+<div class="me"><i>O</i><div><b style="font-weight:500">Odalys Brandt</b><small>Head of Growth</small></div></div>
+</aside>
+
+<main>
+<header>
+<div><div class="crumb">Maison Verrel &nbsp;/&nbsp; Performance</div><h1>Autumn at a glance, <i>November 2026</i></h1></div>
+<div class="tools">
+<div class="pill"><svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500L14 14"/></svg>Search&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⌘K</div>
+<div class="pill"><svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2.500"/><path d="M2 7h12M5.500 1.500v3M10.500 1.500v3"/></svg>Nov 1 – Nov 30, 2026</div>
+<div class="pill dk"><svg class="i" viewBox="0 0 16 16"><path d="M8 2v8M4.500 6.500L8 10l3.500-3.500M3 13.500h10"/></svg>Export</div>
+</div>
+</header>
+
+<section class="cards">
+<div class="card"><div class="ch"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M10 5.800C9.500 5.200 8.800 5 8 5c-1 0-1.800.5-1.800 1.300S7 7.500 8 7.700s1.800.5 1.800 1.400S9 10.500 8 10.500c-.9 0-1.600-.3-2.100-.9M8 4v1M8 10.500v1.500"/></svg><span>Revenue</span><span>vs. Oct</span></div>
+<div class="val"><b>$482,310</b><svg width="92" height="30" viewBox="0 0 92 30" fill="none" stroke="#b3167a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24l12-3 12 2 12-6 12 3 12-7 12-3 14-6"/></svg></div>
+<span class="d"><svg class="i" viewBox="0 0 16 16"><path d="M3 11l5-6 5 6"/></svg>8.4%</span><span class="sub">+$37,440</span></div>
+
+<div class="card"><div class="ch"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="5.500" r="2.800"/><path d="M2.500 14c.5-3 2.700-4.500 5.500-4.500s5 1.500 5.500 4.500"/></svg><span>Active users</span><span>vs. Oct</span></div>
+<div class="val"><b>31,904</b><svg width="92" height="30" viewBox="0 0 92 30" fill="none" stroke="#b3167a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l12-2 12 1 12-4 12 2 12-5 12 0 14-5"/></svg></div>
+<span class="d"><svg class="i" viewBox="0 0 16 16"><path d="M3 11l5-6 5 6"/></svg>3.1%</span><span class="sub">+960 members</span></div>
+
+<div class="card"><div class="ch"><svg class="i" viewBox="0 0 16 16"><path d="M2 3h12l-4.500 5.500V13l-3-1.500V8.500z"/></svg><span>Conversion</span><span>vs. Oct</span></div>
+<div class="val"><b>3.62%</b><svg width="92" height="30" viewBox="0 0 92 30" fill="none" stroke="#b3167a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l12-4 12 3 12-9 12 5 12-2 12-4 14-3"/></svg></div>
+<span class="d"><svg class="i" viewBox="0 0 16 16"><path d="M3 11l5-6 5 6"/></svg>0.4 pt</span><span class="sub">from 3.22%</span></div>
+
+<div class="card"><div class="ch"><svg class="i" viewBox="0 0 16 16"><path d="M6 2.500H3.500a1 1 0 00-1 1v9a1 1 0 001 1H6M10 5l3 3-3 3M13 8H6"/></svg><span>Churn</span><span>vs. Oct</span></div>
+<div class="val"><b>2.08%</b><svg width="92" height="30" viewBox="0 0 92 30" fill="none" stroke="#0d0911" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l12 3 12-1 12 7 12-2 12 6 12 2 14 4"/></svg></div>
+<span class="d k"><svg class="i" viewBox="0 0 16 16"><path d="M3 5l5 6 5-6"/></svg>0.3 pt</span><span class="sub">improving · 664 lapsed</span></div>
+</section>
+
+<section class="panel">
+<div class="ph"><div><h2>Monthly recurring revenue</h2><p>Dec 2025 – Nov 2026 · Subscriptions across all 14 fragrance lines</p></div>
+<div class="seg"><span class="on">Revenue</span><span>Users</span><span>Conversion</span><span>Churn</span></div></div>
+<div class="lg"><span><s></s>2026</span><span><s class="p"></s>Prior 12 months</span></div>
+<svg class="chart" viewBox="0 0 1140 290" preserveAspectRatio="none" width="100%">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3167a" stop-opacity=".22"/><stop offset="1" stop-color="#b3167a" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#ece6ee"><path d="M50 20H1120M50 80H1120M50 140H1120M50 200H1120M50 260H1120"/></g>
+<g text-anchor="end"><text x="36" y="24">$500k</text><text x="36" y="84">$425k</text><text x="36" y="144">$350k</text><text x="36" y="204">$275k</text><text x="36" y="264">$200k</text></g>
+<path d="M50 210.400L145 204L240 195.200L335 192L430 182.400L525 175.200L620 170.400L715 165.600L810 159.200L905 152.800L1000 147.200L1095 140" fill="none" stroke="#0d0911" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M50 165.600L145 155.200L240 156.800L335 138.400L430 125.600L525 131.200L620 108.800L715 98.400L810 86.400L905 75.200L1000 58.400L1095 34.400V260H50Z" fill="url(#g)"/>
+<path d="M50 165.600L145 155.200L240 156.800L335 138.400L430 125.600L525 131.200L620 108.800L715 98.400L810 86.400L905 75.200L1000 58.400L1095 34.400" fill="none" stroke="#b3167a" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#fff" stroke="#b3167a" stroke-width="2"><circle cx="50" cy="165.600" r="3.500"/><circle cx="335" cy="138.400" r="3.500"/><circle cx="620" cy="108.800" r="3.500"/><circle cx="905" cy="75.200" r="3.500"/></g>
+<circle cx="1095" cy="34.400" r="6" fill="#b3167a" stroke="#fff" stroke-width="3"/>
+<path d="M1095 40V260" stroke="#b3167a" stroke-dasharray="2 3"/>
+<rect x="962" y="6" width="112" height="38" rx="11" fill="#0d0911"/>
+<text x="974" y="22" style="fill:#b9aec3;font-size:10px">Nov 2026</text><text x="974" y="36" style="fill:#fff;font-size:12px">$482,310 · +37%</text>
+<g text-anchor="middle"><text x="50" y="282">Dec</text><text x="145" y="282">Jan</text><text x="240" y="282">Feb</text><text x="335" y="282">Mar</text><text x="430" y="282">Apr</text><text x="525" y="282">May</text><text x="620" y="282">Jun</text><text x="715" y="282">Jul</text><text x="810" y="282">Aug</text><text x="905" y="282">Sep</text><text x="1000" y="282">Oct</text><text x="1095" y="282">Nov</text></g>
+</svg>
+<div class="foot">
+<div><small>12-month growth</small><b>+51.6%</b></div>
+<div><small>Best month</small><b>Nov · $482k</b></div>
+<div><small>Avg. order value</small><b>$64.20</b></div>
+<div><small>Top line</small><b>Nuit Cendrée</b></div>
+<div><small>Projected Dec</small><b>$507k</b></div>
+</div>
+</section>
+</main>
+<!-- traits: elegant, luxurious, dense, crafted, precise, editorial, serious, soft -->
+</body>
+</html>

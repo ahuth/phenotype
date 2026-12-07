@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#pump-array-7 · Tidegauge</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04101a;--b1:#0a1d29;--b2:#0d2533;--line:#16394a;--ink:#e6f7fb;--dim:#7fa3b2;--cy:#5fe3f0;--tl:#2fd1b5;--bl:#6aa6ff;--sh:#020a10;--f:'Figtree',sans-serif;--m:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:radial-gradient(900px 500px at 15% 0,#0b3a4a 0,transparent 70%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 40px),var(--bg);font-family:var(--f);color:var(--ink);display:grid;place-items:center}
+.panel{position:relative;width:1240px;height:860px;display:flex;flex-direction:column;border:3px solid var(--line);border-radius:28px;overflow:hidden;background:var(--b1);box-shadow:10px 10px 0 var(--sh)}
+.panel:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{height:124px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0f4a5a,#0a2a3a 60%,#08202c);border-bottom:3px solid var(--line)}
+h1{font-size:46px;font-weight:900;letter-spacing:-.02em;line-height:1}
+h1 span{color:var(--cy)}
+.sub{font:500 12px var(--m);color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
+.stats{display:flex;gap:44px}
+.stat b{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.stat b small{font-size:18px;font-weight:500;color:var(--dim);margin-left:3px}
+.stat i{font:500 11px var(--m);font-style:normal;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;display:block;margin-top:8px}
+.day{height:36px;display:flex;align-items:center;padding:0 40px;background:var(--bg);font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--cy);border-bottom:2px solid var(--line)}
+.day:after{content:"";flex:1;height:2px;margin-left:20px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.msgs{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:grid;grid-template-columns:62px 180px 1fr auto;align-items:center;column-gap:8px;padding:0 40px;border-bottom:2px solid #0a1a24;background:var(--b1)}
+.row:nth-child(even){background:var(--b2)}
+.row.tall{align-items:start;padding-top:12px;flex:none}
+.t{font:400 12px var(--m);color:var(--dim)}
+.who{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
+.av{width:34px;height:34px;border-radius:12px;border:2px solid var(--sh);display:grid;place-items:center;font-size:12px;font-weight:900;color:#04101a;box-shadow:2px 2px 0 var(--sh)}
+.tx{font-size:16px;line-height:1.4;color:#cfe8ef;font-weight:400;padding-top:0}
+.tall .tx{padding-top:7px}.tall .who,.tall .t,.tall .rx{margin-top:0}
+.tall .t{padding-top:10px}
+.rx{display:flex;gap:8px}
+.chip{display:flex;gap:7px;align-items:center;padding:4px 12px;border:2px solid var(--line);border-radius:999px;background:#07161f;font:500 12px var(--m);color:var(--cy);box-shadow:2px 2px 0 var(--sh)}
+.chip b{color:var(--ink)}
+.file{margin-top:12px;display:flex;align-items:center;gap:16px;width:470px;padding:12px 16px;border:3px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#10394a,#0b2431);box-shadow:5px 5px 0 var(--sh)}
+.ico{width:40px;height:46px;border-radius:8px 14px 8px 8px;background:var(--tl);border:2px solid var(--sh);display:grid;place-items:end center;font:500 10px var(--m);color:#04101a;padding-bottom:4px;font-weight:500}
+.file strong{display:block;font-size:15px;font-weight:800}
+.file span{font:400 12px var(--m);color:var(--dim)}
+.thr{margin-top:10px;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--bl)}
+.thr .av{width:22px;height:22px;border-radius:8px;font-size:9px;margin-right:-16px;box-shadow:none}
+.thr em{font-style:normal;margin-left:18px}.thr s{text-decoration:none;color:var(--dim);font-weight:400;font-family:var(--m);font-size:12px}
+.comp{height:112px;padding:0 40px;display:flex;align-items:center;gap:16px;background:linear-gradient(#08171f,#04101a);border-top:3px solid var(--line)}
+.in{flex:1;height:58px;border:3px solid var(--line);border-radius:20px;background:#030c13;box-shadow:inset 0 4px 0 #010609;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:var(--dim);font-size:16px}
+.in span{font:400 12px var(--m);letter-spacing:.08em}
+.send{height:58px;padding:0 30px;border:3px solid var(--sh);border-radius:20px;background:var(--cy);color:#04101a;font:900 16px var(--f);display:flex;align-items:center;box-shadow:5px 5px 0 var(--sh)}
+</style>
+</head>
+<body>
+<div class="panel">
+<header>
+<div><h1><span>#</span>pump-array-7</h1><div class="sub">Tidegauge · Brackwater Plant 3 · 4 members online</div></div>
+<div class="stats">
+<div class="stat"><b>94.2<small>%</small></b><i>Train B rejection</i></div>
+<div class="stat"><b>1.8<small>bar</small></b><i>Differential</i></div>
+<div class="stat"><b>412<small>m³/h</small></b><i>Permeate flow</i></div>
+</div>
+</header>
+<div class="day">Friday · 5 Dec 2026</div>
+<div class="msgs">
+<div class="row"><span class="t">08:12</span><span class="who"><span class="av" style="background:var(--tl)">MO</span>Mara Okonkwo</span><span class="tx">Array 7 flush finished overnight. Differential pressure settled at 1.8 bar.</span><span class="rx"><span class="chip">Ack <b>4</b></span></span></div>
+<div class="row"><span class="t">08:15</span><span class="who"><span class="av" style="background:var(--cy)">TV</span>Teodor Vance</span><span class="tx">Train B rejection is 94.2%, still in spec but down 0.6 since Tuesday.</span><span></span></div>
+<div class="row"><span class="t">08:19</span><span class="who"><span class="av" style="background:var(--bl)">IH</span>Ines Halvorsen</span><span class="tx">That matches the fouling curve. I'd schedule a CIP before the 14th.</span><span class="rx"><span class="chip">Agreed <b>3</b></span></span></div>
+<div class="row"><span class="t">08:21</span><span class="who"><span class="av" style="background:var(--tl)">MO</span>Mara Okonkwo</span><span class="tx">Booking the 11th, 22:00 window. Ravi, can you confirm acid stock?</span><span></span></div>
+<div class="row tall"><span class="t">08:26</span><span class="who"><span class="av" style="background:#b9c8ff">RS</span>Ravi Subramanian</span>
+<div><div class="tx">Six drums on hand, need four. Pulled the CIP checklist into the thread.</div>
+<div class="file"><div class="ico">PDF</div><div><strong>cip-checklist-r4.pdf</strong><span>2.1 MB · 14 steps · edited 08:25</span></div></div></div><span class="rx"><span class="chip">Thanks <b>2</b></span></span></div>
+<div class="row tall"><span class="t">08:34</span><span class="who"><span class="av" style="background:var(--bl)">IH</span>Ines Halvorsen</span>
+<div><div class="tx">Vendor wants 30 days of conductivity logs. Pulling them now.</div>
+<div class="thr"><span class="av" style="background:var(--tl)">MO</span><span class="av" style="background:var(--cy)">TV</span><span class="av" style="background:#b9c8ff">RS</span><em>5 replies</em><s>last reply 08:52</s></div></div><span></span></div>
+<div class="row"><span class="t">08:41</span><span class="who"><span class="av" style="background:var(--cy)">TV</span>Teodor Vance</span><span class="tx">Proposed 22:00 start, about 3h 40m run. Anyone object?</span><span class="rx"><span class="chip">Go <b>2</b></span></span></div>
+<div class="row"><span class="t">08:47</span><span class="who"><span class="av" style="background:var(--tl)">MO</span>Mara Okonkwo</span><span class="tx">No objections. Locking it in.</span><span class="rx"><span class="chip">Ack <b>3</b></span></span></div>
+</div>
+<div class="comp"><div class="in">Message #pump-array-7<span>⌘ K · ATTACH · @MENTION</span></div><div class="send">Send</div></div>
+</div>
+<!-- traits: bold, technical, tactile, dense, crafted, cool, precise, serious -->
+</body>
+</html>

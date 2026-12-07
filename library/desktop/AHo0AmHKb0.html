@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parcelwren — Revenue board</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f2f1ed;--g1:#e4e3de;--g2:#cfcec9;--g3:#a9a8a3;--g4:#6f6e6a;--wh:#fff;--tint:#d9e2d0;--d:'Bricolage Grotesque',sans-serif;--m:'Space Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#dcdbd6 radial-gradient(#b5b4af 1.2px,transparent 1.4px) 0 0/22px 22px;font-family:var(--d);color:var(--ink);position:relative}
+.abs{position:absolute}
+.card{position:absolute;width:306px;height:196px;border:1.5px solid var(--ink);border-radius:30px;padding:16px 20px;z-index:3}
+.c1{left:56px;top:34px;background:var(--ink);color:var(--wh)}
+.c2{left:388px;top:62px;background:var(--wh)}
+.c3{left:720px;top:30px;background:var(--g2)}
+.c4{left:1052px;top:56px;background:var(--g3)}
+.hd{display:flex;justify-content:space-between;align-items:center;font:700 10px var(--m);letter-spacing:.08em;text-transform:uppercase}
+.pill{border:1.3px solid currentColor;border-radius:99px;padding:2px 8px;font:400 10px var(--m);letter-spacing:.04em;white-space:nowrap}
+.pill.f{background:var(--ink);color:var(--wh);border-color:var(--ink)}
+.v{font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1;margin:14px 0 8px}
+.v small{font:400 12px var(--m);letter-spacing:0;opacity:.7;margin-left:4px}
+.dl{display:flex;gap:6px;align-items:center}
+.ft{position:absolute;left:20px;right:20px;bottom:14px;display:flex;justify-content:space-between;font:400 9.5px var(--m);opacity:.75}
+.cv{position:absolute;right:18px;top:62px}
+.panel{position:absolute;left:104px;top:236px;width:1232px;height:620px;background:var(--paper);border:1.5px solid var(--ink);border-radius:36px;z-index:2;overflow:hidden}
+.bar{height:44px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;padding:0 22px 0 24px;gap:8px;background:var(--g1);padding-top:0}
+.bar i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);display:block}
+.bar b{font:700 11px var(--m);letter-spacing:.06em;text-transform:uppercase;margin-left:12px;margin-right:auto}
+.tabs{display:flex;gap:6px}
+.tabs .pill{font-size:10px}
+.main{position:absolute;left:28px;top:112px;width:880px}
+.h2{font-weight:700;font-size:22px;letter-spacing:-.01em}
+.sub{font:400 10.5px var(--m);color:var(--g4);margin-top:3px}
+.side{position:absolute;left:940px;top:64px;width:268px;font-size:13px}
+.side h3{font:700 10px var(--m);letter-spacing:.08em;text-transform:uppercase;margin:0 0 9px}
+.row{display:grid;grid-template-columns:70px 1fr 54px;gap:8px;align-items:center;margin-bottom:9px;font:500 12px var(--d)}
+.row em{font:400 10px var(--m);font-style:normal;text-align:right}
+.tr{height:14px;border-radius:9px;background:var(--g1);border:1.2px solid var(--ink);overflow:hidden}
+.tr s{display:block;height:100%;background:var(--ink)}
+.blob{position:absolute;border-radius:60% 40% 55% 45%/50% 60% 40% 50%}
+.stk{position:absolute;z-index:4;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font:700 10px var(--m);letter-spacing:.05em;background:var(--tint)}
+svg text{font-family:var(--m);font-size:10px;fill:var(--g4)}
+</style>
+</head>
+<body>
+
+<div class="card c1">
+  <div class="hd"><span>Revenue · MRR</span><span class="pill">Nov 26</span></div>
+  <div class="v">$538.2k</div>
+  <div class="dl"><span class="pill" style="background:var(--tint);color:var(--ink);border-color:var(--tint)">▲ 3.3%</span><span style="font:400 10px var(--m);opacity:.7">+$17.2k vs Oct</span></div>
+  <svg class="cv" width="130" height="50" viewBox="0 0 130 50" style="top:12px;right:16px;display:none"></svg>
+  <svg class="abs" style="left:20px;top:112px" width="266" height="48" viewBox="0 0 266 48"><path d="M0 40C22 38 30 34 48 35S78 28 96 24 120 26 140 18 170 20 190 12 230 14 266 4V48H0Z" fill="#333"/><path d="M0 40C22 38 30 34 48 35S78 28 96 24 120 26 140 18 170 20 190 12 230 14 266 4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="266" cy="4" r="4" fill="#d9e2d0"/></svg>
+  <div class="ft"><span>ARR $6.46M</span><span>12-mo trend</span></div>
+</div>
+
+<div class="card c2">
+  <div class="hd"><span>Active users</span><span class="pill">Dispatchers</span></div>
+  <div class="v">18,704</div>
+  <div class="dl"><span class="pill f">▲ 4.1%</span><span style="font:400 10px var(--m);color:var(--g4)">+735 vs Oct</span></div>
+  <svg class="abs" style="left:20px;top:112px" width="266" height="46" viewBox="0 0 266 46"><g fill="#111"><rect x="0" y="30" width="14" height="16" rx="7"/><rect x="23" y="27" width="14" height="19" rx="7"/><rect x="46" y="28" width="14" height="18" rx="7"/><rect x="69" y="24" width="14" height="22" rx="7"/><rect x="92" y="22" width="14" height="24" rx="7"/><rect x="115" y="19" width="14" height="27" rx="7"/><rect x="138" y="17" width="14" height="29" rx="7"/><rect x="161" y="13" width="14" height="33" rx="7"/><rect x="184" y="10" width="14" height="36" rx="7"/><rect x="207" y="13" width="14" height="33" rx="7"/><rect x="230" y="6" width="14" height="40" rx="7"/></g><rect x="252" y="2" width="14" height="44" rx="7" fill="#a9a8a3" stroke="#111" stroke-width="1.5"/></svg>
+  <div class="ft"><span>DAU/MAU 61%</span><span>12-mo trend</span></div>
+</div>
+
+<div class="card c3">
+  <div class="hd"><span>Conversion</span><span class="pill">Trial → paid</span></div>
+  <div class="v">6.8%</div>
+  <div class="dl"><span class="pill f">▲ 0.4 pt</span><span style="font:400 10px var(--m);color:var(--g4)">vs 6.4% Oct</span></div>
+  <svg class="abs" style="left:176px;top:50px" width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="40" fill="none" stroke="#fff" stroke-width="14"/><circle cx="55" cy="55" r="40" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round" stroke-dasharray="171 251" transform="rotate(-90 55 55)"/><text x="55" y="53" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#111">68%</text><text x="55" y="66" text-anchor="middle" style="font-size:8px">of 10% goal</text></svg>
+  <svg class="abs" style="left:20px;top:122px" width="120" height="30" viewBox="0 0 120 30"><path d="M0 24L12 22 24 25 36 19 48 20 60 14 72 16 84 10 96 11 108 6 120 4" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div class="ft"><span>2,914 trials</span><span>198 paid</span></div>
+</div>
+
+<div class="card c4">
+  <div class="hd"><span>Churn</span><span class="pill">Logo, monthly</span></div>
+  <div class="v">1.9%</div>
+  <div class="dl"><span class="pill f">▼ 0.3 pt</span><span style="font:400 10px var(--m);color:#222">vs 2.2% Oct · better</span></div>
+  <svg class="abs" style="left:20px;top:110px" width="266" height="50" viewBox="0 0 266 50"><g fill="#111"><rect x="0" y="12" width="16" height="38" rx="8"/><rect x="22" y="14" width="16" height="36" rx="8"/><rect x="44" y="10" width="16" height="40" rx="8"/><rect x="66" y="16" width="16" height="34" rx="8"/><rect x="88" y="18" width="16" height="32" rx="8"/><rect x="110" y="20" width="16" height="30" rx="8"/><rect x="132" y="22" width="16" height="28" rx="8"/><rect x="154" y="24" width="16" height="26" rx="8"/><rect x="176" y="16" width="16" height="34" rx="8"/><rect x="198" y="26" width="16" height="24" rx="8"/><rect x="220" y="28" width="16" height="22" rx="8"/><rect x="242" y="32" width="16" height="18" rx="8" fill="#fff" stroke="#111" stroke-width="1.5"/></g></svg>
+  <div class="ft"><span>356 logos lost YTD</span><span>12-mo trend</span></div>
+</div>
+
+<div class="panel">
+  <div class="bar"><i></i><i></i><i></i><b>Parcelwren / Revenue board</b>
+    <div class="tabs"><span class="pill f">MRR</span><span class="pill">Users</span><span class="pill">Conv.</span><span class="pill">Churn</span><span class="pill" style="margin-left:10px">Dec 25 – Nov 26</span></div>
+  </div>
+  <div class="blob" style="right:-60px;bottom:-80px;width:300px;height:240px;background:var(--g1)"></div>
+  <div class="abs" style="left:28px;top:64px"><div class="h2">Monthly recurring revenue, 12 months</div><div class="sub">$k · solid = 2026 cycle · dashed = prior year · n = 1,204 depots</div></div>
+  <div class="main">
+    <svg width="880" height="390" viewBox="-30 -14 880 390">
+      <g stroke="#cfcec9" stroke-width="1" stroke-dasharray="2 5"><path d="M30 20H840M30 90H840M30 160H840M30 230H840M30 300H840"/></g>
+      <g text-anchor="end"><text x="22" y="24">$560k</text><text x="22" y="94">$515k</text><text x="22" y="164">$470k</text><text x="22" y="234">$425k</text><text x="22" y="304">$380k</text></g>
+      <g text-anchor="middle"><text x="30" y="330">DEC</text><text x="102" y="330">JAN</text><text x="174" y="330">FEB</text><text x="245" y="330">MAR</text><text x="317" y="330">APR</text><text x="389" y="330">MAY</text><text x="461" y="330">JUN</text><text x="533" y="330">JUL</text><text x="604" y="330">AUG</text><text x="676" y="330">SEP</text><text x="748" y="330">OCT</text><text x="820" y="330">NOV</text></g>
+      <path d="M30 290L102 284 174 280 245 272 317 266 389 262 461 252 533 246 604 238 676 228 748 224 820 214" fill="none" stroke="#6f6e6a" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M30 250L102 236 174 218 245 224 317 194 389 172 461 158 533 130 604 109 676 116 748 81 820 54V300H30Z" fill="#e4e3de"/>
+      <path d="M30 250L102 236 174 218 245 224 317 194 389 172 461 158 533 130 604 109 676 116 748 81 820 54" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#111" stroke-width="2"><circle cx="30" cy="250" r="5"/><circle cx="102" cy="236" r="5"/><circle cx="174" cy="218" r="5"/><circle cx="245" cy="224" r="5"/><circle cx="317" cy="194" r="5"/><circle cx="461" cy="158" r="5"/><circle cx="533" cy="130" r="5"/><circle cx="604" cy="109" r="5"/><circle cx="748" cy="81" r="5"/></g>
+      <g stroke="#111" stroke-width="1.3"><path d="M389 172V282"/><path d="M676 116V282"/></g>
+      <circle cx="389" cy="172" r="7" fill="#111"/><circle cx="676" cy="116" r="7" fill="#111"/>
+      <rect x="339" y="282" width="150" height="24" rx="12" fill="#111"/><text x="414" y="298" text-anchor="middle" style="fill:#fff">Route Optimizer GA</text>
+      <rect x="600" y="282" width="150" height="24" rx="12" fill="#fff" stroke="#111" stroke-width="1.3"/><text x="675" y="298" text-anchor="middle" style="fill:#111">Carrier API outage</text>
+      <circle cx="820" cy="54" r="10" fill="#d9e2d0" stroke="#111" stroke-width="2"/><circle cx="820" cy="54" r="4" fill="#111"/>
+      <rect x="690" y="-12" width="126" height="40" rx="20" fill="#111"/><text x="753" y="4" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:12px">$538.2k</text><text x="753" y="18" text-anchor="middle" style="fill:#a9a8a3;font-size:9px">NOV · +30.6% YoY</text>
+    </svg>
+    <div style="display:flex;gap:8px;margin-top:6px;position:relative;left:0"><span class="pill f">● 2026</span><span class="pill">- - 2025</span><span class="pill">◐ events</span><span class="pill" style="margin-left:auto">Net new MRR +$125.8k</span></div>
+  </div>
+  <div class="side">
+    <h3>MRR by plan · Nov</h3>
+    <div class="row"><span>Fleet</span><div class="tr"><s style="width:58%"></s></div><em>$312k</em></div>
+    <div class="row"><span>Depot</span><div class="tr"><s style="width:27%"></s></div><em>$145k</em></div>
+    <div class="row"><span>Solo</span><div class="tr"><s style="width:15%"></s></div><em>$81k</em></div>
+    <h3 style="margin-top:22px">Movement · 12 mo</h3>
+    <div class="row"><span>New</span><div class="tr"><s style="width:82%"></s></div><em>+$171k</em></div>
+    <div class="row"><span>Expansion</span><div class="tr"><s style="width:46%;background:var(--g4)"></s></div><em>+$64k</em></div>
+    <div class="row"><span>Contraction</span><div class="tr"><s style="width:14%;background:var(--g3)"></s></div><em>−$19k</em></div>
+    <div class="row"><span>Churned</span><div class="tr"><s style="width:30%;background:var(--g3)"></s></div><em>−$41k</em></div>
+    <h3 style="margin-top:22px">Top accounts</h3>
+    <div style="font:400 11px var(--m);line-height:2;border-top:1.5px solid #111">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px dotted #6f6e6a"><span>Halvorsen Freight</span><span>$18.4k</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px dotted #6f6e6a"><span>Mireille &amp; Okafor Co.</span><span>$14.9k</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px dotted #6f6e6a"><span>Tallgrass Parcel</span><span>$12.2k</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Brightwater Depot</span><span>$9.7k</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="stk" style="left:44px;top:836px">● SYNCED 06 DEC 2026 09:41 UTC</div>
+<div class="stk" style="left:1186px;top:858px;background:var(--wh)">EXPORT .CSV ↓</div>
+
+</body>
+<!-- traits: crafted, dense, retro, precise, bold, technical, playful, cool -->
+</html>

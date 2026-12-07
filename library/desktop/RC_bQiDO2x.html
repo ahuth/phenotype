@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tidepool</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07101a;--p1:#0c1824;--p2:#112233;--ln:#1d3347;--tx:#cfe6f2;--mu:#6f8fa5;--cy:#5ee1e6;--bl:#6aa8ff;--tl:#35d0a5;--am:#ffcf6b;--rd:#ff7b8a;--f:'Outfit',sans-serif;--m:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--tx);font:400 12.5px/1.4 var(--f);display:grid;grid-template-columns:60px 272px 1fr 328px;gap:8px;padding:8px;position:relative}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rail{background:var(--p1);border-radius:30px;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px;border:1px solid var(--ln)}
+.rail i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--mu)}
+.rail i.on{background:var(--cy);color:#04222a;border-radius:14px 14px 14px 4px}
+.logo{width:40px;height:40px;border-radius:50% 50% 50% 12px;background:var(--cy);color:#04222a;display:grid;place-items:center;font-weight:600;font-size:18px;margin-bottom:6px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.win{background:var(--p1);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.tb{height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:500;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--tx);border-bottom:1px solid var(--ln);background:repeating-linear-gradient(0deg,transparent 0 2px,#17314a 2px 3px) 0 0/100% 100%;flex:none}
+.tb b{width:11px;height:11px;border:1.5px solid var(--cy);border-radius:50%;flex:none}
+.tb span{background:var(--p1);padding:0 9px;border-radius:20px}
+.tb em{margin-left:auto;font-style:normal;background:var(--p1);padding:0 8px;border-radius:20px;color:var(--mu);text-transform:none;letter-spacing:0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 9px;border-radius:20px;background:var(--p2);font-size:11px;color:var(--tx);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--tl)}
+.search{margin:10px;height:30px;border-radius:20px;background:var(--p2);display:flex;align-items:center;padding:0 12px;color:var(--mu);gap:8px}
+.th{margin:0 8px 3px;padding:8px 11px;border-radius:16px;display:grid;gap:3px}
+.th.on{background:var(--p2);outline:1px solid var(--cy)}
+.th h4{font-weight:500;font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
+.th p{color:var(--mu);font-size:11px;display:flex;gap:6px;align-items:center}
+.sec{padding:10px 16px 4px;color:var(--mu);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.av{width:24px;height:24px;border-radius:50% 50% 50% 6px;display:grid;place-items:center;font-weight:600;font-size:11px;color:#04222a;flex:none}
+.msg{display:flex;gap:10px;padding:9px 14px}
+.msg .n{font-weight:500}.msg .n small{color:var(--mu);font-weight:400;margin-left:6px}
+.msg p{color:#a9c6d6;margin-top:1px}
+code,.mono{font-family:var(--m);font-size:11px}
+code{background:var(--p2);padding:1px 6px;border-radius:10px;color:var(--cy)}
+.tool{margin:3px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.diff{font-family:var(--m);font-size:11.5px;line-height:1.62;overflow:hidden;flex:1;background:#08121c}
+.diff div{display:grid;grid-template-columns:34px 34px 18px 1fr;padding-right:14px;white-space:pre}
+.diff .a{background:#0f3030;color:#a5f2d6}.diff .d{background:#35151f;color:#ffb3bd}.diff .h{background:var(--p2);color:var(--mu);display:block;padding:0 12px}
+.diff span{color:#4a6a80;text-align:right;padding-right:8px}
+.btn{height:26px;padding:0 13px;border-radius:20px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);font:500 11.5px var(--f);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--cy);color:#04222a;border-color:var(--cy)}
+.ap{margin:0 10px 8px;padding:10px;border-radius:16px;background:var(--p2);display:grid;gap:7px;border:1px dashed #2b4a63}
+.ap h5{font-weight:500;font-size:12.5px}.ap p{color:var(--mu);font-size:11px}
+.row{display:flex;gap:6px;align-items:center}
+.tk{display:flex;align-items:center;gap:9px;padding:6px 14px;border-top:1px solid #12263a}
+.tk .t{flex:1}.tk small{color:var(--mu);font-family:var(--m);font-size:10.5px}
+.bar{height:8px;border-radius:8px;background:var(--p2);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:35%;background:repeating-linear-gradient(90deg,var(--cy) 0 3px,var(--bl) 3px 6px)}
+</style></head><body>
+<nav class="rail"><div class="logo">t</div>
+<i class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 13c1 2 7 2 8 0M9 9v1M15 9v1"/></svg></i>
+<i><svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v6c0 4-12 2-12 8"/></svg></i>
+<i><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></i>
+<i style="margin-top:auto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></i></nav>
+
+<aside class="win"><div class="tb"><b></b><span>Threads</span><em>harbor-api</em></div>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>Search 14 threads</div>
+<div class="sec">Needs you · 3</div>
+<div class="th on"><h4>Integer cents for invoice rounding <span class="pill" style="background:#3a2f12;color:var(--am)">review</span></h4><p><span class="av" style="background:var(--cy);width:16px;height:16px;font-size:9px">W</span>Wren · 4 files · +87 −31 · 2m</p></div>
+<div class="th"><h4>Retry budget for webhook fan-out <span class="pill" style="background:#3a2f12;color:var(--am)">approve</span></h4><p><span class="av" style="background:var(--am);width:16px;height:16px;font-size:9px">M</span>Marlo · wants to run migration</p></div>
+<div class="th"><h4>Drop deprecated /v1/ledger <span class="pill" style="background:#3a1a24;color:var(--rd)">blocked</span></h4><p><span class="av" style="background:var(--rd);width:16px;height:16px;font-size:9px">O</span>Odo · 2 tests failing</p></div>
+<div class="sec">Running · 4</div>
+<div class="th"><h4>Typed errors in billing client</h4><p><span class="dot"></span>Pip · step 6 of 9 · $1.42</p></div>
+<div class="th"><h4>Flaky test: reconcile_nightly</h4><p><span class="dot"></span>Wren · bisecting · $0.88</p></div>
+<div class="th"><h4>Upgrade pg driver to 8.13</h4><p><span class="dot"></span>Juno · installing · $0.31</p></div>
+<div class="th"><h4>Seed data for sandbox tenants</h4><p><span class="dot"></span>Pip · writing · $0.57</p></div>
+<div class="sec">Done today · 7</div>
+<div class="th"><h4>Rename Ledger → Journal</h4><p>merged · #2291 · 9:12</p></div>
+<div class="th"><h4>Cache currency table</h4><p>merged · #2288 · 8:40</p></div>
+<div class="th"><h4>Fix timezone in dunning emails</h4><p>merged · #2286 · 8:03</p></div>
+</aside>
+
+<main class="col">
+<section class="win" style="flex:none"><div class="tb"><b></b><span>Integer cents for invoice rounding</span><em>thread #T-318 · started 10:41</em></div>
+<div class="msg"><span class="av" style="background:var(--bl)">Y</span><div><div class="n">You<small>10:41</small></div><p>Stop storing invoice totals as floats. Move to integer cents, keep the public API shape the same.</p></div></div>
+<div class="msg"><span class="av" style="background:var(--cy)">W</span><div><div class="n">Wren<small>10:42 · claude-sonnet · 14 steps</small></div><p>Found 11 float call sites. Four need changes, the rest only format for display. I left <code>format_money()</code> alone and added a shim at the API boundary. Tests: 212 pass, 0 fail.</p>
+<div class="tool"><span class="pill"><span class="dot"></span>read 19 files</span><span class="pill"><span class="dot"></span>ran pytest · 41s</span><span class="pill" style="background:#3a2f12;color:var(--am)">waiting on your review</span></div></div></div></section>
+
+<section class="win" style="flex:1"><div class="tb"><b></b><span>Proposed change</span><em>4 files · +87 −31</em></div>
+<div class="row" style="padding:7px 12px;border-bottom:1px solid var(--ln)"><span class="pill" style="background:var(--cy);color:#04222a">billing/invoice.py</span><span class="pill">billing/rounding.py</span><span class="pill">api/serializers.py</span><span class="pill">tests/test_invoice.py</span></div>
+<div class="diff">
+<div class="h">@@ billing/invoice.py · line 48 @@ class Invoice</div>
+<div><span>46</span><span>46</span> </div>
+<div><span>47</span><span>47</span>  </div>
+<div class="d"><span>48</span><span></span>−    total = round(sum(l.qty * l.price for l in self.lines), 2)</div>
+<div class="d"><span>49</span><span></span>−    self.total = float(total)</div>
+<div class="a"><span></span><span>48</span>+    cents = sum(l.qty * l.unit_cents for l in self.lines)</div>
+<div class="a"><span></span><span>49</span>+    self.total_cents = apply_tax(cents, self.tax_bps)</div>
+<div><span>50</span><span>50</span>  </div>
+<div class="h">@@ billing/rounding.py · line 12 @@</div>
+<div class="d"><span>12</span><span></span>−def apply_tax(amount, rate):</div>
+<div class="d"><span>13</span><span></span>−    return round(amount * (1 + rate), 2)</div>
+<div class="a"><span></span><span>12</span>+def apply_tax(cents: int, bps: int) -> int:</div>
+<div class="a"><span></span><span>13</span>+    # banker's rounding, half to even, so 0.5¢ never drifts</div>
+<div class="a"><span></span><span>14</span>+    return (cents * (10_000 + bps) + 5_000) // 10_000</div>
+<div class="h">@@ api/serializers.py · line 31 @@</div>
+<div class="a"><span></span><span>31</span>+    amount = cents / 100  # shim: public API still returns decimals</div>
+</div>
+<div class="row" style="padding:8px 12px;border-top:1px solid var(--ln)"><button class="btn p">Approve &amp; open PR</button><button class="btn">Request changes</button><button class="btn">Ask Wren why</button><span class="mono" style="margin-left:auto;color:var(--mu)">risk: low · covered by 38 tests</span></div></section>
+</main>
+
+<aside class="col">
+<section class="win"><div class="tb"><b></b><span>Approvals</span><em>3 waiting</em></div><div style="height:10px"></div>
+<div class="ap"><h5>Marlo wants to run a migration</h5><p>ALTER TABLE webhook_deliveries ADD retry_after · staging-2</p><div class="row"><button class="btn p">Allow once</button><button class="btn">Deny</button></div></div>
+<div class="ap"><h5>Odo wants to delete 3 files</h5><p>api/v1/ledger/* · 412 lines removed</p><div class="row"><button class="btn p">Allow</button><button class="btn">Deny</button></div></div>
+<div class="ap" style="margin-bottom:10px"><h5>Juno wants network access</h5><p>registry.npmjs.org · for 1 install</p><div class="row"><button class="btn p">Allow</button><button class="btn">Deny</button></div></div></section>
+
+<section class="win"><div class="tb"><b></b><span>Spend today</span><em>Sun, Dec 6</em></div>
+<div style="padding:10px 14px"><div class="row" style="align-items:baseline"><span style="font-size:26px;font-weight:300">$42.18</span><span style="color:var(--mu)">of $120.00 cap</span></div>
+<div class="bar"><i></i></div>
+<svg viewBox="0 0 280 54" style="width:100%;height:54px;stroke:var(--cy)"><path d="M0 46C20 44 30 40 50 41S80 30 100 32 130 20 150 24 190 14 210 18 250 8 280 6" /><path d="M0 46C20 44 30 40 50 41S80 30 100 32 130 20 150 24 190 14 210 18 250 8 280 6V54H0z" stroke="none" fill="#5ee1e6" opacity=".12"/></svg>
+<div class="row" style="color:var(--mu);font-size:11px;justify-content:space-between"><span>Wren $14.60</span><span>Marlo $11.20</span><span>Pip $9.85</span><span>Odo $6.53</span></div></div></section>
+
+<section class="win" style="flex:1"><div class="tb"><b></b><span>Queue</span><em>5 queued</em></div>
+<div class="tk"><span class="dot" style="background:var(--bl)"></span><span class="t">Add idempotency keys to refunds</span><small>Pip · next</small></div>
+<div class="tk"><span class="dot" style="background:var(--bl)"></span><span class="t">Audit log pagination</span><small>Juno · ~6m</small></div>
+<div class="tk"><span class="dot" style="background:var(--bl)"></span><span class="t">Docs: webhook signing</span><small>Wren · ~9m</small></div>
+<div class="tk"><span class="dot" style="background:var(--mu)"></span><span class="t">Trim unused Stripe fixtures</span><small>unassigned</small></div>
+<div class="tk"><span class="dot" style="background:var(--mu)"></span><span class="t">Pin base image digest</span><small>unassigned</small></div></section>
+</aside>
+<!-- traits: dense, playful, technical, crafted, cool, precise, futuristic, soft -->
+</body></html>

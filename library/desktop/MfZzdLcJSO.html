@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>parley — #firmware-rc3</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#d6d5d0;--tile:#f4f3ef;--ink:#111;--mute:#77766f;--line:#d9d8d2;--ac:#ff4a1c;--r:4px;--g:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--ground);color:var(--ink);font:400 12.5px/1.5 'JetBrains Mono',monospace;padding:var(--g);display:grid;grid-template-columns:240px 1fr 364px;gap:var(--g)}
+.col{display:flex;flex-direction:column;gap:var(--g);min-height:0}
+.t{background:var(--tile);border-radius:var(--r);padding:16px;min-height:0;overflow:hidden}
+.dark{background:var(--ink);color:var(--tile)}
+.ac{background:var(--ac);color:var(--ink)}
+.fill{flex:1}
+.lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:10px}
+.dark .lbl{color:#8d8c86}.ac .lbl{color:var(--ink)}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:baseline}
+.brand small{font-size:10.5px;font-weight:400;letter-spacing:.05em;color:#8d8c86}
+.li{display:flex;justify-content:space-between;padding:4px 8px;margin:0 -8px;border-radius:2px;color:#444}
+.li.on{background:var(--ink);color:var(--tile);font-weight:700}
+.li b{background:var(--ac);color:var(--ink);padding:0 6px;border-radius:2px;font-weight:700}
+.li i{font-style:normal;color:var(--mute)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);margin-right:8px}
+.dot.o{background:var(--ink)}
+h1{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.06em}
+h1 span{color:var(--ac)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;height:118px}
+.hd p{color:var(--mute);margin-top:8px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:.9;text-align:right}
+.big small{display:block;font-size:10.5px;font-weight:400;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-top:6px}
+.msg{display:grid;grid-template-columns:52px 1fr;padding:11px 0;border-bottom:1px solid var(--line)}
+.msg:last-child{border:0}
+.ts{color:var(--mute);font-size:11px;padding-top:2px}
+.who{font-weight:800;font-size:13px;margin-right:8px}
+.msg p{max-width:640px}
+mark{background:var(--ac);color:var(--ink);padding:0 3px;border-radius:2px;font-weight:700}
+code{background:#e6e5df;padding:0 4px;border-radius:2px}
+.rx{display:flex;gap:6px;margin-top:7px;font-size:11px}
+.rx span{border:1px solid #bbb9b1;border-radius:2px;padding:0 7px}
+.rx .me{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+.rx .rp{border:0;padding:0;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.comp{display:flex;align-items:center;gap:12px;padding:0 16px;height:58px;flex:none}
+.comp em{font-style:normal;color:var(--ac);font-weight:800}
+.cur{width:8px;height:16px;background:var(--ink);animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.comp span:last-child{margin-left:auto;color:var(--mute);font-size:11px}
+.num{font-size:112px;font-weight:800;letter-spacing:-.09em;line-height:.8;margin:8px 0 12px}
+.mn{padding:9px 0;border-bottom:1px solid var(--line)}
+.mn:last-child{border:0}
+.mn div{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}
+.mn div b{color:var(--ink)}
+.mn p{margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);flex:none}
+.st{font-size:38px;font-weight:800;letter-spacing:-.06em;line-height:1}
+.th{padding:8px 0 8px 12px;border-left:2px solid var(--ink);margin:0 0 8px}
+.th div{color:#8d8c86;font-size:11px}
+</style></head><body>
+<div class="col">
+ <div class="t dark brand">parley<small>kiln-labs</small></div>
+ <div class="t">
+  <div class="lbl"><span>Channels</span><span>06</span></div>
+  <div class="li"><span># general</span></div>
+  <div class="li on"><span># firmware-rc3</span><span>•</span></div>
+  <div class="li"><span># hardware-bringup</span><b>4</b></div>
+  <div class="li"><span># field-reports</span><b>2</b></div>
+  <div class="li"><span># supply-chain</span><i>·</i></div>
+  <div class="li"><span># lunch-roulette</span></div>
+ </div>
+ <div class="t fill">
+  <div class="lbl"><span>Direct</span><span>04/09 on</span></div>
+  <div class="li"><span><i class="dot o"></i>tamsin.reyes</span><b>1</b></div>
+  <div class="li"><span><i class="dot o"></i>dov.lindqvist</span></div>
+  <div class="li"><span><i class="dot"></i>mireille.sato</span><i>2h</i></div>
+  <div class="li"><span><i class="dot"></i>kofi.bramwell</span><i>1d</i></div>
+  <div class="li"><span><i class="dot o"></i>ines.okafor</span></div>
+ </div>
+ <div class="t dark" style="flex:none"><div class="lbl"><span>You</span><span>● online</span></div><b style="font-size:15px">noor.achterberg</b><br><span style="color:#8d8c86">status: reviewing rc3</span></div>
+</div>
+
+<div class="col">
+ <div class="t hd" style="flex:none">
+  <div><h1><span>#</span>firmware-rc3</h1><p>Release candidate 3 · 14 members · pinned: freeze Fri 18:00 UTC</p></div>
+  <div class="big">212<small>msgs this week</small></div>
+ </div>
+ <div class="t fill">
+  <div class="msg"><span class="ts">09:12</span><div><span class="who">ines.okafor</span><p>rc3 build <code>v3.8.0-rc3+a41f9c2</code> is green on all four boards. Flash size is down 6.2 KB after the allocator cleanup.</p><div class="rx"><span class="me">+1 ×5</span><span>ship ×2</span></div></div></div>
+  <div class="msg"><span class="ts">09:31</span><div><span class="who">tamsin.reyes</span><p>Nice. One catch: the brownout reset still fires at 3.05 V on the rev-C boards. <mark>@noor.achterberg</mark> can you confirm the threshold in the bootloader?</p><div class="rx"><span>eyes ×3</span></div></div></div>
+  <div class="msg"><span class="ts">09:44</span><div><span class="who">noor.achterberg</span><p>On it. Config says 2.90 V, so something upstream is overriding it. Checking the fuse map now.</p><div class="rx"><span class="me">+1 ×2</span></div></div></div>
+  <div class="msg"><span class="ts">10:02</span><div><span class="who">dov.lindqvist</span><p>Found it. Rev-C ships with the old fuse profile. Patch is in <code>PR #1187</code>, needs one more review before the freeze.</p><div class="rx"><span>fire ×4</span><span>thanks ×3</span><span class="rp">3 replies →</span></div></div></div>
+  <div class="msg"><span class="ts">10:18</span><div><span class="who">mireille.sato</span><p>Field units in Rotterdam are on rc2 and stable at 41 days uptime. Not blocking, just a data point.</p></div></div>
+ </div>
+ <div class="t comp"><em>&gt;</em><span>reply to #firmware-rc3</span><span class="cur"></span><span>⏎ send · ⇧⏎ newline</span></div>
+</div>
+
+<div class="col">
+ <div class="t ac" style="flex:none;height:196px"><div class="lbl"><span>Mentions</span><span>since 08:00</span></div><div class="num">07</div><b>3 need a reply</b></div>
+ <div class="t">
+  <div class="lbl"><span>Catch up</span><span>newest</span></div>
+  <div class="mn"><div><b>tamsin.reyes</b><span>09:31</span></div><p>#firmware-rc3 — confirm the bootloader threshold?</p></div>
+  <div class="mn"><div><b>kofi.bramwell</b><span>08:55</span></div><p>#supply-chain — PO 4471 ETA moved to Dec 14.</p></div>
+  <div class="mn"><div><b>ines.okafor</b><span>08:20</span></div><p>#hardware-bringup — can you sign off on the rev-C test plan?</p></div>
+ </div>
+ <div class="t dark fill">
+  <div class="lbl"><span>Thread · PR #1187</span><span>3</span></div>
+  <div class="th"><div>tamsin.reyes 10:06</div>Approved. Tested on two rev-C boards, no resets.</div>
+  <div class="th"><div>ines.okafor 10:09</div>Merging after CI. Freeze stays Friday.</div>
+  <div class="th" style="margin:0"><div>dov.lindqvist 10:11</div>Tagging rc3.1 once it lands.</div>
+ </div>
+ <div class="two">
+  <div class="t"><div class="lbl"><span>Open</span></div><div class="st">12</div></div>
+  <div class="t"><div class="lbl"><span>Freeze</span></div><div class="st">T−2d</div></div>
+ </div>
+</div>
+</body>
+<!-- traits: technical, bold, precise, austere, raw, nostalgic, dense -->
+</html>

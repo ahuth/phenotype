@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tilth — prod-eu-west</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100c;--win:#1c1712;--fg:#eadfc8;--dim:#8c7e68;--ok:#a9b665;--warn:#dba43f;--bad:#e2704a;--sel:#eadfc8;--f:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:var(--bg);display:flex;justify-content:center;align-items:center;font:12.5px/1.55 var(--f);color:var(--fg);overflow:hidden}
+.win{width:960px;height:828px;background:var(--win);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #2e261d}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 18px;color:var(--dim);font-size:11.5px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3025}
+.bar b{margin-left:auto;margin-right:auto;font-weight:500;transform:translateX(-26px)}
+.body{padding:6px 28px 0;flex:1;display:flex;flex-direction:column}
+pre{font:inherit;white-space:pre}
+.rule{display:flex;white-space:nowrap;overflow:hidden;color:var(--dim);margin-top:12px}
+.rule span{color:var(--fg);font-weight:700;padding-right:8px}
+.rule:after{content:"────────────────────────────────────────────────────────────────────────────────────────────";flex:1;overflow:hidden}
+.h{color:var(--dim)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.d{color:var(--dim)}.b{font-weight:700}
+.sel{background:var(--sel);color:var(--win);border-radius:6px;margin:0 -8px;padding:0 8px;font-weight:500}
+.sel .d,.sel .ok,.sel .warn,.sel .bad{color:var(--win)}
+.logs{flex:1}
+.foot{margin:0 -28px;padding:10px 28px;background:#241d16;color:var(--dim);display:flex;gap:18px;font-size:11.5px}
+.foot b{color:var(--fg);font-weight:500}
+.foot em{margin-left:auto;font-style:normal;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><b>tilth — prod-eu-west — 140×48</b></div>
+<div class="body">
+<pre><span class="b">tilth</span> <span class="d">v2.6.1</span>   cluster <span class="b">prod-eu-west</span>   <span class="d">·</span>   sun 06 dec 2026 14:02:37 utc   <span class="d">·</span>   <span class="ok">●</span> 7 healthy  <span class="warn">●</span> 1 degraded  <span class="bad">●</span> 1 failing</pre>
+
+<div class="rule"><span>services</span></div>
+<pre class="h">  SERVICE          VERSION    STATUS      PODS   CPU    P95      DEPLOYED</pre>
+<pre><span class="ok">●</span> api-gateway      v4.18.2    <span class="ok">healthy</span>     6/6    41%    112ms    2h ago
+<span class="ok">●</span> auth-session     v2.9.0     <span class="ok">healthy</span>     4/4    27%    38ms     1d ago
+<span class="ok">●</span> billing-ledger   v7.3.1     <span class="ok">healthy</span>     3/3    19%    94ms     3d ago
+<span class="bad">●</span> <span class="sel">checkout-web     v5.0.0-rc2 <span class="bad">failing</span>     1/4    88%    1.84s    14m ago      </span>
+<span class="warn">●</span> media-resizer   v1.14.7    <span class="warn">degraded</span>    5/6    73%    410ms    6h ago
+<span class="ok">●</span> notify-courier  v3.2.4     <span class="ok">healthy</span>     2/2    12%    57ms     2d ago
+<span class="ok">●</span> search-index    v6.1.0     <span class="ok">healthy</span>     8/8    52%    148ms    5d ago
+<span class="ok">●</span> tilth-cron      v0.22.3    <span class="ok">healthy</span>     1/1    4%     —        9d ago
+<span class="ok">●</span> webhooks-out    v2.0.8     <span class="ok">healthy</span>     3/3    22%    203ms    4d ago</pre>
+
+<div class="rule"><span>logs</span><span class="d" style="font-weight:400">checkout-web · follow</span></div>
+<pre class="logs"><span class="d">14:01:52</span> <span class="ok">INFO </span> checkout-web-7d9f-b2k  listening on :8080
+<span class="d">14:01:58</span> <span class="ok">INFO </span> checkout-web-7d9f-b2k  GET /cart/c_91ae 200 38ms
+<span class="d">14:02:03</span> <span class="warn">WARN </span> checkout-web-7d9f-m4x  pool wait 740ms (db=orders-ro)
+<span class="d">14:02:07</span> <span class="bad">ERROR</span> checkout-web-7d9f-m4x  POST /pay 502 upstream billing-ledger timeout
+<span class="d">14:02:11</span> <span class="bad">ERROR</span> checkout-web-7d9f-q8p  readiness probe failed: 3 consecutive
+<span class="d">14:02:12</span> <span class="warn">WARN </span> scheduler             evicting checkout-web-7d9f-q8p
+<span class="d">14:02:19</span> <span class="ok">INFO </span> checkout-web-7d9f-b2k  GET /cart/c_4410 200 41ms
+<span class="d">14:02:24</span> <span class="bad">ERROR</span> checkout-web-7d9f-m4x  OOMKilled limit=512Mi rss=531Mi
+<span class="d">14:02:29</span> <span class="warn">WARN </span> checkout-web            restart backoff 40s (attempt 5)
+<span class="d">14:02:33</span> <span class="ok">INFO </span> api-gateway            route /pay → checkout-web 1/4 up
+<span class="d">14:02:37</span> <span class="ok">INFO </span> checkout-web-7d9f-b2k  GET /health 200 2ms<span class="b">▌</span></pre>
+
+<div class="rule"><span>recent deploys</span></div>
+<pre class="h">  ID        SERVICE          VERSION     SHIPPED BY        WHEN      RESULT     TIME</pre>
+<pre>  d-4821    checkout-web     v5.0.0-rc2  ilse.varga        14m ago   <span class="bad">failing</span>    —
+  d-4820    media-resizer    v1.14.7     dmitri.okafor     6h ago    <span class="warn">partial</span>    3m 12s
+  d-4819    api-gateway      v4.18.2     noor.haldane      2h ago    <span class="ok">shipped</span>    1m 48s
+  d-4818    search-index     v6.1.0      rue.castellan     5d ago    <span class="ok">shipped</span>    4m 05s
+  d-4817    billing-ledger   v7.3.1      ilse.varga        3d ago    <span class="ok">shipped</span>    2m 31s
+  d-4816    webhooks-out     v2.0.8      tobin.maraval     4d ago    <span class="ok">shipped</span>    1m 22s</pre>
+<div style="flex:1"></div>
+<div class="foot"><span><b>↑↓</b> select</span><span><b>enter</b> open</span><span><b>l</b> logs</span><span><b>r</b> rollback</span><span><b>d</b> deploy</span><span><b>/</b> filter</span><span><b>q</b> quit</span><em>▲ rollback to v4.9.3 suggested</em></div>
+</div>
+</div>
+</body>
+<!-- traits: technical, dense, warm, precise, crafted, serious -->
+</html>

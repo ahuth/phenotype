@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — a calm place for your team's decisions</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#ececea;--mute:#8d8d8a;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.045);--sp:24px}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--fg);font:300 15px/1.6 Outfit,sans-serif;position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.o1{width:520px;height:520px;left:-120px;top:-180px;background:#3a3a3c;opacity:.5}
+.o2{width:480px;height:480px;right:-100px;bottom:-160px;background:#4a4a48;opacity:.4}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:880px;margin:0 auto;height:76px;font-size:14px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;letter-spacing:.01em}
+.logo i{width:14px;height:14px;border:1.5px solid var(--fg);position:relative}
+.logo i:after{content:"";position:absolute;inset:3px;background:var(--fg)}
+nav span{color:var(--mute);margin-left:32px}
+main{position:relative;z-index:2;width:880px;margin:0 auto;text-align:center}
+.eyebrow{margin-top:44px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h1{font-weight:300;font-size:46px;line-height:1.15;letter-spacing:-.015em;margin:18px 0 16px}
+.lede{color:var(--mute);font-size:17px;max-width:520px;margin:0 auto 30px}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center}
+.b{padding:13px 26px;background:var(--fg);color:var(--bg);font-weight:500;font-size:14px}
+.g{padding:12px 26px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp);margin-top:64px;text-align:left}
+.feat div{border-top:1px solid var(--line);padding-top:16px}
+h3{font-weight:400;font-size:16px;margin-bottom:4px}
+.feat p,.price small{color:var(--mute);font-size:14px;line-height:1.55}
+.quote{margin:52px auto 0;max-width:560px;font-size:18px;line-height:1.5}
+.quote small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.price{position:relative;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);text-align:left;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px)}
+.price div{padding:20px 24px}
+.price div+div{border-left:1px solid var(--line)}
+.price .mid{background:rgba(255,255,255,.07);transform:translateY(-10px);margin:-1px 0 -10px;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(30px)}
+.price b{display:block;font-weight:400;font-size:26px;margin:2px 0}
+.price b em{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
+.price span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<nav><div class="logo"><i></i>Parley</div><div><span>Features</span><span>Pricing</span><span>Sign in</span></div></nav>
+<main>
+<p class="eyebrow">For teams of 3 to 25</p>
+<h1>A calm place for your<br>team's decisions.</h1>
+<p class="lede">Parley keeps what you chose, and why, where everyone can find it. No more re-arguing March in June.</p>
+<div class="btns"><span class="b">Start free for 14 days</span><span class="g">Watch a 2-minute tour</span></div>
+<section class="feat">
+<div><h3>Decision log</h3><p>Write down what was decided, who agreed, and what would change your mind.</p></div>
+<div><h3>Quiet threads</h3><p>Discussion stays attached to the decision. Nothing pings after 6 pm.</p></div>
+<div><h3>Friday digest</h3><p>One gentle email summarising the week's 4 to 6 choices.</p></div>
+</section>
+<p class="quote">“We stopped re-arguing March in June. Parley paid for itself in a fortnight.”<small>Imani Okafor, Operations Lead, Fennel &amp; Pike · 11 people</small></p>
+<section class="price">
+<div><span>Hearth</span><b>$0</b><small>Up to 5 people, 50 decisions</small></div>
+<div class="mid"><span>Team</span><b>$8<em>per person / month</em></b><small>Unlimited decisions, Friday digest</small></div>
+<div><span>Studio</span><b>$14<em>per person / month</em></b><small>Private spaces, export, priority help</small></div>
+</section>
+</main>
+<!-- traits: quiet, airy, calm, minimal, soft, elegant, cool, crafted -->
+</body>
+</html>

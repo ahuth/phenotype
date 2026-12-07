@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drumline pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--paper:#e9e8e5;--card:#f4f3f0;--mid:#bdbcb8;--mute:#6d6c69;--acc:#ff4a1c;--sans:'Outfit',sans-serif;--mono:'IBM Plex Mono',monospace;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;display:grid;place-items:center;font-family:var(--sans);color:var(--ink);background:#cfceca var(--grain);background-image:var(--grain),radial-gradient(circle,#0002 1.2px,transparent 1.6px);background-size:160px,14px 14px}
+.win{width:1288px;height:772px;background:var(--paper);border:3px solid var(--ink);border-radius:30px;box-shadow:10px 10px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.win:before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.bar{height:58px;border-bottom:3px solid var(--ink);display:flex;align-items:center;padding:0 22px;gap:14px;background:var(--card)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.crumb{font:12px var(--mono);color:var(--mute);margin-left:6px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font:500 12px var(--mono);background:var(--paper)}
+.bar .pill:first-of-type{margin-left:auto}
+.main{flex:1;display:grid;grid-template-columns:288px 1fr;min-height:0}
+.side{border-right:3px solid var(--ink);padding:24px 22px;display:flex;flex-direction:column;gap:22px;background:var(--card)}
+h4{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.tog{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:99px;padding:3px;background:var(--mid);box-shadow:inset 2px 2px 0 #0003}
+.tog span{text-align:center;padding:8px 0;border-radius:99px;font-weight:500;font-size:14px;color:var(--mute)}
+.tog .on{background:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--acc)}
+.save{font:12px var(--mono);margin-top:9px;color:var(--mute)}.save b{color:var(--acc)}
+.row{display:flex;justify-content:space-between;font:13px var(--mono);margin-bottom:8px}.row b{font-weight:500}
+.track{height:16px;border:2px solid var(--ink);border-radius:99px;background:repeating-linear-gradient(90deg,transparent 0 11px,#0003 11px 12px),var(--paper);position:relative}
+.track i{position:absolute;left:-2px;top:-2px;bottom:-2px;border-radius:99px;background:var(--ink);border:2px solid var(--ink)}
+.track u{position:absolute;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--acc);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.fit{margin-top:auto;border:2px solid var(--ink);border-radius:22px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.fit p{font-size:14px;line-height:1.45;color:#333}.fit b{font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px}
+.plan{border:3px solid var(--ink);border-radius:28px;background:var(--card);padding:24px 22px 22px;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--ink);position:relative;overflow:hidden}
+.plan.rec{background:var(--ink);color:#f4f3f0;box-shadow:7px 7px 0 var(--acc);transform:translateY(-6px)}
+.plan.rec:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--acc) 1.6px,transparent 2.2px) 0 0/9px 9px;opacity:.55;-webkit-mask:radial-gradient(circle,#000,transparent 70%);mask:radial-gradient(circle,#000,transparent 70%)}
+.plan>*{position:relative}
+.nm{display:flex;align-items:center;justify-content:space-between;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tag{background:var(--acc);color:var(--ink);border:2px solid #f4f3f0;border-radius:99px;padding:2px 10px;letter-spacing:.04em}
+.desc{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.4;min-height:40px}.rec .desc{color:#aaa9a5}
+.price{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}
+.price strong{font-size:56px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.rec .price strong{text-shadow:3px 2px 0 var(--acc)}
+.price span,.bill{font:13px var(--mono);color:var(--mute)}.rec .price span,.rec .bill{color:#aaa9a5}
+.bill{min-height:20px}
+hr{border:0;border-top:2px dashed var(--mid);margin:18px 0}.rec hr{border-color:#555}
+ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:11px;font-size:15px}
+li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
+li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;border:2px solid currentColor;background:radial-gradient(circle,currentColor 38%,transparent 42%)}
+.rec li:before{color:var(--acc)}
+li em{font:normal 12px var(--mono);color:var(--mute);margin-left:auto;padding-top:2px}
+.btn{margin-top:auto;text-align:center;border:3px solid var(--ink);border-radius:99px;padding:13px;font-weight:600;font-size:15px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.rec .btn{background:var(--acc);border-color:#f4f3f0;box-shadow:4px 4px 0 #f4f3f0;color:var(--ink)}
+.foot{height:40px;border-top:3px solid var(--ink);display:flex;align-items:center;gap:22px;padding:0 22px;font:12px var(--mono);color:var(--mute);background:var(--card)}
+.foot span:last-child{margin-left:auto}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="11" cy="14" r="9" fill="#161616"/><circle cx="17" cy="14" r="9" fill="#ff4a1c" style="mix-blend-mode:multiply"/></svg>Drumline</div>
+    <span class="crumb">/ billing / plans</span>
+    <span class="pill">Workspace: Third Floor Press</span>
+    <span class="pill">Trial day 6 of 14</span>
+  </div>
+  <div class="main">
+    <aside class="side">
+      <div><h4>Billing cycle</h4>
+        <div class="tog"><span>Monthly</span><span class="on">Yearly</span></div>
+        <p class="save">Yearly saves <b>20%</b> · 2 months free</p></div>
+      <div><h4>Your studio</h4>
+        <div class="row"><span>Masters / month</span><b>640</b></div>
+        <div class="track"><i style="width:52%"></i><u style="left:calc(52% - 11px)"></u></div>
+        <div class="row" style="margin-top:20px"><span>Risograph machines</span><b>2</b></div>
+        <div class="track"><i style="width:28%"></i><u style="left:calc(28% - 11px)"></u></div>
+      </div>
+      <div><h4>Estimate</h4>
+        <div class="row"><span>Press · yearly</span><b>$360.00</b></div>
+        <div class="row"><span>Overage (0 masters)</span><b>$0.00</b></div></div>
+      <div class="fit"><p><b>Press fits.</b> Two machines and 640 masters sit at 52% of the included 1,250 monthly masters.</p></div>
+    </aside>
+    <section class="plans">
+      <article class="plan">
+        <div class="nm">Proof</div>
+        <p class="desc">For a single machine and a handful of zines.</p>
+        <div class="price"><strong>$0</strong><span>/ mo</span></div>
+        <div class="bill">Free forever</div>
+        <hr>
+        <ul><li>1 machine</li><li>3 active jobs<em>cap</em></li><li>Ink and master tracking</li><li>Printable job tickets</li><li>Community forum</li></ul>
+        <div class="btn">Start with Proof</div>
+      </article>
+      <article class="plan rec">
+        <div class="nm">Press <span class="tag">Recommended</span></div>
+        <p class="desc">For working studios running several colors a day.</p>
+        <div class="price"><strong>$30</strong><span>/ mo</span></div>
+        <div class="bill">$360 billed yearly · $38 monthly</div>
+        <hr>
+        <ul><li>Up to 4 machines</li><li>Unlimited jobs<em>1,250 masters</em></li><li>Layer registration sheets</li><li>Ink-level forecasts</li><li>Customer proof portal</li><li>Email support within 1 day</li></ul>
+        <div class="btn">Start 14-day trial</div>
+      </article>
+      <article class="plan">
+        <div class="nm">Run</div>
+        <p class="desc">For print shops with multiple sites and a back office.</p>
+        <div class="price"><strong>$90</strong><span>/ mo</span></div>
+        <div class="bill">$1,080 billed yearly · $112 monthly</div>
+        <hr>
+        <ul><li>Unlimited machines</li><li>Multi-site queues</li><li>Cost-per-print reports</li><li>API and webhooks</li><li>SAML single sign-on</li><li>Priority support, 2h reply</li></ul>
+        <div class="btn">Talk to sales</div>
+      </article>
+    </section>
+  </div>
+  <div class="foot"><span>● All prices in USD</span><span>Cancel anytime</span><span>Invoices: net 15</span><span>Rev. 2026-12-06</span></div>
+</div>
+<!-- traits: crafted, technical, precise, raw, bold, cool, geometric, dense -->
+</html>

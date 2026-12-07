@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Halloway Press Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1efe6;--ink:#17201a;--mute:#5d6a60;--g1:#0f4a33;--g2:#2f7a54;--g3:#a9d1b4;--g4:#dcebdd;--rust:#9a3b26;--rule:rgba(23,32,26,.28);--serif:'Newsreader',serif;--sans:'Hanken Grotesk',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);font:12px/1.35 var(--sans);color:var(--ink);position:relative}
+body:before{content:"";position:absolute;inset:0;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:9;mix-blend-mode:multiply}
+.plane{position:absolute}
+.p1{left:70px;top:150px;width:300px;height:220px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.p2{left:1010px;top:320px;width:380px;height:300px;background:repeating-linear-gradient(45deg,var(--g3) 0 2px,transparent 2px 7px),var(--g4)}
+.p3{left:560px;top:560px;width:260px;height:260px;background:linear-gradient(200deg,var(--g2),var(--g3))}
+.wrap{position:absolute;left:60px;top:36px;width:1320px;display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+header{grid-column:span 12;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:8px}
+.mono{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font:400 30px/1 var(--serif);letter-spacing:-.01em}h1 i{color:var(--g1)}
+.tile{background:rgba(250,249,243,.62);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--rule);box-shadow:4px 4px 0 rgba(15,74,51,.18);padding:12px 14px;position:relative}
+.card{grid-column:span 3;height:150px}
+.card h2{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.val{font:400 34px/1 var(--serif);margin:12px 0 4px;font-variant-numeric:lining-nums}
+.d{font:500 11px var(--mono);color:var(--g1)}.d.bad{color:var(--rust)}.d span{color:var(--mute);font-family:var(--sans);font-weight:400}
+.card svg{position:absolute;left:14px;bottom:10px;width:calc(100% - 28px);height:34px}
+.big{grid-column:span 8;height:540px;padding:14px 16px}
+.side{grid-column:span 4;height:540px}
+h3{font:400 20px/1.1 var(--serif)}h3 i{color:var(--g1)}
+.sub{color:var(--mute);margin:3px 0 8px;max-width:520px}
+.leg{display:flex;gap:14px;margin-bottom:4px}.leg b{display:inline-block;width:16px;height:0;border-top:2px solid var(--g1);vertical-align:middle;margin-right:5px}.leg b.o{border-top:1.5px dashed var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th{font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:right;padding:4px 0;border-bottom:1px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:5px 0;border-bottom:1px dotted var(--rule);font:400 11.5px var(--mono)}
+td:first-child{font-family:var(--sans);font-weight:500}
+tr.hi td{background:var(--g4);font-weight:500}
+.note{margin-top:12px;border-left:3px solid var(--g2);padding-left:10px;font:italic 400 13px/1.35 var(--serif)}
+</style></head><body>
+<div class="plane p1"></div><div class="plane p2"></div><div class="plane p3"></div>
+<div class="wrap">
+<header><div><div class="mono">Halloway Press · Subscriptions desk · Vol. 4, No. 12</div><h1>The Monthly <i>Ledger</i></h1></div><div class="mono" style="text-align:right">Period: Dec 2025 – Nov 2026<br>Closed 1 Dec 2026, 06:00 UTC</div></header>
+
+<section class="tile card"><h2>Revenue (MRR)<span>№ 01</span></h2><div class="val">$641,280</div><div class="d">▲ 7.2% <span>vs Oct · $598,140</span></div>
+<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 30L18 28 36 29 55 23 73 20 91 16 109 18 127 12 145 9 164 6 182 3 200 0V34H0Z" fill="#a9d1b4" opacity=".6"/><path d="M0 30L18 28 36 29 55 23 73 20 91 16 109 18 127 12 145 9 164 6 182 3 200 0" fill="none" stroke="#0f4a33" stroke-width="1.5"/></svg></section>
+
+<section class="tile card"><h2>Active users<span>№ 02</span></h2><div class="val">48,912</div><div class="d">▲ 3.1% <span>vs Oct · 47,440</span></div>
+<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 24L18 22 36 23 55 19 73 17 91 18 109 14 127 13 145 10 164 9 182 6 200 4V34H0Z" fill="#a9d1b4" opacity=".6"/><path d="M0 24L18 22 36 23 55 19 73 17 91 18 109 14 127 13 145 10 164 9 182 6 200 4" fill="none" stroke="#0f4a33" stroke-width="1.5"/></svg></section>
+
+<section class="tile card"><h2>Conversion<span>№ 03</span></h2><div class="val">4.38%</div><div class="d bad">▼ 0.21 pt <span>vs Oct · 4.59%</span></div>
+<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 14L18 12 36 10 55 8 73 6 91 9 109 7 127 10 145 13 164 12 182 17 200 20V34H0Z" fill="#a9d1b4" opacity=".6"/><path d="M0 14L18 12 36 10 55 8 73 6 91 9 109 7 127 10 145 13 164 12 182 17 200 20" fill="none" stroke="#9a3b26" stroke-width="1.5"/></svg></section>
+
+<section class="tile card"><h2>Churn<span>№ 04</span></h2><div class="val">1.9%</div><div class="d">▼ 0.4 pt <span>vs Oct · 2.3% (better)</span></div>
+<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 8L18 10 36 7 55 12 73 14 91 11 109 16 127 15 145 20 164 18 182 24 200 26V34H0Z" fill="#a9d1b4" opacity=".6"/><path d="M0 8L18 10 36 7 55 12 73 14 91 11 109 16 127 15 145 20 164 18 182 24 200 26" fill="none" stroke="#0f4a33" stroke-width="1.5"/></svg></section>
+
+<section class="tile big">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3>Monthly recurring revenue, <i>twelve months</i></h3><p class="sub">Growth held steady through the summer, then accelerated after the September launch of the Annual Reader tier.</p></div><div class="leg mono"><span><b></b>2026</span><span><b class="o"></b>2025</span></div></div>
+<svg viewBox="0 0 800 400" width="100%" height="400" style="font:400 10px 'IBM Plex Mono'">
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a54" stop-opacity=".5"/><stop offset="1" stop-color="#a9d1b4" stop-opacity=".05"/></linearGradient></defs>
+<g transform="translate(40,10)" fill="#5d6a60">
+<g stroke="rgba(23,32,26,.2)" stroke-dasharray="2 3"><path d="M0 0H780M0 80H780M0 160H780M0 240H780"/></g><path d="M0 320H780" stroke="#17201a"/>
+<text x="-6" y="3" text-anchor="end">$680k</text><text x="-6" y="83" text-anchor="end">$605k</text><text x="-6" y="163" text-anchor="end">$530k</text><text x="-6" y="243" text-anchor="end">$455k</text><text x="-6" y="323" text-anchor="end">$380k</text>
+<path d="M20 290L88 288 156 285 224 280 292 273 360 267 428 262 496 252 564 242 632 228 700 212 768 196" fill="none" stroke="#5d6a60" stroke-dasharray="4 3"/>
+<path d="M20 286L88 276 156 280 224 249 292 233 360 214 428 223 496 189 564 162 632 132 700 88 768 42V320H20Z" fill="url(#a)"/>
+<path d="M20 286L88 276 156 280 224 249 292 233 360 214 428 223 496 189 564 162 632 132 700 88 768 42" fill="none" stroke="#0f4a33" stroke-width="2"/>
+<g fill="#f1efe6" stroke="#0f4a33" stroke-width="1.5"><rect x="16" y="282" width="8" height="8"/><rect x="224" y="245" width="8" height="8"/><rect x="496" y="185" width="8" height="8"/><rect x="764" y="38" width="8" height="8"/></g>
+<g fill="#17201a"><text x="20" y="270" text-anchor="middle">412</text><text x="496" y="174" text-anchor="middle">503</text><text x="768" y="26" text-anchor="end" font-weight="500">641</text></g>
+<path d="M586 0V320" stroke="#9a3b26" stroke-dasharray="3 3"/><text x="580" y="12" text-anchor="end" fill="#9a3b26">Sep · Annual Reader tier</text>
+<g text-anchor="middle"><text x="20" y="338">Dec</text><text x="88" y="338">Jan</text><text x="156" y="338">Feb</text><text x="224" y="338">Mar</text><text x="292" y="338">Apr</text><text x="360" y="338">May</text><text x="428" y="338">Jun</text><text x="496" y="338">Jul</text><text x="564" y="338">Aug</text><text x="632" y="338">Sep</text><text x="700" y="338">Oct</text><text x="768" y="338">Nov</text></g></g></svg>
+<div class="mono" style="display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:6px;margin-top:6px"><span>Net new MRR: +$229k</span><span>CMGR 4.1%</span><span>Source: Stripe, reconciled</span></div>
+</section>
+
+<section class="tile side"><h3>Ledger <i>by month</i></h3><p class="sub">Revenue in thousands, change on prior month.</p>
+<table><tr><th>Month</th><th>MRR</th><th>Δ</th><th>Subs</th></tr>
+<tr><td>Dec</td><td>$412k</td><td>—</td><td>38,204</td></tr>
+<tr><td>Jan</td><td>$421k</td><td>+2.2%</td><td>38,990</td></tr>
+<tr><td>Feb</td><td>$418k</td><td>−0.7%</td><td>39,115</td></tr>
+<tr><td>Mar</td><td>$447k</td><td>+6.9%</td><td>40,602</td></tr>
+<tr><td>Apr</td><td>$462k</td><td>+3.4%</td><td>41,380</td></tr>
+<tr><td>May</td><td>$479k</td><td>+3.7%</td><td>42,447</td></tr>
+<tr><td>Jun</td><td>$471k</td><td>−1.7%</td><td>42,731</td></tr>
+<tr><td>Jul</td><td>$503k</td><td>+6.8%</td><td>44,016</td></tr>
+<tr><td>Aug</td><td>$528k</td><td>+5.0%</td><td>45,288</td></tr>
+<tr><td>Sep</td><td>$556k</td><td>+5.3%</td><td>46,150</td></tr>
+<tr><td>Oct</td><td>$598k</td><td>+7.6%</td><td>47,440</td></tr>
+<tr class="hi"><td>Nov</td><td>$641k</td><td>+7.2%</td><td>48,912</td></tr></table>
+<p class="note">“Annual Reader converts at 6.1%, but trial-to-paid slipped in November as the free-week promo ended.” — Marguerite Oyelaran, Growth</p></section>
+</div>
+<!-- traits: editorial, dense, crafted, precise, nostalgic, calm, soft, technical -->
+</html>

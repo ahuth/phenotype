@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tidepool — deploys</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--fg:#f2f2f0;--dim:#7a7a76;--rule:#2a2a28;--inv:#f2f2f0;--u:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:#1a1a1a;font:400 13px/1.7 "JetBrains Mono",monospace;color:var(--fg);overflow:hidden}
+.win{width:1440px;height:900px;background:var(--bg);display:grid;grid-template-rows:36px 1fr 36px}
+.bar{display:flex;align-items:center;gap:var(--u);padding:0 40px;border-bottom:1px solid var(--rule);color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar b{color:var(--fg);font-weight:500}.bar .r{margin-left:auto}
+.main{display:grid;grid-template-columns:560px 1fr;min-height:0}
+.l{padding:48px 40px 0 40px;border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.06em;margin:20px 0 20px -4px}
+.lede{color:var(--dim);max-width:420px;font-size:14px}
+.lede em{color:var(--fg);font-style:normal}
+.svc{margin-top:auto;padding-bottom:28px}
+.row{display:grid;grid-template-columns:1fr 100px 70px;align-items:center;padding:13px 0;border-top:1px solid var(--rule)}
+.row span:last-child{text-align:right;color:var(--dim)}
+.pill{display:inline-block;border:1px solid var(--fg);border-radius:99px;padding:0 12px;font-size:11px;line-height:20px;text-align:center;width:88px}
+.pill.on{background:var(--fg);color:var(--bg);font-weight:500}
+.pill.d{border-color:var(--dim);color:var(--dim);border-style:dashed}
+.r2{display:grid;grid-template-rows:1fr 300px;min-height:0}
+.log{padding:48px 40px 0 48px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+h2{font-weight:500;font-size:22px;letter-spacing:-.02em}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--fg)}
+.ln{display:grid;grid-template-columns:90px 60px 1fr;color:var(--dim);padding:2px 0}
+.ln b{font-weight:400;color:var(--fg)}.ln .w{color:var(--fg);background:none;text-decoration:underline;text-underline-offset:4px}
+.dep{border-top:1px solid var(--rule);padding:24px 40px 0 48px}
+.dr{display:grid;grid-template-columns:90px 190px 1fr 150px 90px;padding:9px 0;border-top:1px solid var(--rule);align-items:center}
+.dr:first-of-type{border-top:0}
+.dr>:nth-child(1),.dr>:nth-child(5){color:var(--dim)}.dr>:nth-child(5){text-align:right}
+.cur{display:inline-block;width:8px;height:14px;background:var(--fg);vertical-align:-2px}
+</style></head><body><div class="win">
+<div class="bar"><b>tidepool</b><span>~/fleet/harbor-prod</span><span class="r">sun 06 dec 2026 · 14:32 utc</span></div>
+<div class="main">
+<div class="l">
+<div class="kick">Cluster harbor-prod · 6 services</div>
+<h1>All<br>calm,<br>mostly.</h1>
+<p class="lede"><em>5 of 6</em> services healthy. <em>pelican-queue</em> is draining a backlog of 1,204 jobs and is being very dramatic about it.</p>
+<div class="svc">
+<div class="row"><span>gull-gateway</span><span class="pill on">healthy</span><span>v4.18.2</span></div>
+<div class="row"><span>pelican-queue</span><span class="pill">draining</span><span>v2.9.0</span></div>
+<div class="row"><span>kelp-auth</span><span class="pill on">healthy</span><span>v7.1.4</span></div>
+<div class="row"><span>otter-search</span><span class="pill on">healthy</span><span>v1.33.0</span></div>
+<div class="row"><span>barnacle-billing</span><span class="pill on">healthy</span><span>v3.6.7</span></div>
+<div class="row"><span>mussel-cron</span><span class="pill d">asleep</span><span>v0.9.1</span></div>
+</div></div>
+<div class="r2">
+<div class="log">
+<div class="hd"><h2>Live log</h2><span class="live"><i></i>streaming · 212 lines/min</span></div>
+<div class="ln"><span>14:31:42</span><b>info</b><span>gull-gateway  routed 8,412 req/min, p95 61ms</span></div>
+<div class="ln"><span>14:31:44</span><b>info</b><span>kelp-auth  rotated signing key kid=2026-12-a</span></div>
+<div class="ln"><span>14:31:47</span><span class="w">warn</span><span>pelican-queue  backlog 1,204 jobs, workers 6/12</span></div>
+<div class="ln"><span>14:31:49</span><b>info</b><span>pelican-queue  scaled workers 6 → 9</span></div>
+<div class="ln"><span>14:31:53</span><b>info</b><span>otter-search  reindex shard 14/32 complete</span></div>
+<div class="ln"><span>14:31:58</span><b>info</b><span>barnacle-billing  invoice batch #88123 settled</span></div>
+<div class="ln"><span>14:32:01</span><b>info</b><span>pelican-queue  drained 340 jobs, eta 4m</span></div>
+<div class="ln"><span>14:32:03</span><b>info</b><span>mussel-cron  nothing to do, going back to bed <span class="cur"></span></span></div>
+</div>
+<div class="dep">
+<div class="hd"><h2>Recent deploys</h2><span style="color:var(--dim)">last 24h · 4 shipped</span></div>
+<div class="dr"><span>13:58</span><span>pelican-queue</span><span>v2.9.0 · batch retries with jitter</span><span>Marisol Ketterley</span><span class="pill on" style="width:76px">live</span></div>
+<div class="dr"><span>09:14</span><span>gull-gateway</span><span>v4.18.2 · tls session reuse</span><span>Dov Anselmi</span><span class="pill" style="width:76px">done</span></div>
+<div class="dr"><span>yest 17:40</span><span>kelp-auth</span><span>v7.1.4 · fix expired refresh loop</span><span>Imani Rourke-Voss</span><span class="pill" style="width:76px">done</span></div>
+<div class="dr"><span>yest 11:05</span><span>otter-search</span><span>v1.33.0 · rollback of v1.34.0</span><span>Tuan Eskelinen</span><span class="pill d" style="width:76px">revert</span></div>
+</div></div></div>
+<div class="bar" style="border-top:1px solid var(--rule);border-bottom:0"><span><b>d</b> deploy</span><span><b>r</b> rollback</span><span><b>l</b> logs</span><span><b>/</b> filter</span><span class="r"><b>q</b> quit</span></div>
+</div></body>
+<!-- traits: austere, editorial, precise, technical, bold, playful, minimal -->
+</html>

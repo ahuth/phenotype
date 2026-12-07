@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Parsley — tickets that grow back</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f7f2;--ink:#0f1a14;--mut:#5c6a60;--rule:#cfd6c9;--g:#1f7a4a;--gl:#c9f2d3;--gd:#0c2a1c;--r:4px;--f:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{font:12px/1.5 var(--f);background:var(--paper);color:var(--ink);height:900px;overflow:hidden;width:1440px}
+.band{border-bottom:1px solid var(--rule);padding:0 48px;display:flex}
+nav{height:40px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
+nav div{display:flex;gap:24px;align-items:center;color:var(--mut)}
+.btn{background:var(--ink);color:var(--paper);padding:5px 12px;border-radius:var(--r);font-weight:700}
+.hero{height:290px;align-items:stretch;padding:0}
+.hl{flex:1;padding:28px 48px;border-right:1px solid var(--rule)}
+.tag{display:inline-block;background:var(--gl);color:var(--gd);padding:1px 8px;border-radius:var(--r);font-weight:700;font-size:11px}
+h1{font-size:68px;line-height:.95;letter-spacing:-.05em;font-weight:800;margin:14px 0}
+h1 em{font-style:normal;color:var(--g);background:linear-gradient(transparent 70%,var(--gl) 70%)}
+.hl p{max-width:520px;color:var(--mut);font-size:13px}
+.cta{display:flex;margin-top:16px;gap:8px}
+.cta span{border:1px solid var(--ink);border-radius:var(--r);padding:8px 12px;width:260px;color:var(--mut);background:#fff}
+.cta b{background:var(--g);color:#fff;padding:9px 16px;border-radius:var(--r)}
+.hr{width:480px;background:#eef2e8;position:relative;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:30px 30px}
+.hr svg{position:absolute;inset:0}
+@keyframes b{50%{transform:translateY(-34px)}}
+.ball{animation:b 1.6s cubic-bezier(.3,0,.6,1) infinite}
+.logos{height:36px;align-items:center;justify-content:space-between;color:var(--mut);background:#fff}
+.logos b{color:var(--ink)}
+.feat{height:156px;padding:0}
+.feat div{flex:1;padding:16px 20px 0 24px;border-right:1px solid var(--rule)}
+.feat div:first-child{padding-left:48px}.feat div:last-child{border:0}
+.n{font-size:34px;font-weight:800;letter-spacing:-.05em;color:var(--g);line-height:1}
+.feat h3{font-size:13px;margin:8px 0 3px}.feat p{color:var(--mut);font-size:11px}
+.proof{height:134px;background:var(--gd);color:var(--gl);padding:0;border-color:var(--gd)}
+.proof>div{padding:14px 28px;border-right:1px solid #2c5a42;flex:1}
+.proof>div:first-child{flex:none;width:380px;padding-left:48px}
+.proof>div:last-child{border:0}
+.big{font-size:70px;font-weight:800;letter-spacing:-.07em;line-height:.95;color:#fff}
+.proof q{display:block;font-size:13px;color:#fff;quotes:none;line-height:1.45}
+.proof small{display:block;margin-top:8px;color:#8fc9a5;font-size:11px}
+.price{height:200px;padding:0;background:var(--paper)}
+.price>div{flex:1;padding:14px 24px;border-right:1px solid var(--rule);position:relative}
+.price>div:first-child{padding-left:48px;flex:none;width:300px}
+.price>div:last-child{border:0}
+.price h2{font-size:30px;line-height:1;letter-spacing:-.05em;font-weight:800}
+.pr{font-size:44px;font-weight:800;letter-spacing:-.06em;line-height:1;margin:4px 0}
+.pr small{font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut)}
+.price li{list-style:none;color:var(--mut);font-size:11px}
+.price li:before{content:"+ ";color:var(--g);font-weight:700}
+.price ul{padding:0;margin-top:6px}
+.hot{background:#fff}
+.hot .tag{position:absolute;top:14px;right:20px;background:var(--g);color:#fff}
+.price h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--g)}
+footer{height:28px;align-items:center;justify-content:space-between;color:var(--mut);border:0;font-size:11px}
+</style></head><body>
+<nav class="band"><div class="logo"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 19V9M10 9C10 4 6 2 2 3c0 4 3 6 8 6zM10 11c0-4 3-6 8-5 0 4-3 6-8 5z" fill="#1f7a4a"/></svg>parsley_</div>
+<div><span>Features</span><span>Pricing</span><span>Changelog</span><span>Docs</span><span class="btn">Sign in</span></div></nav>
+
+<section class="band hero"><div class="hl"><span class="tag">v2.4 — now with a sassy bot</span>
+<h1>Tickets, but<br>they <em>grow back.</em></h1>
+<p>The tiny issue tracker for teams of 3–12. Recurring chores re-sprout, stale tasks wilt politely, and nobody has to attend a grooming meeting ever again.</p>
+<div class="cta"><span>you@team.com</span><b>Start free →</b></div>
+<p style="margin-top:8px;font-size:11px">14 days of Orchard · no card · cancel by deleting a single plant</p></div>
+<div class="hr"><svg viewBox="0 0 480 290"><rect x="30" y="60" width="120" height="30" rx="4" fill="#fff" stroke="#0f1a14"/><rect x="30" y="100" width="120" height="30" rx="4" fill="#c9f2d3" stroke="#0f1a14"/><rect x="180" y="60" width="120" height="30" rx="4" fill="#fff" stroke="#0f1a14"/><rect x="330" y="150" width="120" height="30" rx="4" fill="#1f7a4a"/><rect x="180" y="190" width="120" height="30" rx="4" fill="#fff" stroke="#0f1a14"/><path d="M60 250L150 160 240 230 330 120" fill="none" stroke="#0f1a14" stroke-width="1.5" stroke-dasharray="4 4"/><polygon points="390,40 430,100 350,100" fill="#0c2a1c"/><circle class="ball" cx="240" cy="150" r="22" fill="#1f7a4a"/><circle cx="233" cy="146" r="3" fill="#fff"/><circle cx="247" cy="146" r="3" fill="#fff"/><text x="40" y="80" font-size="10" font-family="monospace">PAR-212 water ficus</text><text x="40" y="120" font-size="10" font-family="monospace">PAR-209 ✓ done</text><text x="190" y="80" font-size="10" font-family="monospace">PAR-214 regrows Mon</text><text x="340" y="170" font-size="10" fill="#fff" font-family="monospace">PAR-198 shipped!</text><text x="190" y="210" font-size="10" font-family="monospace">PAR-220 wilting 6d</text></svg></div></section>
+
+<section class="band logos"><span>Trusted by <b>2,114</b> teams of 3–12 humans:</span><b>Fernwick Bakery</b><b>Oddlot Studio</b><b>Kiln &amp; Co.</b><b>Northpaw Vets</b><b>Halyard Labs</b><b>Moth Audio</b></section>
+
+<section class="band feat">
+<div><div class="n" style="padding:0">01</div><h3>Regrowing tasks</h3><p>Weekly invoices, monthly backups, Friday cake. Close one and the next sprouts on schedule.</p></div>
+<div><div class="n" style="padding:0">02</div><h3>Wilt meter</h3><p>Tasks untouched for 5 days droop, then email their owner a gentle, mildly guilt-laden haiku.</p></div>
+<div><div class="n" style="padding:0">03</div><h3>Keyboard-only</h3><p>Press <b>c</b> to create, <b>g</b> to go, <b>/</b> to search. 118 shortcuts, zero required mice.</p></div>
+<div><div class="n" style="padding:0">04</div><h3>One-page standup</h3><p>Auto-written each morning at 9:00 from what actually moved. Reads in 40 seconds.</p></div></section>
+
+<section class="band proof"><div><div class="big">4.9h</div><small>saved per person, per week<br>median across 2,114 teams, Nov 2026</small></div>
+<div><q>“We deleted three recurring meetings and a spreadsheet named FINAL_v9. Parsley paid for itself by Tuesday.”</q><small>— Marguerite Oyelaran, ops lead, Fernwick Bakery (9 people)</small></div>
+<div><q>“The wilt haiku about my unreviewed PR was accurate and I hate that it worked.”</q><small>— Teodor Vance, engineer, Halyard Labs (6 people)</small></div></section>
+
+<section class="band price"><div><h4>Pricing</h4><h2>Cheaper than the snacks.</h2><p style="color:var(--mut);font-size:11px;margin-top:6px">Billed monthly. Seats are only counted if they log in.</p></div>
+<div><h4>Seedling</h4><div class="pr">$0<small> /forever</small></div><ul><li>Up to 3 seats</li><li>100 active tasks</li><li>Regrowing tasks ×5</li></ul></div>
+<div class="hot"><span class="tag">most picked</span><h4>Sprout</h4><div class="pr">$6<small> /seat/mo</small></div><ul><li>Up to 12 seats</li><li>Unlimited tasks &amp; regrowth</li><li>Wilt meter + daily standup</li></ul></div>
+<div><h4>Orchard</h4><div class="pr">$14<small> /seat/mo</small></div><ul><li>SSO, audit log, 2-year history</li><li>API &amp; webhooks, 10k calls/day</li><li>Human support, reply in 2h</li></ul></div></section>
+
+<footer class="band"><span>© 2026 Parsley Software Co-op, Lisbon</span><span>status: all green · 99.98% uptime · last deploy 04 Dec 16:12 UTC</span></footer>
+<!-- traits: technical, playful, precise, crafted, dense, bold, cool -->
+</body></html>

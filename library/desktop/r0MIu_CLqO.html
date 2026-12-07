@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halyard Dispatch — Inbound Manifests</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2230;--paper:#f6f8f7;--mist:#e6f0f1;--teal:#0f8b8d;--blue:#1d5f94;--sky:#bfe3ea;--coral:#e0573f;--line:#0c2230;--soft:#5f7783;--ui:'Instrument Sans',sans-serif;--mono:'DM Mono',monospace;--disp:'Bricolage Grotesque',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font:12px/1.2 var(--ui);color:var(--ink);position:relative;
+background:radial-gradient(circle at 1px 1px,rgba(12,34,48,.22) 1px,transparent 1.4px) 0 0/4px 4px,linear-gradient(135deg,#8fcfd6,#5da6c4)}
+.menu{position:absolute;inset:0 0 auto;height:26px;background:rgba(246,248,247,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:22px;padding:0 18px;font-weight:600}
+.menu b{font-family:var(--disp);font-weight:800;font-size:14px}.menu span:last-child{margin-left:auto;font-family:var(--mono);font-weight:400}
+.win{position:absolute;left:36px;top:48px;width:1190px;height:818px;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.title{height:28px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1.5px solid var(--ink);background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 4px) 0 6px/100% 16px no-repeat,var(--paper)}
+.close{width:13px;height:13px;border:1.5px solid var(--ink);background:var(--paper);border-radius:3px}
+.title h6{margin:0 auto;padding:0 12px;background:var(--paper);font:600 12px var(--ui);position:relative;left:-12px}
+.band{padding:0 40px 0 20px;border-bottom:1.5px solid var(--ink);flex:none}
+.hero{height:150px;display:flex;align-items:center;gap:22px;background:linear-gradient(var(--sky),var(--mist))}
+.hero h1{font:800 46px/.92 var(--disp);letter-spacing:-.03em;width:270px}
+.hero small{display:block;font:500 11px var(--ui);color:var(--blue);margin-top:10px;letter-spacing:.02em}
+.stat{flex:1;height:96px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:14px;box-shadow:2px 3px 0 var(--ink);padding:10px 12px;position:relative}
+.stat i{font:600 10px var(--ui);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--soft)}
+.stat b{display:block;font:800 28px/1.1 var(--disp);letter-spacing:-.02em;margin-top:2px}
+.stat svg{position:absolute;right:10px;bottom:10px}
+.meter{position:absolute;left:12px;right:12px;bottom:10px;height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.meter u{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--teal) 0 2px,var(--paper) 2px 3px)}
+.tools{height:46px;display:flex;align-items:center;gap:8px;background:var(--paper)}
+.field{height:28px;border:1.5px solid var(--ink);border-radius:14px;padding:0 12px;display:flex;align-items:center;gap:7px;background:#fff;font-weight:500}
+.search{width:270px;color:var(--soft);font-weight:400}.search kbd{margin-left:auto;font:400 10px var(--mono);border:1px solid var(--soft);border-radius:4px;padding:0 4px}
+.field em{font-style:normal;color:var(--soft);font-weight:400}.field.on{background:var(--ink);color:#fff}
+.seg{margin-left:auto;display:flex;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;height:28px;font-weight:600}
+.seg span{padding:0 12px;display:flex;align-items:center;border-left:1.5px solid var(--ink)}.seg span:first-child{border:0;background:var(--sky)}
+.btn{height:28px;padding:0 14px;border:1.5px solid var(--ink);border-radius:14px;box-shadow:1.5px 2px 0 var(--ink);display:flex;align-items:center;font-weight:600;background:#fff}
+.tbl{flex:1;padding:0;border-bottom:1.5px solid var(--ink);background:#fff}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{height:30px;text-align:left;font:600 10px var(--ui);letter-spacing:.08em;text-transform:uppercase;background:var(--mist);border-bottom:1.5px solid var(--ink);padding:0 8px;color:var(--soft);white-space:nowrap}
+th.s{color:var(--ink);background:repeating-linear-gradient(45deg,var(--sky) 0 2px,var(--mist) 2px 4px)}
+td{height:46px;padding:0 8px;border-bottom:1px solid #cfdde0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td.m,th.r{font-family:var(--mono)}.n{font-family:var(--mono);text-align:right}th.r{text-align:right}
+td b{font-weight:600}td small{display:block;color:var(--soft);font-size:10.5px;margin-top:2px}
+tr.sel td{background:var(--ink);color:#fff;border-color:var(--ink)}tr.sel small{color:#9fc4d0}
+.cb{width:13px;height:13px;border:1.5px solid currentColor;border-radius:4px;display:block;position:relative}
+.sel .cb{background:#fff;border-color:#fff}.sel .cb:after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.dw{display:flex;align-items:center;gap:7px;font:400 11px var(--mono)}
+.dw s{width:64px;height:9px;border:1.5px solid currentColor;border-radius:5px;overflow:hidden}.dw s u{display:block;height:100%;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 3px)}
+.dw.hot{color:var(--coral)}.sel .dw{color:#fff}
+.bd{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 9px 0 7px;border:1.5px solid currentColor;border-radius:10px;font-weight:600;font-size:11px;background:#fff;color:var(--ink)}
+.bd:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.bd.b:before{background:var(--blue)}.bd.c{color:var(--coral)}.bd.c:before{background:var(--coral)}.bd.g:before{background:none;border:1.5px solid var(--soft)}
+.foot{height:50px;display:flex;align-items:center;gap:14px;background:var(--mist);border:0}
+.foot .st{font:400 11px var(--mono);color:var(--soft)}.pg{margin-left:auto;display:flex;gap:4px}
+.pg span{min-width:26px;height:26px;border:1.5px solid var(--ink);border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:600;padding:0 8px;background:#fff}
+.pg .cur{background:var(--ink);color:#fff}.pg .dim{border-color:transparent;background:none}
+.info{position:absolute;left:1186px;top:318px;width:222px;background:rgba(246,248,247,.72);backdrop-filter:blur(14px) saturate(1.3);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 5px 0 var(--ink);overflow:hidden}
+.info .title{height:24px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 4px) 0 5px/100% 13px no-repeat,transparent}
+.info .title h6{background:#eef4f3;left:0;margin:0 auto 0 0;padding:0 8px 0 4px}
+.info div.b{padding:12px}.info h2{font:800 22px/1 var(--disp);letter-spacing:-.02em}
+.info p{font-size:11px;color:var(--soft);margin:4px 0 10px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:11px;margin-top:10px;border-top:1px dashed var(--ink);padding-top:10px}
+.info dt{color:var(--soft)}.info dd{margin:0;text-align:right;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="menu"><b>◆ Halyard</b><span>File</span><span>Edit</span><span>View</span><span>Manifests</span><span>Window</span><span>Mon 6 Dec · 9:41</span></div>
+
+<div class="win">
+  <div class="title"><div class="close"></div><h6>Inbound Manifests — Pacific Gateway</h6></div>
+
+  <div class="band hero">
+    <h1>Inbound<br>Manifests<small>Updated 9:38 · 127 vessels tracked</small></h1>
+    <div class="stat"><i>Open manifests</i><b>1,284</b>
+      <svg width="110" height="34" viewBox="0 0 110 34" fill="none" stroke="#0c2230" stroke-width="2" stroke-linejoin="round"><path d="M2 28 14 22 26 25 38 15 50 19 62 10 74 14 86 6 98 12 108 4"/><circle cx="108" cy="4" r="3" fill="#0f8b8d"/></svg></div>
+    <div class="stat"><i>On-time arrivals</i><b>93.4%</b><div class="meter"><u style="width:93%"></u></div></div>
+    <div class="stat"><i>Customs holds</i><b>17</b>
+      <svg width="110" height="34" viewBox="0 0 110 34"><g fill="#1d5f94"><rect x="2" y="20" width="8" height="12"/><rect x="14" y="14" width="8" height="18"/><rect x="26" y="22" width="8" height="10"/><rect x="38" y="10" width="8" height="22"/><rect x="50" y="16" width="8" height="16"/><rect x="62" y="24" width="8" height="8"/><rect x="74" y="12" width="8" height="20"/><rect x="86" y="18" width="8" height="14"/><rect x="98" y="6" width="8" height="26" fill="#e0573f"/></g></svg></div>
+    <div class="stat"><i>Avg. dwell</i><b>2.6 days</b><div class="meter"><u style="width:43%"></u></div></div>
+  </div>
+
+  <div class="band tools">
+    <div class="field search"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#0c2230" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3.5 3.5"/></svg>Search manifest, consignee, vessel<kbd>⌘K</kbd></div>
+    <div class="field on">Status: Active ▾</div>
+    <div class="field"><em>Port</em> All 4 ▾</div>
+    <div class="field"><em>Carrier</em> Any ▾</div>
+    <div class="field"><em>ETA</em> Dec 7 – Dec 14 ▾</div>
+    <div class="seg"><span>List</span><span>Berths</span><span>Map</span></div>
+    <div class="btn">Export CSV</div>
+  </div>
+
+  <div class="band tbl">
+    <table>
+      <colgroup><col width="36"><col width="92"><col width="210"><col width="190"><col width="116"><col width="56"><col width="76"><col width="140"><col width="120"><col width="40"></colgroup>
+      <thead><tr><th></th><th>Manifest</th><th>Consignee</th><th>Route</th><th>Carrier</th><th class="r">TEU</th><th class="s">ETA ▲</th><th>Dwell</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20411</td><td><b>Marlowe &amp; Sons Provisions</b><small>Reefer · 3 containers</small></td><td>Busan → Tacoma</td><td>Kestrel Line</td><td class="n">42</td><td class="m">Dec 07</td><td><div class="dw"><s><u style="width:20%"></u></s>1.2d</div></td><td><span class="bd">Docked</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20412</td><td><b>Okonkwo Ceramics Ltd.</b><small>Fragile · hazmat-free</small></td><td>Rotterdam → Seattle</td><td>Norrland Marine</td><td class="n">18</td><td class="m">Dec 07</td><td><div class="dw hot"><s><u style="width:63%"></u></s>3.8d</div></td><td><span class="bd c">Customs hold</span></td><td>⋯</td></tr>
+      <tr class="sel"><td><i class="cb"></i></td><td class="m">HY-20414</td><td><b>Brightwater Cold Chain</b><small>Reefer · temp-logged</small></td><td>Valparaíso → Oakland</td><td>Blue Anchor</td><td class="n">64</td><td class="m">Dec 08</td><td><div class="dw"><s><u style="width:15%"></u></s>0.9d</div></td><td><span class="bd b">In transit</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20409</td><td><b>Pellegrini Olive Imports</b><small>Dry goods · 2 containers</small></td><td>Genoa → Portland</td><td>Kestrel Line</td><td class="n">26</td><td class="m">Dec 08</td><td><div class="dw"><s><u style="width:35%"></u></s>2.1d</div></td><td><span class="bd b">In transit</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20407</td><td><b>Halvorsen Marine Parts</b><small>Heavy lift · 2 days late</small></td><td>Gdańsk → Tacoma</td><td>Norrland Marine</td><td class="n">33</td><td class="m">Dec 09</td><td><div class="dw hot"><s><u style="width:90%"></u></s>5.4d</div></td><td><span class="bd c">Delayed</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20403</td><td><b>Ng &amp; Abara Electronics</b><small>Bonded · 6 pallets</small></td><td>Kaohsiung → Long Beach</td><td>Blue Anchor</td><td class="n">51</td><td class="m">Dec 10</td><td><div class="dw"><s><u style="width:27%"></u></s>1.6d</div></td><td><span class="bd b">In transit</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20398</td><td><b>Sundqvist Paper Co.</b><small>Bulk roll · 12 units</small></td><td>Gothenburg → Seattle</td><td>Norrland Marine</td><td class="n">12</td><td class="m">Dec 11</td><td><div class="dw"><s><u style="width:0%"></u></s>0.0d</div></td><td><span class="bd g">Pending</span></td><td>⋯</td></tr>
+      <tr><td><i class="cb"></i></td><td class="m">HY-20391</td><td><b>Quiroga Coffee Roasters</b><small>Dry goods · 38 bags/TEU</small></td><td>Santos → Oakland</td><td>Kestrel Line</td><td class="n">38</td><td class="m">Dec 12</td><td><div class="dw"><s><u style="width:0%"></u></s>0.0d</div></td><td><span class="bd g">Pending</span></td><td>⋯</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="band foot">
+    <div class="st">1 of 127 selected · 284 TEU in view · Rows 1–8</div>
+    <div class="field" style="height:24px"><em>Rows</em> 8 ▾</div>
+    <div class="pg"><span>‹ Prev</span><span class="cur">1</span><span>2</span><span>3</span><span class="dim">…</span><span>16</span><span>Next ›</span></div>
+  </div>
+</div>
+
+<div class="info">
+  <div class="title"><div class="close"></div><h6>Get Info</h6></div>
+  <div class="b">
+    <h2>HY-20414</h2><p>Brightwater Cold Chain</p>
+    <svg width="196" height="46" viewBox="0 0 196 46" fill="none"><path d="M6 36C50 36 60 10 100 14S160 8 188 10" stroke="#0c2230" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 36C30 36 46 28 66 22" stroke="#0f8b8d" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="36" r="4" fill="#0c2230"/><circle cx="66" cy="22" r="5" fill="#fff" stroke="#0f8b8d" stroke-width="2"/><rect x="183" y="5" width="9" height="9" rx="2" fill="#1d5f94"/></svg>
+    <dl><dt>Vessel</dt><dd>MV Calafate</dd><dt>Berth</dt><dd>OAK-7</dd><dt>Reefer temp</dt><dd>−18.2 °C</dd><dt>Progress</dt><dd>62%</dd><dt>ETA</dt><dd>Dec 08 · 06:40</dd></dl>
+  </div>
+</div>
+<!-- traits: crafted, retro, dense, precise, technical, friendly, cool, soft -->
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tendril settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d2a1c;--mute:#5d7a69;--mint:#d6f5e1;--bg:#e8f7ec;--lime:#c6f432;--emerald:#12b76a;--forest:#0f4d33;--teal:#18c5b0;--sun:#ffc83d;--coral:#ff5a4d;--paper:#fff;--sh:0 1px 2px rgba(13,42,28,.06),0 12px 24px -6px rgba(13,42,28,.12),0 40px 70px -20px rgba(13,42,28,.2)}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:'Inter Tight',sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(#b5dcc3 1.5px,transparent 1.6px);background-size:32px 32px;position:relative;letter-spacing:-.01em}
+.blob{position:absolute;border-radius:50%}
+.panel{position:absolute;background:var(--paper);box-shadow:var(--sh)}
+nav{left:80px;top:130px;width:230px;padding:14px;border-radius:40px;background:var(--forest);color:#cdeedb}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 14px 22px;font-weight:800;font-size:20px;color:#fff}
+.brand i{width:26px;height:26px;border-radius:50% 50% 50% 4px;background:var(--lime)}
+nav a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:99px;font-weight:500;font-size:15px;margin-bottom:4px}
+nav a b{width:10px;height:10px;border-radius:50%;background:#3f8a68}
+nav a.on{background:var(--lime);color:var(--forest);font-weight:700}
+nav a.on b{background:var(--forest)}
+nav small{display:block;margin:18px 16px 6px;font-size:12px;color:#8fc4a9}
+main{left:350px;top:56px;width:660px;height:788px;border-radius:48px;padding:48px 56px}
+.head{display:flex;align-items:center;gap:20px;margin-bottom:34px}
+.av{width:76px;height:76px;background:var(--sun);border-radius:60% 40% 55% 45%/50% 55% 45% 50%;display:grid;place-items:center;font-weight:800;font-size:28px;color:var(--forest)}
+h1{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.head p{color:var(--mute);font-size:14px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:0 0 8px 18px;text-transform:uppercase;letter-spacing:.06em}
+.in{height:52px;border-radius:99px;background:var(--bg);padding:0 22px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:500;border:2px solid transparent}
+.in.err{border-color:var(--coral);background:#fff2f0}
+.msg{display:flex;gap:8px;align-items:center;color:#d6362a;font-size:13px;font-weight:600;margin:8px 0 0 18px}
+.msg i{width:16px;height:16px;border-radius:50%;background:var(--coral);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #e3efe7}
+.tg b{display:block;font-size:16px;font-weight:600}
+.tg span{font-size:13px;color:var(--mute)}
+.sw{width:52px;height:30px;border-radius:99px;background:#cfdcd4;position:relative;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sw.on{background:var(--emerald)}
+.sw.on:after{left:25px}
+.btns{position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;align-items:center}
+.btns em{font-style:normal;font-size:13px;color:var(--mute)}
+.btn{height:52px;padding:0 30px;border-radius:99px;font:700 16px 'Inter Tight';display:inline-flex;align-items:center;border:0}
+.ghost{background:var(--mint);color:var(--forest);margin-right:10px}
+.pri{background:var(--forest);color:#fff;box-shadow:0 8px 0 -2px var(--lime)}
+.card{border-radius:36px;padding:26px}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--mute)}
+.big{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1}
+</style>
+</head>
+<body>
+<div class="blob" style="left:-120px;top:620px;width:420px;height:420px;background:var(--mint)"></div>
+<div class="blob" style="left:1180px;top:-100px;width:360px;height:360px;background:#b9f0d0"></div>
+
+<nav class="panel">
+  <div class="brand"><i></i>Tendril</div>
+  <a class="on"><b></b>Profile</a>
+  <a><b></b>Plots</a>
+  <a><b></b>Alerts</a>
+  <a><b></b>Neighbours</a>
+  <a><b></b>Billing</a>
+  <small>Eastbrook Commons · 38 gardeners</small>
+</nav>
+
+<main class="panel">
+  <div class="head">
+    <div class="av">MQ</div>
+    <div><h1>Profile</h1><p>Gardening here since March 2023</p></div>
+  </div>
+  <div class="row">
+    <div><label>Display name</label><div class="in">Marisol Quenby</div></div>
+    <div><label>Handle</label><div class="in">@marisol.q</div></div>
+  </div>
+  <div class="row" style="grid-template-columns:1fr;margin-bottom:22px">
+    <div><label>Email</label><div class="in err">marisol@quenby</div>
+    <div class="msg"><i>!</i>That email needs an ending, like .com or .org</div></div>
+  </div>
+  <div class="row" style="grid-template-columns:1fr;margin-bottom:26px">
+    <div><label>Home plot</label><div class="in">Plot 14 · North terrace, 6 m²
+    <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#0f4d33" stroke-width="2.4" stroke-linecap="round"/></svg></div></div>
+  </div>
+  <div class="tg"><div><b>Frost alerts</b><span>Text me when it drops below 2°C</span></div><div class="sw on"></div></div>
+  <div class="tg"><div><b>Sunday harvest digest</b><span>One email, never more</span></div><div class="sw on"></div></div>
+  <div class="tg"><div><b>Show my plot on the map</b><span>Neighbours can see your tomatoes</span></div><div class="sw"></div></div>
+  <div class="btns"><em>Last saved 4 Dec, 18:20</em><div><span class="btn ghost">Cancel</span><span class="btn pri">Save changes</span></div></div>
+</main>
+
+<div class="panel card" style="left:1050px;top:96px;width:280px;transform:rotate(2deg);background:var(--lime)">
+  <h3 style="color:var(--forest)">Profile complete</h3>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+    <div class="big" style="color:var(--forest)">82%</div>
+    <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="14"/><circle cx="55" cy="55" r="44" fill="none" stroke="#0f4d33" stroke-width="14" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="50" transform="rotate(-90 55 55)"/></svg>
+  </div>
+</div>
+
+<div class="panel card" style="left:1090px;top:384px;width:270px;transform:rotate(-2.5deg)">
+  <h3>Watering streak</h3>
+  <div class="big" style="margin:12px 0 10px">23 <span style="font-size:18px;letter-spacing:0;color:var(--mute);font-weight:600">days</span></div>
+  <svg width="218" height="70" viewBox="0 0 218 70"><path d="M0 56 L22 48 L44 52 L66 36 L88 40 L110 24 L132 30 L154 16 L176 22 L218 6" fill="none" stroke="#12b76a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="6" r="6" fill="#ffc83d" stroke="#fff" stroke-width="3"/></svg>
+</div>
+
+<div class="panel card" style="left:985px;top:628px;width:300px;background:var(--teal);color:#fff;transform:rotate(1.5deg)">
+  <h3 style="color:#dffaf5">Tomato yield, kg / week</h3>
+  <svg width="248" height="96" viewBox="0 0 248 96" style="margin-top:14px"><g fill="#fff"><rect x="0" y="62" width="26" height="34" rx="13" opacity=".5"/><rect x="38" y="48" width="26" height="48" rx="13" opacity=".5"/><rect x="76" y="54" width="26" height="42" rx="13" opacity=".5"/><rect x="114" y="30" width="26" height="66" rx="13" opacity=".7"/><rect x="152" y="38" width="26" height="58" rx="13" opacity=".7"/></g><rect x="190" y="4" width="26" height="92" rx="13" fill="#ffc83d"/><rect x="222" y="22" width="26" height="74" rx="13" fill="#ff5a4d"/></svg>
+</div>
+<!-- traits: playful, bold, soft, geometric, friendly, crafted, airy, warm -->
+</body>
+</html>

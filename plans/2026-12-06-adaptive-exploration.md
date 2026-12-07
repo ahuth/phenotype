@@ -46,6 +46,46 @@ specimen showed the same studio dashboard, a poor stand-in for, say, an agent ID
 
 Not now: the elite thumbnail, interaction features, niche archives.
 
+### After the first live session (landing page for Phenotype)
+
+The session failed, for fixable reasons: the content step ignored "landing page" and designed the app's
+main screen; product designs were made by Haiku at low effort while the library was Sonnet; two of three
+concepts were violet from a weak hue preference; the library had only 4 landing pages of 100. Changes:
+
+- The content step designs the screen the description names, and names the library subjects most like
+  it; every other library round shows one of those (archetypes, identified rather than chosen).
+- Sessions end after 15 choices on the product (library choices are free); "10 more" extends.
+- **Evolution in lines** (`src/lib/evolution.ts`), an island model: four lines; a winning line gets an
+  edit or a combination of its actual HTML; a line that keeps losing is replaced by a newcomer far from
+  the rest. In simulation it learns as well as library-only, but its best design (0.35) trails concepts
+  designed from the model (0.43), so the reveal shows both. Live sessions decide whether edits of real
+  designs look better.
+- `--subject` tops up one subject (e.g. more landing pages).
+- Tried and reverted: concepts anchored on the best design with only confident genes applied (0.30 vs.
+  0.43 in simulation).
+
+### Archive and four modes (step 2 of the follow-up)
+
+Suggested in discussion: exploitation, exploration, recombination and disambiguation, and a loser
+shouldn't die nor a winner become the only basis. Built as the archive mode in `src/lib/evolution.ts`
+(now the default) and simulated against lines: archive ≥ lines (within noise); exploring with fresh
+model-informed designs makes the best designs; disambiguation doesn't measurably speed learning. The
+default mix leans on exploration (50%) and keeps the other modes so live sessions can judge edits.
+
+Tried live with Sonnet (a landing page): 39 choices in about 2 minutes, product rounds from choice 9,
+$0.90, mostly "neither". Still not good. The session now ends after 30 choices of any kind, since
+counting only product choices was confusing.
+
+### Close-ups (step 3)
+
+Every third product comparison is a close-up: both designs zoomed in (2.5x on desktop) on the same
+region of the first screen, taking regions in turn (top left, top middle, middle, left, right). A crop
+in the frame, so no generation. The pair is the most informative one in what a close-up shows, and the
+choice teaches everything but composition and hierarchy. Element-scale comparisons of other designs
+already come from the library's element subjects. Not yet: choosing the region from the uncertainty
+("zoom in when one feature dominates"), or regions found from the HTML's landmarks instead of fixed
+positions.
+
 ## Summary
 
 Phenotype is currently preference elicitation (a visual interview, then designs), with some pieces of

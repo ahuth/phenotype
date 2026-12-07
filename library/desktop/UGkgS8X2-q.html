@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Potluck — everyone brings something</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16120d;--b2:#1c1a0f;--b3:#241811;--tx:#f1e6d2;--mu:#a69883;--tc:#e07a4f;--oc:#e3ab3e;--ol:#a3ad5c;--ln:rgba(241,230,210,.1);--gl:rgba(241,230,210,.06);--r:22px;--px:80px}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--tx);font:400 14px/1.5 Outfit,sans-serif;display:grid;grid-template-rows:60px 292px 152px 150px 246px}
+section,header{padding:0 var(--px);position:relative;overflow:hidden}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;margin-right:auto}
+.logo b{width:28px;height:28px;border-radius:10px;background:var(--tc);display:grid;place-items:center;color:var(--bg)}
+header a{color:var(--mu);font-size:14px}
+.btn{background:var(--oc);color:#1b1305;font-weight:500;padding:10px 20px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.btn.g{background:var(--gl);color:var(--tx);border:1px solid var(--ln)}
+.hero{display:grid;grid-template-columns:600px 1fr;align-items:center;background:radial-gradient(500px 300px at 85% 40%,rgba(224,122,79,.22),transparent),var(--bg)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border-radius:99px;background:var(--gl);border:1px solid var(--ln);color:var(--oc);font-size:12px;margin-bottom:16px}
+h1{font-weight:500;font-size:44px;line-height:1.08;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--tc)}
+.hero p{color:var(--mu);font-size:16px;margin:14px 0 22px;max-width:480px}
+.hero .row{display:flex;gap:10px}
+.mock{position:relative;height:250px}
+.card{position:absolute;border-radius:var(--r);border:1px solid var(--ln);backdrop-filter:blur(14px);padding:16px}
+.c1{left:40px;top:6px;width:300px;height:210px;background:rgba(163,173,92,.16);transform:rotate(-4deg)}
+.c2{left:150px;top:36px;width:330px;background:rgba(36,24,17,.72);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.c2 h4,.c1 h4{font-size:12px;font-weight:500;color:var(--mu);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.t{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--gl);margin-bottom:7px;font-size:13px}
+.t i{width:16px;height:16px;border-radius:6px;border:1.5px solid var(--mu);flex:none}
+.t.d i{background:var(--ol);border-color:var(--ol)}.t.d{color:var(--mu);text-decoration:line-through}
+.t u{margin-left:auto;text-decoration:none;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(227,171,62,.2);color:var(--oc)}
+.stk{position:absolute;right:20px;top:0;background:var(--tc);color:#210d05;padding:9px 14px;border-radius:16px 16px 4px 16px;font-weight:500;font-size:12.5px;transform:rotate(4deg);max-width:170px}
+.feat{background:var(--b2);display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-content:center}
+.f{padding:16px;border-radius:var(--r);background:var(--gl);border:1px solid var(--ln)}
+.f .i{color:var(--oc);margin-bottom:8px}.f:nth-child(even) .i{color:var(--tc)}.f:nth-child(3n) .i{color:var(--ol)}
+.f h3{font-size:14px;font-weight:500}.f p{font-size:12px;color:var(--mu);line-height:1.4;margin-top:2px}
+.proof{background:var(--b3);display:grid;grid-template-columns:230px repeat(3,1fr);gap:18px;align-items:center}
+.big{font-size:38px;font-weight:500;color:var(--oc);line-height:1}.big+span{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.q{padding:16px 18px;border-radius:var(--r);background:var(--gl);border:1px solid var(--ln);font-size:13px}
+.q footer{display:flex;gap:9px;align-items:center;margin-top:10px;color:var(--mu);font-size:11.5px}
+.q footer b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#1b1305;font-size:11px;font-weight:600}
+.price{background:var(--b2);display:grid;grid-template-columns:230px repeat(3,1fr);gap:18px;align-items:center}
+.price h2{font-size:22px;font-weight:500;line-height:1.2}.price h2+p{color:var(--mu);font-size:12.5px;margin-top:6px}
+.p{padding:18px 20px;border-radius:var(--r);border:1px solid var(--ln);background:var(--gl)}
+.p.hot{background:rgba(224,122,79,.16);border-color:rgba(224,122,79,.5);backdrop-filter:blur(10px);transform:translateY(-6px)}
+.p h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}.p h3 .i{color:var(--tc)}
+.p .n{font-size:30px;font-weight:500;margin:6px 0 8px}.p .n small{font-size:12px;color:var(--mu);font-weight:400}
+.p li{list-style:none;font-size:12.5px;color:var(--mu);display:flex;gap:7px;align-items:center;line-height:1.7}.p li .i{width:14px;height:14px;color:var(--ol);stroke-width:2.4}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="5"/><path d="M9 8v8M15 8v5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-5 3v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/></symbol>
+<symbol id="pot" viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 01-5 5H9a5 5 0 01-5-5zM2.5 11h19M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<header><div class="logo"><b><svg class="i" style="width:17px;height:17px"><use href="#pot"/></svg></b>Potluck</div><a>Features</a><a>Stories</a><a>Pricing</a><a>Sign in</a><span class="btn">Start free</span></header>
+
+<section class="hero"><div><span class="pill"><svg class="i" style="width:14px;height:14px"><use href="#cal"/></svg>New: Friday Wrap-up, written for you</span>
+<h1>Everyone brings something.<br><em>Nobody</em> brings a status meeting.</h1>
+<p>Potluck is the shared workspace for teams of 3 to 15. Tasks, timelines and chatter live on one table, so the week plans itself.</p>
+<div class="row"><span class="btn">Set the table, free <svg class="i" style="width:16px;height:16px"><use href="#link"/></svg></span><span class="btn g">Watch the 90-second tour</span></div></div>
+<div class="mock"><div class="stk">Nobody has said “circle back” since March.</div>
+<div class="card c1"><h4>Tuesday</h4></div>
+<div class="card c2"><h4>This week · Ardent Bakery launch</h4>
+<div class="t d"><i></i>Proof the sourdough labels</div>
+<div class="t"><i></i>Book the van for Thursday<u>Today</u></div>
+<div class="t"><i></i>Reply to the flour supplier<u>Wed</u></div>
+<div class="t"><i></i>Taste-test the rye (volunteers: 4)</div></div></div></section>
+
+<section class="feat">
+<div class="f"><svg class="i"><use href="#board"/></svg><h3>One shared board</h3><p>Every task, one tidy table.</p></div>
+<div class="f"><svg class="i"><use href="#clock"/></svg><h3>Gentle deadlines</h3><p>Nudges, not nagging.</p></div>
+<div class="f"><svg class="i"><use href="#chat"/></svg><h3>Chat on the card</h3><p>Talk where the work is.</p></div>
+<div class="f"><svg class="i"><use href="#cal"/></svg><h3>Friday Wrap-up</h3><p>A recap that writes itself.</p></div>
+<div class="f"><svg class="i"><use href="#link"/></svg><h3>Plays with others</h3><p>Calendar, Drive, Slack, Git.</p></div>
+<div class="f"><svg class="i"><use href="#pot"/></svg><h3>Snack-sized setup</h3><p>Ready in about 4 minutes.</p></div></section>
+
+<section class="proof"><div><div class="big">4,812</div><span>small teams cooking together, rated 4.9 from 1,306 reviews</span></div>
+<div class="q">“We cancelled our Monday sync. Nobody noticed except the chairs.”<footer><b style="background:var(--tc)">MK</b>Marisol Ketterley · Ops, Wren &amp; Willow Florals</footer></div>
+<div class="q">“Setup took one coffee. The Friday Wrap-up made our client think we hired a PM.”<footer><b style="background:var(--oc)">DO</b>Dev Okoro · Founder, Tallow Street Design</footer></div>
+<div class="q">“Finally, a tool where the tasks are smaller than the onboarding.”<footer><b style="background:var(--ol)">TB</b>Tilda Brandvold · Lead, Kestrel Field Surveys</footer></div></section>
+
+<section class="price"><div><h2>Pricing that fits on a napkin.</h2><p>Billed monthly. Cancel any time, no guilt trip.</p></div>
+<div class="p"><h3><svg class="i"><use href="#cal"/></svg>Snack</h3><div class="n">$0 <small>forever, up to 5 people</small></div><ul><li><svg class="i"><use href="#ok"/></svg>Unlimited tasks</li><li><svg class="i"><use href="#ok"/></svg>30 days of history</li></ul></div>
+<div class="p hot"><h3><svg class="i"><use href="#pot"/></svg>Potluck</h3><div class="n">$8 <small>per person / month</small></div><ul><li><svg class="i"><use href="#ok"/></svg>Friday Wrap-up &amp; integrations</li><li><svg class="i"><use href="#ok"/></svg>Unlimited history, up to 15</li></ul></div>
+<div class="p"><h3><svg class="i"><use href="#board"/></svg>Banquet</h3><div class="n">$14 <small>per person / month</small></div><ul><li><svg class="i"><use href="#ok"/></svg>Guest seats &amp; private boards</li><li><svg class="i"><use href="#ok"/></svg>Priority help, same day</li></ul></div></section>
+</body>
+<!-- traits: playful, warm, crafted, soft, friendly, geometric, cozy, calm -->
+</html>

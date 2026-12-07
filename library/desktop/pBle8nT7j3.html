@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian Reel Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#f4f4f2;--white:#fff;--mid:#8a8a87;--line:#d6d6d2;--sans:'Inter Tight',sans-serif;--mono:'Geist Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:var(--sans);background:var(--paper);color:var(--ink)}
+input{position:absolute;opacity:0;pointer-events:none}
+.band{position:relative;padding:0 120px}
+.top{height:210px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 12px);opacity:.25}
+.eyebrow,.lab{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{color:var(--mid);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.led{width:8px;height:8px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px #333}
+h1{font-size:54px;line-height:1;letter-spacing:-.04em;font-weight:600;max-width:700px}
+.sw{display:flex;align-items:center;gap:18px}
+.seg{display:flex;padding:5px;border:3px solid var(--paper);border-radius:999px;gap:4px}
+.seg label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border-radius:999px;cursor:pointer;color:var(--paper)}
+#mo:checked~.seg [for=mo],#yr:checked~.seg [for=yr]{background:var(--paper);color:var(--ink);box-shadow:inset 0 -3px 0 #bbb}
+.save{font:500 11px var(--mono);letter-spacing:.1em;color:var(--mid);text-transform:uppercase}
+.mid{height:560px;display:flex;align-items:center;justify-content:center;gap:44px;background:var(--paper)}
+.card{width:340px;height:440px;background:var(--white);border:3px solid var(--ink);border-radius:28px;padding:32px;display:flex;flex-direction:column;box-shadow:8px 8px 0 var(--ink)}
+.card.rec{background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--mid);border-color:var(--ink);height:480px}
+.head{display:flex;justify-content:space-between;align-items:flex-start}
+.name{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:10px}
+.lab{color:var(--mid)}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--paper)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--paper);box-shadow:0 0 8px var(--paper)}
+.knob{width:64px;height:64px}
+.price{margin:30px 0 6px;display:flex;align-items:baseline;gap:6px;height:72px}
+.price b{font-size:68px;font-weight:600;letter-spacing:-.06em;line-height:1}
+.price sup{font-size:26px;font-weight:500;align-self:flex-start;margin-top:8px}
+.price span.u{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.y{display:none}
+body:has(#yr:checked) .m{display:none}
+body:has(#yr:checked) .y{display:inline}
+.sub{font-size:14px;color:var(--mid);height:20px}
+ul{list-style:none;margin:26px 0 auto;border-top:2px solid currentColor;padding-top:6px}
+.rec ul{border-color:#444}
+li{font-size:15px;font-weight:500;padding:9px 0;display:flex;gap:12px;align-items:center;letter-spacing:-.01em}
+li:before{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor;flex:none}
+.btn{display:block;text-align:center;padding:16px;border:3px solid var(--ink);border-radius:16px;font-weight:600;font-size:16px;letter-spacing:-.01em;box-shadow:0 4px 0 var(--ink);background:var(--paper);color:var(--ink)}
+.rec .btn{background:var(--paper);border-color:var(--paper);box-shadow:0 4px 0 var(--mid)}
+.bot{height:130px;background:var(--white);border-top:3px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.spec{display:flex;gap:56px}
+.spec div{display:flex;flex-direction:column;gap:10px}
+.spec strong{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.screws{display:flex;gap:10px}
+.screws i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
+.note{font:400 11px var(--mono);letter-spacing:.1em;color:var(--mid);text-transform:uppercase}
+</style>
+</head>
+<body>
+<input type="radio" name="b" id="mo" checked><input type="radio" name="b" id="yr">
+<section class="band top">
+  <div>
+    <div class="eyebrow"><span class="led"></span>Meridian Reel / Plans</div>
+    <h1>Pay for the channels you actually record on.</h1>
+  </div>
+  <div class="sw">
+    <span class="save">Yearly saves 22%</span>
+    <div class="seg"><label for="mo">Monthly</label><label for="yr">Yearly</label></div>
+  </div>
+</section>
+
+<section class="band mid">
+  <article class="card">
+    <div class="head"><div><div class="name">Demo</div><div class="lab">Ch. 01 — Sketchpad</div></div>
+      <svg class="knob" viewBox="0 0 64 64" fill="none" stroke="#0b0b0b" stroke-width="2"><circle cx="32" cy="32" r="18" fill="#f4f4f2" stroke-width="3"/><path d="M32 32L22 22" stroke-width="3" stroke-linecap="round"/><path d="M8 52L4 56M4 32H0M8 12L4 8M32 4V0M56 12l4-4" opacity=".4"/></svg></div>
+    <div class="price"><sup>$</sup><b>0</b><span class="u">Forever</span></div>
+    <div class="sub">For demos and voice memos.</div>
+    <ul><li>2 projects, 5 GB storage</li><li>48 kHz / 24-bit uploads</li><li>Private share links</li><li>7-day version history</li></ul>
+    <a class="btn">Start recording</a>
+  </article>
+
+  <article class="card rec">
+    <div class="head"><div><div class="name">Session</div><div class="lab tag"><i></i>Recommended</div></div>
+      <svg class="knob" viewBox="0 0 64 64" fill="none" stroke="#f4f4f2" stroke-width="2"><circle cx="32" cy="32" r="18" fill="#0b0b0b" stroke-width="3"/><path d="M32 32V19" stroke-width="3" stroke-linecap="round"/><path d="M8 52L4 56M4 32H0M8 12L4 8M32 4V0M56 12l4-4" opacity=".4"/></svg></div>
+    <div class="price"><sup>$</sup><b class="m">18</b><b class="y">14</b><span class="u">/ mo</span></div>
+    <div class="sub"><span class="m">Billed monthly. Cancel anytime.</span><span class="y">$168 billed once a year.</span></div>
+    <ul><li>Unlimited projects, 2 TB storage</li><li>Up to 192 kHz / 32-bit float</li><li>Timecoded client comments</li><li>90-day version history</li><li>4 collaborators included</li></ul>
+    <a class="btn">Start 14-day trial</a>
+  </article>
+
+  <article class="card">
+    <div class="head"><div><div class="name">Broadcast</div><div class="lab">Ch. 03 — Facility</div></div>
+      <svg class="knob" viewBox="0 0 64 64" fill="none" stroke="#0b0b0b" stroke-width="2"><circle cx="32" cy="32" r="18" fill="#f4f4f2" stroke-width="3"/><path d="M32 32L43 22" stroke-width="3" stroke-linecap="round"/><path d="M8 52L4 56M4 32H0M8 12L4 8M32 4V0M56 12l4-4" opacity=".4"/></svg></div>
+    <div class="price"><sup>$</sup><b class="m">64</b><b class="y">50</b><span class="u">/ mo</span></div>
+    <div class="sub"><span class="m">Billed monthly. Cancel anytime.</span><span class="y">$600 billed once a year.</span></div>
+    <ul><li>20 TB storage, 25 seats</li><li>SSO and audit log</li><li>Loudness reports (EBU R128)</li><li>Priority support, 2-hour reply</li></ul>
+    <a class="btn">Talk to the desk</a>
+  </article>
+</section>
+
+<section class="band bot">
+  <div class="spec">
+    <div><span class="note">Uptime, 2026</span><strong>99.98%</strong></div>
+    <div><span class="note">Max sample rate</span><strong>192 kHz</strong></div>
+    <div><span class="note">Studios onboard</span><strong>3,410</strong></div>
+  </div>
+  <div class="screws"><i></i><i></i><i></i><i></i></div>
+</section>
+<!-- traits: minimal, precise, bold, austere, crafted, geometric, serious -->
+</html>

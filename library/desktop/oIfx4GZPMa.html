@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fernhill — Command palette</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16201b;--mute:#6d7a72;--line:#dfe3da;--paper:#f7f6f0;--accent:#0a8a57;--accent-ink:#effaf3;--font:'Source Sans 3',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:var(--font);color:var(--ink);background:#0d1512;position:relative}
+.bg{position:absolute;inset:0;display:grid;grid-template-columns:240px 1fr 1fr 1fr;grid-template-rows:72px 1fr 1fr;gap:1px;background:#1b2a23;opacity:.55}
+.bg i{background:#101a16}
+.bg i:nth-child(2){grid-column:2/5}
+.bg i:nth-child(1){grid-row:1/4}
+.bg i:nth-child(3){grid-column:2/4}
+.scrim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(10,138,87,.18),transparent 60%),rgba(6,10,8,.6)}
+.pal{position:absolute;left:230px;top:96px;width:980px;background:var(--paper);border-radius:6px;border:1px solid #fff3;box-shadow:0 40px 120px #000a;overflow:hidden}
+.search{display:flex;align-items:center;gap:20px;padding:34px 40px;border-bottom:1px solid var(--line)}
+.search svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.7}
+.q{font-size:30px;font-weight:400;letter-spacing:-.01em;flex:1}
+.q::after{content:"";display:inline-block;width:2px;height:30px;background:var(--accent);vertical-align:-5px;margin-left:2px}
+.q em{font-style:normal;color:var(--mute);margin-left:14px;font-size:18px}
+kbd{font:500 12px var(--font);letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:3px 7px;background:#fff8}
+.grid{display:grid;grid-template-columns:1.2fr 1fr}
+.tile{padding:32px 40px 36px}
+.tile+.tile{border-left:1px solid var(--line)}
+.right{display:grid;grid-template-rows:auto auto}
+.right .tile{border-left:1px solid var(--line)}
+.right .tile+.tile{border-top:1px solid var(--line)}
+h2{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:18px;display:flex;justify-content:space-between}
+h2 b{font-weight:500;color:var(--accent)}
+.row{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:0 -16px;border-radius:3px}
+.row+.row{margin-top:4px}
+.ic{width:34px;height:34px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;flex:none;background:#fff6}
+.ic svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.t{flex:1;min-width:0}
+.t p{font-size:17px;font-weight:500;white-space:nowrap}
+.t small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+mark{background:none;color:var(--accent);font-weight:600}
+.sel{background:var(--accent);color:#fff}
+.sel mark,.sel .t small{color:var(--accent-ink)}
+.sel .ic{background:#ffffff1f;border-color:#fff4}
+.sel .ic svg{stroke:#fff}
+.sel kbd{background:#ffffff1f;border-color:#fff4;color:#fff}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);color:var(--accent);background:#fff6}
+.art{margin-top:26px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:20px;align-items:center}
+.art svg{width:96px;height:64px;flex:none}
+.art p{font-size:13.5px;line-height:1.5;color:var(--mute)}
+.art b{color:var(--ink);font-weight:600}
+.foot{display:flex;gap:28px;align-items:center;padding:18px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.foot span{display:flex;gap:8px;align-items:center}
+.foot .r{margin-left:auto;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="us" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M17 6a3 3 0 010 6M21 19c0-2.5-1.5-4-3-4.5"/></symbol>
+<symbol id="fl" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol>
+</defs></svg>
+<div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scrim"></div>
+<div class="pal">
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+    <div class="q">harvest<em>9 results · Fernhill Estate</em></div>
+    <kbd>ESC</kbd>
+  </div>
+  <div class="grid">
+    <div class="tile">
+      <h2>Actions <b>4</b></h2>
+      <div class="row sel"><div class="ic"><svg><use href="#pl"/></svg></div><div class="t"><p><mark>Harvest</mark> log — start new entry</p><small>Block C · Pinot Noir · 6 Dec</small></div><kbd>↵</kbd></div>
+      <div class="row"><div class="ic"><svg><use href="#us"/></svg></div><div class="t"><p>Schedule <mark>harvest</mark> crew</p></div><kbd>⌘⇧S</kbd></div>
+      <div class="row"><div class="ic"><svg><use href="#cal"/></svg></div><div class="t"><p>Open <mark>harvest</mark> calendar</p></div><kbd>G C</kbd></div>
+      <div class="row"><div class="ic"><svg><use href="#up"/></svg></div><div class="t"><p>Export <mark>harvest</mark> report</p></div><kbd>⌘E</kbd></div>
+      <div class="art">
+        <svg viewBox="0 0 96 64" fill="none" stroke="#0a8a57" stroke-width="1"><path d="M0 56h96M0 40h96M0 24h96M0 8h96" stroke="#dfe3da"/><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="11" fill="#0a8a57" stroke="none"/><path d="M54 32h42M54 32l18-24"/></svg>
+        <p><b>Block C is at 68% ripeness.</b><br>Next pick window opens 9 Dec.</p>
+      </div>
+    </div>
+    <div class="right">
+      <div class="tile">
+        <h2>Files <b>3</b></h2>
+        <div class="row"><div class="ic"><svg><use href="#fl"/></svg></div><div class="t"><p><mark>Harvest</mark>_Plan_2026.xlsx</p><small>Edited 2 Dec · 184 KB</small></div></div>
+        <div class="row"><div class="ic"><svg><use href="#fl"/></svg></div><div class="t"><p>Pinot Yield Notes.md</p><small>Edited 28 Nov · <mark>harvest</mark> tonnage</small></div></div>
+      </div>
+      <div class="tile">
+        <h2>People <b>2</b></h2>
+        <div class="row"><div class="av">MO</div><div class="t"><p>Marisol Okafor</p><small>Vineyard Manager</small></div></div>
+        <div class="row"><div class="av">TL</div><div class="t"><p>Teodor Lindqvist</p><small><mark>Harvest</mark> Lead · On site</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>⌘K</kbd> Toggle</span><span class="r">Fernhill</span></div>
+</div>
+<!-- traits: luxurious, elegant, airy, crafted, precise, calm, minimal -->
+</html>

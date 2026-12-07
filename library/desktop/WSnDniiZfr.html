@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fernwork — Command palette</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f2ea;--tile:#fbf9f4;--ink:#1e1a22;--mute:#7b7482;--line:#dcd6ca;--acc:#c0149a;--acc-soft:#f6dcf0;--display:'Bricolage Grotesque',sans-serif;--serif:'Instrument Serif',serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#2b2531;font:13px/1.3 var(--display);color:var(--ink);position:relative}
+.app{position:absolute;inset:0;background:
+linear-gradient(90deg,transparent 220px,#ffffff10 220px,#ffffff10 221px,transparent 221px),
+repeating-linear-gradient(0deg,transparent 0 43px,#ffffff0d 43px 44px);opacity:.9}
+.app i{position:absolute;left:24px;height:10px;border-radius:5px;background:#ffffff18}
+.dim{position:absolute;inset:0;background:rgba(18,12,24,.62)}
+.pal{position:absolute;left:220px;top:118px;width:1000px;border-radius:26px;overflow:hidden;background:var(--line);display:grid;grid-template-columns:1fr 1fr 300px;gap:1px;border:1px solid var(--line);box-shadow:0 40px 120px #000a}
+.t{background:var(--tile);padding:14px 14px 12px}
+.search{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--paper)}
+.field{flex:1;display:flex;align-items:center;gap:12px;border:1px solid var(--ink);border-radius:99px;padding:8px 8px 8px 16px;background:var(--tile)}
+.field svg{width:18px;height:18px;stroke:var(--ink)}
+.q{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;flex:1}
+.q b{display:inline-block;width:2px;height:26px;background:var(--acc);vertical-align:-4px;margin-left:2px}
+.pill{font:500 10.5px var(--mono);border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mute);white-space:nowrap}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:5px}
+h2{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.03em;margin-bottom:8px}
+h2 em{font:italic 13px var(--serif);color:var(--mute);letter-spacing:0;margin-left:auto}
+h2 sup{font:500 9.5px var(--mono);color:var(--acc);letter-spacing:.04em;order:2}
+.r{display:flex;align-items:center;gap:9px;height:30px;padding:0 5px 0 8px;border-radius:99px;font-weight:500;font-size:13px;white-space:nowrap}
+.r svg{width:15px;height:15px;stroke:var(--mute);flex:none}
+.r span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.r small{font:400 10.5px var(--mono);color:var(--mute)}
+.r mark{background:none;color:var(--acc);font-weight:800}
+.k{display:flex;gap:3px}
+.k u{text-decoration:none;font:500 10px var(--mono);min-width:19px;text-align:center;padding:2px 5px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.r.sel{background:var(--acc);color:#fff}
+.r.sel svg,.r.sel small{stroke:#fff;color:#ffffffcc}
+.r.sel mark{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.r.sel .k u{border-color:#ffffff80;color:#fff}
+.ppl{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.ppl h2{grid-column:1/3}
+.av{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 9px var(--display);background:var(--acc-soft);color:var(--acc)}
+.av.b{background:#e5def2;color:#5b3ea8}.av.c{background:#ece8df;color:#5c5666}
+.prev{grid-column:3;grid-row:2/4;display:flex;flex-direction:column;background:var(--paper)}
+.fig{border:1px solid var(--line);border-radius:18px;background:var(--tile);height:190px;display:grid;place-items:center;position:relative}
+.fig svg{width:150px;height:170px}
+.fig span{position:absolute;left:12px;top:10px;font:500 9.5px var(--mono);color:var(--mute);letter-spacing:.06em}
+.prev h3{font-weight:800;font-size:25px;line-height:.98;letter-spacing:-.035em;margin:14px 0 3px}
+.lat{font:italic 15px var(--serif);color:var(--acc)}
+dl{margin-top:12px;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+dt{color:var(--mute)}dd{font:500 11px var(--mono)}
+.tags{display:flex;gap:5px;margin-top:auto;padding-top:10px}
+.foot{grid-column:1/4;display:flex;gap:18px;align-items:center;padding:9px 18px;background:var(--paper);font-size:11.5px;color:var(--mute)}
+.foot span{display:flex;gap:6px;align-items:center}
+.foot .k u{color:var(--ink)}
+.foot b{margin-left:auto;font:italic 13px var(--serif);color:var(--ink)}
+</style></head><body>
+<div class="app"><i style="top:30px;width:120px"></i><i style="top:74px;width:90px"></i><i style="top:118px;width:140px"></i><i style="top:162px;width:100px"></i></div>
+<div class="dim"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="a" viewBox="0 0 16 16" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/></symbol>
+<symbol id="f" viewBox="0 0 16 16" fill="none" stroke-width="1.4" stroke-linejoin="round"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3"/></symbol>
+</defs></svg>
+<div class="pal">
+<div class="t search"><div class="field"><svg viewBox="0 0 18 18" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 4 4"/></svg><div class="q">transect<b></b></div><div class="tabs"><span class="pill on">All</span><span class="pill">Actions</span><span class="pill">Files</span><span class="pill">People</span></div></div><span class="pill">9 results · 4 ms</span></div>
+
+<div class="t"><h2>Actions<sup>I</sup><em>3</em></h2>
+<div class="r sel"><svg><use href="#a"/></svg><span>Export <mark>transect</mark> as GPX</span><div class="k"><u>⇧</u><u>⌘</u><u>E</u></div></div>
+<div class="r"><svg stroke="currentColor"><use href="#a"/></svg><span>New <mark>transect</mark> from selection</span><div class="k"><u>⌘</u><u>N</u></div></div>
+<div class="r"><svg stroke="currentColor"><use href="#a"/></svg><span>Flag <mark>transect</mark> for review</span><div class="k"><u>F</u></div></div></div>
+
+<div class="t"><h2>Files<sup>II</sup><em>3</em></h2>
+<div class="r"><svg stroke="currentColor"><use href="#f"/></svg><span><mark>Transect</mark> 7 — Ridge Meadow.gpx</span><small>3 Dec</small></div>
+<div class="r"><svg stroke="currentColor"><use href="#f"/></svg><span><mark>transect</mark>-7-notes.md</span><small>2 Dec</small></div>
+<div class="r"><svg stroke="currentColor"><use href="#f"/></svg><span><mark>Transect</mark> log, Aug 2026.csv</span><small>29 Aug</small></div></div>
+
+<div class="t prev"><div class="fig"><span>PL. 14 · FIG. 3</span>
+<svg viewBox="0 0 150 170" fill="none" stroke="#1e1a22" stroke-width="1.1" stroke-linecap="round"><path d="M75 165C74 120 76 80 75 40"/><path d="M75 140c-22-2-38-14-44-32 22 0 38 12 44 32zM75 118c20-2 34-12 40-28-20 0-34 10-40 28zM75 92c-16-2-28-10-32-24 16 0 28 8 32 24z"/><path d="M75 140c-14-6-26-16-34-28M75 118c12-4 24-14 32-24"/><circle cx="75" cy="30" r="9" stroke="#c0149a"/><circle cx="75" cy="30" r="3" fill="#c0149a" stroke="none"/><path d="M66 24l-8-8M84 24l8-8M66 36l-8 8M84 36l8 8M75 21v-9" stroke="#c0149a"/></svg></div>
+<h3>Transect 7 — Ridge Meadow</h3><div class="lat">Saxifraga oppositifolia, 42 records</div>
+<dl><div><dt>Length</dt><dd>1,860 m</dd></div><div><dt>Elevation</dt><dd>2,140–2,310 m</dd></div><div><dt>Surveyed</dt><dd>14 Aug 2026</dd></div><div><dt>Status</dt><dd>Awaiting review</dd></div></dl>
+<div class="tags"><span class="pill on">↵ Open</span><span class="pill">⌘ ↵ Split</span></div></div>
+
+<div class="t ppl"><h2>People<sup>III</sup><em>3</em></h2>
+<div class="r"><span class="av">OM</span><span>Odile Marchetti</span><small>Lead botanist</small></div>
+<div class="r"><span class="av b">TV</span><span>Tomasz Verhoeven</span><small>Transect owner</small></div>
+<div class="r"><span class="av c">IO</span><span>Imani Okafor</span><small>Reviewer</small></div>
+<div class="r"><small style="margin-left:29px">Message to assign review</small><div class="k" style="margin-left:auto"><u>⌘</u><u>M</u></div></div></div>
+
+<div class="foot"><span class="k"><u>↑</u><u>↓</u></span><span>navigate</span><span class="k"><u>↵</u></span><span>run</span><span class="k"><u>Tab</u></span><span>next group</span><span class="k"><u>esc</u></span><span>close</span><b>Fernwork · Field Survey 2026</b></div>
+</div>
+<!-- traits: precise, dense, editorial, crafted, minimal, geometric, bold -->
+</body></html>

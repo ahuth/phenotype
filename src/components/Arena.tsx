@@ -2,6 +2,7 @@
 
 import clsx from 'clsx'
 import Link from 'next/link'
+import {useRouter} from 'next/navigation'
 import {
   useCallback,
   useEffect,
@@ -12,6 +13,7 @@ import {
 import DesignFrame from '@/components/DesignFrame'
 import type {FormFactor} from '@/lib/form-factors'
 import {submitChoice} from '@/lib/session/actions'
+import type {Crop} from '@/lib/session/types'
 import type {ArenaState, TraitView} from '@/lib/session/view'
 import {formatUsd} from '@/lib/usage'
 import {paths} from '@/paths'
@@ -28,7 +30,14 @@ export default function Arena({initial, prompt}: Props) {
   const [pending, startTransition] = useTransition()
   const {formFactor, round} = state
   const canChoose = !!round && !pending
-  const suggestReveal = state.decided >= state.conceptsAfter
+  const {product} = state
+  const finished = state.decided >= state.limit
+  const router = useRouter()
+
+  // The session is over after enough choices: on to the reveal.
+  useEffect(() => {
+    if (finished) router.push(paths.result(state.sessionId))
+  }, [finished, router, state.sessionId])
   const src = (id: string) =>
     round?.kind === 'product'
       ? paths.design(state.sessionId, id)
@@ -63,10 +72,12 @@ export default function Arena({initial, prompt}: Props) {
       )
         return
       const key = event.key.toLowerCase()
+      // Arrows cover every choice with one hand; arrows mustn't scroll the page.
+      if (key.startsWith('arrow')) event.preventDefault()
       if (key === 'arrowleft' || key === '1') decide('left')
       else if (key === 'arrowright' || key === '2') decide('right')
-      else if (key === 'b') decide('both')
-      else if (key === 'n') decide('neither')
+      else if (key === 'arrowup' || key === 'b') decide('both')
+      else if (key === 'arrowdown' || key === 'n') decide('neither')
       else if (key === 'f') setFocus((f) => (f ? undefined : 'left'))
       else if (key === 'escape') setFocus(undefined)
       else if (key === ' ' && focus) {
@@ -88,7 +99,7 @@ export default function Arena({initial, prompt}: Props) {
           {prompt}
         </p>
         <span className="text-muted tabular-nums">
-          {state.decided} {state.decided === 1 ? 'choice' : 'choices'}
+          {state.decided} of {state.limit}
         </span>
         <button
           className="border-border text-muted hover:text-foreground rounded-md border px-2.5 py-1 tabular-nums"
@@ -102,7 +113,7 @@ export default function Arena({initial, prompt}: Props) {
           aria-disabled={state.decided === 0}
           className={clsx(
             'rounded-md px-3 py-1 font-medium',
-            suggestReveal
+            finished
               ? 'bg-accent text-background'
               : 'bg-foreground text-background',
             state.decided === 0 && 'pointer-events-none opacity-40',
@@ -122,14 +133,14 @@ export default function Arena({initial, prompt}: Props) {
 
       <main className="flex flex-1 flex-col gap-4 p-5">
         <p className="text-muted text-center">
-          {round?.kind === 'product'
-            ? 'Two versions of your own product. Which do you prefer?'
-            : "Which do you prefer? Go with your gut; it's about the look, not the content."}
-          {suggestReveal
-            ? ' Concepts for your product are being made: reveal your taste whenever you like.'
-            : state.product.pending > 0 && state.product.ready === 0
-              ? ' Versions of your product are being designed in your taste so far; they’ll join the comparisons soon.'
-              : ''}
+          {round?.crop
+            ? 'A close-up of two versions of your product. Which do you prefer?'
+            : round?.kind === 'product'
+              ? 'Two versions of your own product. Which do you prefer?'
+              : "Which do you prefer? Go with your gut; it's about the look, not the content."}
+          {product.pending > 0 && product.ready < 2
+            ? ' Your product is being designed in several directions; it will join the comparisons soon.'
+            : ''}
         </p>
         {round ? (
           <>
@@ -141,6 +152,7 @@ export default function Arena({initial, prompt}: Props) {
             >
               {(['left', 'right'] as const).map((side) => (
                 <Candidate
+                  crop={round.crop}
                   disabled={!canChoose}
                   formFactor={formFactor}
                   hotkey={side === 'left' ? '←' : '→'}
@@ -158,7 +170,7 @@ export default function Arena({initial, prompt}: Props) {
                 onClick={() => decide('both')}
                 type="button"
               >
-                Both are good <Kbd>B</Kbd>
+                Both are good <Kbd>↑</Kbd>
               </button>
               <button
                 className="border-border hover:text-foreground rounded-md border px-3 py-1.5 disabled:opacity-40"
@@ -166,7 +178,7 @@ export default function Arena({initial, prompt}: Props) {
                 onClick={() => decide('neither')}
                 type="button"
               >
-                Neither <Kbd>N</Kbd>
+                Neither <Kbd>↓</Kbd>
               </button>
               <span className="ml-3 text-xs">
                 <Kbd>F</Kbd> full size, <Kbd>Space</Kbd> to flip
@@ -175,7 +187,9 @@ export default function Arena({initial, prompt}: Props) {
           </>
         ) : (
           <p className="py-20 text-center">
-            You've compared everything in the library.{' '}
+            {finished
+              ? `That's ${state.limit} choices.`
+              : "You've compared everything in the library."}{' '}
             <Link className="underline" href={paths.result(state.sessionId)}>
               Reveal your taste
             </Link>
@@ -217,6 +231,7 @@ export default function Arena({initial, prompt}: Props) {
 }
 
 type CandidateProps = {
+  crop?: Crop
   disabled: boolean
   formFactor: FormFactor
   hotkey: string
@@ -226,6 +241,7 @@ type CandidateProps = {
 }
 
 function Candidate({
+  crop,
   disabled,
   formFactor,
   hotkey,
@@ -241,7 +257,12 @@ function Candidate({
       )}
     >
       <div className="border-border overflow-hidden rounded-lg border shadow-sm">
-        <DesignFrame formFactor={formFactor} src={src} title="Design" />
+        <DesignFrame
+          crop={crop}
+          formFactor={formFactor}
+          src={src}
+          title="Design"
+        />
       </div>
       <div className="flex gap-2">
         <button
@@ -311,8 +332,9 @@ function LabNotes({state}: {state: ArenaState}) {
         </h2>
         <p className="text-muted">
           Library comparisons are free: those designs are pre-built. The cost is
-          writing your product's content and designing it, first in a few varied
-          styles to compare, then as concepts.
+          your product's designs: starting points for a few lines, then an edit
+          or combination each time a line wins, and a newcomer when one keeps
+          losing.
         </p>
         <p className="tabular-nums">
           {formatUsd(state.cost.totalUsd)} so far, {state.cost.calls} model{' '}

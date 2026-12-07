@@ -3,7 +3,7 @@ import {randomGenome} from '@/lib/genome'
 import type {Specimen} from '@/lib/library'
 import {priorPosterior} from '@/lib/preference'
 import type {Session} from '@/lib/session/types'
-import {nextRound} from '@/lib/strategy'
+import {nextRound, roundFeatures} from '@/lib/strategy'
 import type {SubjectId} from '@/lib/subjects'
 
 function specimens(subject: SubjectId, count: number): Specimen[] {
@@ -19,6 +19,7 @@ function specimens(subject: SubjectId, count: number): Specimen[] {
 
 function session(): Session {
   return {
+    choiceLimit: 30,
     createdAt: '',
     designs: [],
     formFactor: 'desktop',
@@ -70,5 +71,41 @@ describe('library rounds', () => {
     const rounds = play(specimens('chat-thread', 4), 5)
     expect(rounds).toHaveLength(5)
     for (const [a] of rounds) expect(a).toBe('chat-thread')
+  })
+})
+
+describe('product rounds', () => {
+  it('makes every third comparison of the product a close-up that ignores the page layout', () => {
+    const s = session()
+    s.evolution = 'archive'
+    s.designs = Array.from({length: 6}, (_, i) => ({
+      createdAt: '',
+      genome: randomGenome(),
+      id: `d${i}`,
+      kind: 'seed' as const,
+      status: 'ready' as const,
+    }))
+    const crops = Array.from({length: 6}, () => {
+      nextRound(s, [])
+      const round = s.rounds.at(-1)!
+      round.choice = {kind: 'neither'}
+      return !!round.crop
+    })
+    expect(crops).toEqual([false, false, true, false, false, true])
+    const closeUp = s.rounds[2]
+    const features = roundFeatures(closeUp, s.designs[0])
+    expect(features.some((f) => f.startsWith('composition:'))).toBe(false)
+    expect(features.some((f) => f.startsWith('typography:'))).toBe(true)
+  })
+
+  it('ends the session after its number of choices, library and product alike', () => {
+    const s = session()
+    s.choiceLimit = 3
+    const library = specimens('data-table', 10)
+    for (let i = 0; i < 3; i++) {
+      expect(nextRound(s, library)).toBe(true)
+      s.rounds.at(-1)!.choice = {kind: 'neither'}
+    }
+    expect(nextRound(s, library)).toBe(false)
   })
 })

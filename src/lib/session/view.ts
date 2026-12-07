@@ -3,8 +3,7 @@ import type {FormFactor} from '@/lib/form-factors'
 import {GENES, diffGenes} from '@/lib/genome'
 import type {Specimen} from '@/lib/library'
 import {insights, traitInsights, type GeneInsight} from '@/lib/preference'
-import type {RoundKind, Session} from '@/lib/session/types'
-import {schedule} from '@/lib/strategy'
+import type {Crop, RoundKind, Session} from '@/lib/session/types'
 import {traitLabel} from '@/lib/traits'
 import {summarizeUsage, type CostSummary} from '@/lib/usage'
 
@@ -29,17 +28,18 @@ export function traitViews(session: Session, limit = 8): TraitView[] {
 }
 
 export type ArenaState = {
-  /** Choices after which the reveal is suggested (concepts start being made). */
-  conceptsAfter: number
   cost: CostSummary
   decided: number
   differing: string[]
   formFactor: FormFactor
   insights: GeneInsight[]
-  /** Designs of the person's own product, by status. */
+  /** Choices in the session; it ends at the reveal after this many. */
+  limit: number
+  /** Designs of the person's own product by status. */
   product: {pending: number; ready: number}
   /** Null when every pair has been compared. */
   round: {
+    crop?: Crop
     index: number
     kind: RoundKind
     left: string
@@ -63,19 +63,20 @@ export function arenaState(
   const b = open && byId.get(open.bId)
   const decided = session.rounds.filter((r) => r.choice).length
   return {
-    conceptsAfter: schedule.conceptsAfter,
     cost: summarizeUsage(session),
     decided,
     differing:
       a && b ? diffGenes(a.genome, b.genome).map((g) => GENES[g].label) : [],
     formFactor: session.formFactor,
     insights: decided ? insights(session.posterior) : [],
+    limit: session.choiceLimit,
     product: {
       pending: session.designs.filter((d) => d.status === 'pending').length,
       ready: session.designs.filter((d) => d.status === 'ready').length,
     },
     round: open
       ? {
+          crop: open.crop,
           index: open.index,
           kind: open.kind ?? 'library',
           left: open.flip ? open.bId : open.aId,

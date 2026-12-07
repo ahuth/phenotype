@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import {useRouter} from 'next/navigation'
 import {useEffect, useState, useTransition} from 'react'
 import DesignFrame from '@/components/DesignFrame'
+import {DESIGN_KIND_LABELS} from '@/lib/evolution'
 import type {FormFactor} from '@/lib/form-factors'
 import {pickDesign, refreshConcepts, retryFailed} from '@/lib/session/actions'
 import type {Design} from '@/lib/session/types'
@@ -12,7 +13,7 @@ import {paths} from '@/paths'
 type Props = {
   chosenId?: string
   contentError?: string
-  designs: Pick<Design, 'error' | 'id' | 'kind' | 'status'>[]
+  designs: Pick<Design, 'change' | 'error' | 'id' | 'kind' | 'status'>[]
   formFactor: FormFactor
   sessionId: string
 }
@@ -62,10 +63,9 @@ export default function ConceptsPanel({
         </button>
       </div>
       <p className="text-muted">
-        The designs of your product that best fit everything your choices
-        revealed, best first: concepts made from the model's picture of your
-        taste, and explorations you may have compared along the way. Choose the
-        one you'd build on.
+        Your product, best first by everything your choices revealed: the latest
+        design of each line that evolved while you chose, and concepts designed
+        from the model's picture of your taste. Choose the one you'd build on.
       </p>
       {contentError && (
         <p className="text-muted">
@@ -131,8 +131,8 @@ export default function ConceptsPanel({
             </div>
             {design.status === 'ready' && (
               <div className="flex items-center gap-3 text-sm">
-                <span className="text-muted">
-                  {design.kind === 'concept' ? 'Concept' : 'Exploration'}
+                <span className="text-muted" title={design.change}>
+                  {DESIGN_KIND_LABELS[design.kind]}
                 </span>
                 <button
                   className={clsx(

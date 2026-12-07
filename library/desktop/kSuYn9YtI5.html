@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halden Array — Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--paper:#fff;--bg:#d9d9d6;--mute:#6b6b68;--line:#0a0a0a;--display:'Bricolage Grotesque',sans-serif;--mono:'IBM Plex Mono',monospace;--b:3px}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--ink)}
+.app{width:1280px;height:788px;display:flex;border:var(--b) solid var(--ink);background:var(--paper);box-shadow:12px 12px 0 var(--ink)}
+nav{width:272px;background:var(--ink);color:var(--paper);padding:44px 0;display:flex;flex-direction:column}
+.brand{padding:0 36px 48px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand small{display:block;font:400 11px var(--mono);color:#9a9a97;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+nav a{display:flex;gap:16px;padding:16px 36px;font-size:16px;font-weight:500;color:#a8a8a5;text-decoration:none}
+nav a i{font:400 12px var(--mono);font-style:normal;padding-top:3px;width:20px}
+nav a.on{background:var(--paper);color:var(--ink);font-weight:700;margin-right:-3px;border-left:6px solid var(--ink);padding-left:30px}
+.stat{margin-top:auto;padding:0 36px;font:400 11px/1.8 var(--mono);color:#9a9a97;letter-spacing:.06em;text-transform:uppercase}
+.stat b{color:var(--paper);font-weight:500}
+main{flex:1;padding:56px 80px 0;display:flex;flex-direction:column}
+.crumb{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:12px 0 44px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+label,.lab{display:block;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.f{border:var(--b) solid var(--ink);background:var(--paper);height:52px;padding:0 16px;display:flex;align-items:center;font:500 16px var(--display);width:100%}
+.f.mono{font:400 15px var(--mono);background:#ececea;color:var(--mute)}
+.err .f{box-shadow:6px 6px 0 var(--ink);background:var(--ink);color:var(--paper)}
+.msg{font:500 12px/1.5 var(--mono);margin-top:14px;display:flex;gap:10px}
+.msg b{background:var(--ink);color:var(--paper);padding:0 6px;height:18px}
+.sel{justify-content:space-between}
+.tg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:var(--b) solid var(--ink);padding-top:28px;margin-top:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.row p{font-size:16px;font-weight:500}
+.row span{display:block;font:400 12px var(--mono);color:var(--mute);margin-top:6px}
+.sw{width:64px;height:34px;border:var(--b) solid var(--ink);background:var(--paper);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--ink)}
+.sw.on{background:var(--ink)}
+.sw.on:after{left:33px;background:var(--paper)}
+.acts{margin-top:auto;padding:28px 0 44px;display:flex;gap:20px;justify-content:flex-end;border-top:var(--b) solid var(--ink)}
+button{font:700 15px var(--display);height:52px;padding:0 36px;border:var(--b) solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:0}
+button.p{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 #9a9a97}
+</style>
+</head>
+<body>
+<div class="app">
+<nav>
+<div class="brand">Halden Array<small>Seismic telemetry</small></div>
+<a href="#"><i>01</i>Profile</a>
+<a href="#" class="on"><i>02</i>Profile</a>
+<a href="#"><i>03</i>Stations</a>
+<a href="#"><i>04</i>Alert thresholds</a>
+<a href="#"><i>05</i>API keys</a>
+<a href="#"><i>06</i>Team</a>
+<div class="stat">Network <b>212 / 214 online</b><br>Last sync <b>06 Dec 09:41 UTC</b></div>
+</nav>
+<main>
+<div class="crumb">Settings / 02 / Profile</div>
+<h1>Profile</h1>
+<form>
+<div><label>Full name</label><div class="f">Marit Oyelaran</div></div>
+<div><label>Operator ID</label><div class="f mono">OP-40817 · locked</div></div>
+<div class="err"><label>Email</label><div class="f">marit.oyelaran@haldenarray</div><div class="msg"><b>!</b>Enter a complete address, e.g. name@domain.com</div></div>
+<div><label>Home station</label><div class="f sel">ST-07 Tromsø Ridge<svg width="16" height="10" viewBox="0 0 16 10"><path d="M1 1l7 7 7-7" fill="none" stroke="#0a0a0a" stroke-width="3"/></svg></div></div>
+<div class="tg">
+<div class="row"><p>Daily digest<span>06:00 UTC, all stations</span></p><div class="sw on"></div></div>
+<div class="row"><p>SMS on threshold breach<span>Above 4.5 ML only</span></p><div class="sw"></div></div>
+</div>
+</form>
+<div class="acts"><button type="button">Cancel</button><button type="button" class="p">Save changes</button></div>
+</main>
+</div>
+<!-- traits: austere, precise, technical, bold, serious, minimal, raw -->
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halftone sidebar</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#150a24;--ink2:#22123a;--line:#33204f;--tx:#efe6fb;--mut:#9a85b8;--mag:#e5189c;--vio:#7436f5;--pink:#ff7ac0;--lil:#c9a8ff;--ind:#4b3df0;--r:3px;--f:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:#2a0f4a;font-family:var(--f);color:var(--tx);position:relative}
+.bd{position:absolute;left:380px;top:0;right:0;bottom:0;padding:56px 64px;color:#4a2a78}
+.bd b{display:block;font-size:300px;line-height:.8;font-weight:800;letter-spacing:-.06em;color:#3a1763}
+.bd span{display:block;margin-top:24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+aside{position:absolute;left:40px;top:20px;bottom:20px;width:316px;background:var(--ink);border-radius:var(--r);display:flex;flex-direction:column;padding:14px;font-size:11px}
+.ws{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--line);border-radius:var(--r)}
+.mk{width:30px;height:30px;border-radius:var(--r);background:var(--vio);display:grid;place-items:center;font-weight:800;font-size:12px}
+.ws div{flex:1}.ws strong{display:block;font-size:12px;font-weight:700}.ws small{color:var(--mut);font-size:10px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hero{margin:16px 0 14px;padding:0 6px}
+.lb{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.big{font-size:54px;font-weight:800;letter-spacing:-.06em;line-height:1;margin:6px 0 8px;display:flex;align-items:baseline;gap:4px}
+.big i{font-style:normal;font-size:14px;letter-spacing:0;color:var(--pink);font-weight:500;margin-right:8px}
+.seg{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:10px}
+.seg u{background:var(--ink2);border-radius:1px}.seg u.on{background:var(--mag)}.seg u.on.v{background:var(--vio)}
+.meta{display:flex;justify-content:space-between;margin-top:6px;color:var(--mut);font-size:10px}
+nav a{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border-radius:var(--r);color:var(--tx);font-size:12px;margin-bottom:1px}
+nav a svg{width:15px;height:15px;color:var(--lil)}
+nav a em{margin-left:auto;font-style:normal;color:var(--mut);font-size:11px}
+nav a.cur{background:var(--mag);height:44px;font-weight:700}
+nav a.cur svg{color:#fff}nav a.cur em{color:#fff;font-size:26px;font-weight:800;letter-spacing:-.05em}
+nav a em.hot{color:var(--pink);font-weight:700}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;flex:1}
+summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 8px 8px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{width:12px;height:12px;color:var(--mut)}summary em{margin-left:auto;font-style:normal;color:var(--pink)}
+.p{display:grid;grid-template-columns:8px 1fr 52px 34px;gap:9px;align-items:center;height:36px;padding:0 8px;border-radius:var(--r)}
+.p:hover{background:var(--ink2)}
+.p i{width:8px;height:8px;border-radius:1px}
+.p b{font-weight:500;font-size:11.5px;display:block;white-space:nowrap}.p small{display:block;color:var(--mut);font-size:9px;margin-top:1px}
+.p svg{width:52px;height:16px;stroke-width:1.4}
+.p span{text-align:right;font-weight:700;font-size:12px}
+.u{display:flex;align-items:center;gap:10px;padding:10px 6px 0;border-top:1px solid var(--line)}
+.av{width:30px;height:30px;border-radius:var(--r);background:var(--pink);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:12px;position:relative}
+.av:after{content:"";position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:#58f0a8;border:2px solid var(--ink)}
+.u div{flex:1}.u strong{display:block;font-size:12px;font-weight:700}.u small{font-size:10px;color:var(--mut)}.u svg{width:15px;height:15px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bd"><b>48</b><span>Halftone · Issue planning · Dec 2026</span></div>
+<aside>
+  <div class="ws"><div class="mk">MV</div><div><strong>Marlowe &amp; Voss Press</strong><small>12 seats · Pro</small></div><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 6l4-3 4 3M4 10l4 3 4-3"/></svg></div>
+  <div class="hero">
+    <div class="lb">Issue 48 closes in</div>
+    <div class="big">03<i>d</i>14<i>h</i></div>
+    <div class="seg"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on v"></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
+    <div class="meta"><span>62% pages locked</span><span>31 / 50 pp</span></div>
+  </div>
+  <nav>
+    <a href="#"><svg viewBox="0 0 16 16"><path d="M2 9l2-6h8l2 6v4H2zM2 9h4l1 2h2l1-2h4"/></svg>Inbox<em class="hot">14</em></a>
+    <a href="#" class="cur"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Today<em>06</em></a>
+    <a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>Schedule<em>31</em></a>
+    <a href="#"><svg viewBox="0 0 16 16"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 9l1.5 1.5L10.5 7"/></svg>Proofs<em class="hot">23</em></a>
+    <a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="3"/><path d="M3 5.5V13h10V5.5M6.5 8.5h3"/></svg>Archive<em>1,208</em></a>
+  </nav>
+  <details open>
+    <summary><svg viewBox="0 0 16 16"><path d="M3 5l5 6 5-6"/></svg><span class="lb">Projects</span><em>05</em></summary>
+    <div class="p"><i style="background:var(--mag)"></i><div><b>Winter Almanac</b><small>Print · due Dec 09</small></div><svg viewBox="0 0 52 16" style="color:var(--mag)"><path d="M1 13l8-2 8 1 8-5 9 0 9-6 8-1"/></svg><span>82%</span></div>
+    <div class="p"><i style="background:var(--vio)"></i><div><b>Harbor Atlas Vol. 3</b><small>Print · due Jan 14</small></div><svg viewBox="0 0 52 16" style="color:var(--vio)"><path d="M1 12l9 1 8-3 8 1 9-5 8 1 9-4"/></svg><span>47%</span></div>
+    <div class="p"><i style="background:var(--pink)"></i><div><b>Reader Letters</b><small>Digital · weekly</small></div><svg viewBox="0 0 52 16" style="color:var(--pink)"><path d="M1 8l8 3 8-6 8 5 9-4 9 3 8-5"/></svg><span>71%</span></div>
+    <div class="p"><i style="background:var(--ind)"></i><div><b>Type Specimen 2027</b><small>Review · 4 blockers</small></div><svg viewBox="0 0 52 16" style="color:var(--ind)"><path d="M1 14l9-1 8 0 8-4 9 1 9-6 8 0"/></svg><span>28%</span></div>
+    <div class="p"><i style="background:var(--lil)"></i><div><b>Press Kit Refresh</b><small>Paused · since Nov 21</small></div><svg viewBox="0 0 52 16" style="color:var(--lil)"><path d="M1 6l10 2 9-1 8 4 12 0 12 1"/></svg><span>13%</span></div>
+  </details>
+  <div class="u"><div class="av">IO</div><div><strong>Ines Okafor-Brandt</strong><small>Managing editor · online</small></div><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></div>
+</aside>
+</body>
+<!-- traits: technical, dense, bold, precise, editorial, austere, crafted -->
+</html>

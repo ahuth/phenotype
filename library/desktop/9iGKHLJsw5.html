@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plumb — L4 Slab Pour</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#f3eee4;--hot:#ff4a0f;--line:rgba(11,11,11,.16);--f:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+body{width:1440px;height:900px;overflow:hidden;font:400 12px/1.5 var(--f);color:var(--ink);background:var(--paper);display:grid;grid-template-columns:228px 1fr 400px}
+.u{text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+aside{background:var(--ink);color:var(--paper);padding:16px 0;display:flex;flex-direction:column;border-right:3px solid var(--hot)}
+.brand{padding:0 16px 14px;border-bottom:1px solid #444}
+.brand b{font:700 26px/1 'Space Mono';letter-spacing:-.04em}.brand b i{color:var(--hot);font-style:normal}
+.brand p{color:#999;margin-top:4px}
+.search{margin:12px 16px;border:1px solid #666;padding:5px 8px;color:#999;display:flex;justify-content:space-between}
+h4{padding:12px 16px 4px;color:#8a8a8a;font-weight:500}
+.it{display:flex;justify-content:space-between;padding:3px 16px;color:#cfcac0}
+.it.on{background:var(--hot);color:var(--ink);font-weight:800}
+.it em{font-style:normal;background:var(--paper);color:var(--ink);padding:0 5px;font-weight:800}
+.it.on em{background:var(--ink);color:var(--paper)}
+.it s{text-decoration:none;display:inline-block;width:7px;height:7px;margin-right:8px;border:1px solid var(--paper)}
+.it s.o{background:var(--hot);border-color:var(--hot)}.it s.a{background:var(--paper)}
+.me{margin-top:auto;border-top:1px solid #444;padding:12px 16px 0;display:flex;gap:10px;align-items:center}
+.me span{width:28px;height:28px;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-weight:800}
+main{display:flex;flex-direction:column;min-width:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;border-right:2px solid var(--ink)}
+header{padding:14px 28px 0;border-bottom:2px solid var(--ink);background:var(--paper)}
+.meta{display:flex;justify-content:space-between;color:#555}
+h1{font:800 76px/.88 var(--f);letter-spacing:-.07em;margin:8px 0 6px;text-transform:uppercase}
+h1 span{color:var(--hot)}
+.dim{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.dim hr{flex:1;border:0;border-top:1px solid var(--ink);position:relative}
+.topic{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid var(--ink);margin:0 -28px}
+.topic div{padding:6px 28px 7px;border-right:1px solid var(--ink)}.topic div:last-child{border:0}
+.topic b{display:block;font:800 22px/1.1 var(--f);letter-spacing:-.04em}
+.feed{flex:1;padding:12px 28px;overflow:hidden}
+.day{display:flex;align-items:center;gap:10px;margin:2px 0 8px;background:var(--paper);width:max-content;padding-right:8px}
+.day i{background:var(--ink);color:var(--paper);padding:0 6px;font-style:normal}
+.m{display:grid;grid-template-columns:54px 1fr;padding:7px 0;border-top:1px solid var(--line)}
+.m time{color:#666;font-size:11px}
+.m h5{font-size:12px;font-weight:800}.m h5 small{font-weight:300;color:#666;margin-left:6px;font-size:10px}
+.m p{max-width:660px;font-size:12.5px}
+.hl{background:var(--hot);padding:0 3px;font-weight:800}
+.big{font:800 40px/1 var(--f);letter-spacing:-.06em;margin:4px 0}.big small{font-size:12px;letter-spacing:0;font-weight:400;margin-left:6px}
+.rx{display:flex;gap:6px;margin-top:5px}
+.rx span{border:1px solid var(--ink);padding:0 6px;background:var(--paper);font-size:11px}.rx .me2{background:var(--ink);color:var(--paper)}
+.th{margin:6px 0 0 14px;padding-left:12px;border-left:3px solid var(--hot)}
+.th div{padding:3px 0}.th b{font-weight:800}.th time{color:#666;margin-right:6px;font-size:10px}
+.att{margin-top:6px;border:1px solid var(--ink);background:var(--paper);display:flex;width:380px}
+.att svg{border-right:1px solid var(--ink)}.att div{padding:5px 10px}
+.comp{margin:0 28px 16px;border:2px solid var(--ink);background:var(--paper);display:flex;justify-content:space-between;padding:10px 12px;box-shadow:6px 6px 0 var(--hot)}
+.comp b{color:var(--hot)}
+section{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:16px 20px}
+section>svg{position:absolute;inset:0}
+.z{position:relative}
+.num{font:800 180px/.8 var(--f);letter-spacing:-.1em;color:var(--hot);margin:10px 0 0 -8px}
+.z h2{font:800 14px/1.2 var(--f);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.card{background:rgba(243,238,228,.12);backdrop-filter:blur(8px);border:1px solid rgba(243,238,228,.55);padding:8px 10px;margin-bottom:8px}
+.card.f{background:rgba(255,74,15,.82);color:var(--ink);border-color:var(--ink);margin-left:-8px;margin-right:18px;font-weight:500}
+.card.g{margin-left:18px;margin-right:-8px;background:rgba(243,238,228,.9);color:var(--ink)}
+.card header{background:none;border:0;padding:0;display:flex;justify-content:space-between;font-size:10px;opacity:.85}
+.card p{margin-top:3px}
+.foot{position:absolute;left:20px;right:20px;bottom:14px;display:flex;justify-content:space-between;border-top:1px solid #666;padding-top:6px;color:#999}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><b>PLUMB<i>/</i></b><p class="u">Halloran &amp; Voss Structural</p></div>
+  <div class="search"><span>Search ⌘K</span><span>/</span></div>
+  <h4 class="u">Channels · 09</h4>
+  <div class="it"><span># site-safety</span><em>3</em></div>
+  <div class="it on"><span># l4-slab-pour</span><em>14</em></div>
+  <div class="it"><span># rfi-triage</span><em>6</em></div>
+  <div class="it"><span># steel-submittals</span></div>
+  <div class="it"><span># pier-9-geotech</span><em>1</em></div>
+  <div class="it"><span># surveyors</span></div>
+  <div class="it"><span># change-orders</span><em>2</em></div>
+  <div class="it"><span># lunch-trucks</span></div>
+  <h4 class="u">Direct · 06</h4>
+  <div class="it"><span><s class="o"></s>Odalys Brenn</span><em>2</em></div>
+  <div class="it"><span><s class="a"></s>Tomasz Wekesa</span></div>
+  <div class="it"><span><s class="a"></s>Priya Okonkwo-Lund</span></div>
+  <div class="it"><span><s></s>Henrik Maddox</span></div>
+  <div class="it"><span><s></s>Yusra Delacroix</span></div>
+  <div class="it"><span><s class="a"></s>Group: Crane crew</span><em>4</em></div>
+  <h4 class="u">Saved views</h4>
+  <div class="it"><span>▲ Unresolved RFIs</span></div>
+  <div class="it"><span>▲ Pinned drawings</span></div>
+  <div class="me"><span>MK</span><div><b>Mireille Kaczmarek</b><br><span style="all:unset;color:#999;font-size:10px">● ON SITE · UNTIL 17:00</span></div></div>
+</aside>
+
+<main>
+  <header>
+    <div class="meta u"><span>CH-014 / Level 4 / Rev C</span><span>Sat 06 Dec 2026 · 10:42 UTC−6</span></div>
+    <h1>L4 Slab<br><span>Pour</span> Thu.</h1>
+    <div class="dim u"><span>◂</span><hr><span>T−4d 19h 48m to pour start · Thu 10 Dec 06:30</span><hr><span>▸</span></div>
+    <div class="topic u">
+      <div>Concrete<b>212 m³</b></div><div>Pump trucks<b>02 / 03</b></div><div>Forecast low<b>+3 °C</b></div><div>Members<b>23</b></div>
+    </div>
+  </header>
+  <div class="feed">
+    <div class="day u"><i>Fri 05 Dec</i> 18 messages · 4 threads</div>
+    <div class="m"><time>16:02</time><div><h5>Odalys Brenn <small>FOREMAN · FORMWORK</small></h5>
+      <p>Edge forms on gridlines C–F are signed off. Rebar inspection booked <span class="hl">Wed 14:00</span>. Need the revised chair spacing from structural before then.</p>
+      <div class="rx"><span>▲ 9</span><span class="me2">✓ 6</span><span>◼ 2</span></div></div></div>
+    <div class="m"><time>16:19</time><div><h5>Tomasz Wekesa <small>STRUCTURAL ENG.</small></h5>
+      <p>Chairs at 900 o.c. each way, 40 mm cover, bottom mat. Sheet S-401 rev C is attached, supersedes rev B.</p>
+      <div class="att"><svg width="64" height="46" viewBox="0 0 64 46"><path d="M0 12H64M0 24H64M0 36H64M16 0V46M32 0V46M48 0V46" stroke="#0b0b0b" stroke-width=".6"/><circle cx="32" cy="24" r="9" fill="#ff4a0f" stroke="#0b0b0b"/></svg><div><b>S-401_L4-slab_revC.pdf</b><br><span class="u">2.4 MB · 3 sheets</span></div></div>
+      <div class="th">
+        <div><time>16:31</time><b>Odalys</b> Rev C only? Rev B is still on the site board.</div>
+        <div><time>16:34</time><b>Tomasz</b> Rev C only. Pull B, I'll sign the transmittal.</div>
+        <div><time>16:40</time><b>Priya</b> Reprinted at A1, in the trailer.</div>
+      </div>
+      <div class="rx"><span>✓ 11</span><span>▲ 4</span></div></div></div>
+    <div class="m"><time>17:08</time><div><h5>Henrik Maddox <small>BATCH PLANT</small></h5>
+      <p>Mix 40/20 confirmed, slump 120 ±20. First truck at gate <span class="hl">06:10</span>, then every 11 min.</p>
+      <div class="big">19<small>trucks · 11 min interval</small></div></div></div>
+    <div class="m"><time>17:26</time><div><h5>Mireille Kaczmarek <small>YOU · SITE ENG.</small></h5>
+      <p>Thanks all. Cylinder breaks go to the lab Fri 12 Dec. @Yusra, can you cover testing on the north bay?</p>
+      <div class="rx"><span>▲ 2</span></div></div></div>
+  </div>
+  <div class="comp"><span>Message # l4-slab-pour<b>_</b></span><span class="u">⏎ send · ⇧⏎ line · / cmd</span></div>
+</main>
+
+<section>
+  <svg viewBox="0 0 400 900" preserveAspectRatio="none" fill="none">
+    <circle cx="330" cy="560" r="190" stroke="#ff4a0f" stroke-width="1.5"/><circle cx="330" cy="560" r="120" stroke="#f3eee4" stroke-opacity=".4"/>
+    <path d="M0 640L400 420M0 700L400 480M0 760L400 540" stroke="#ff4a0f" stroke-opacity=".7"/>
+    <rect x="60" y="610" width="200" height="200" fill="#ff4a0f"/><path d="M60 810L260 610M0 700H400M160 0V900" stroke="#f3eee4" stroke-opacity=".3"/>
+  </svg>
+  <div class="z">
+    <div class="u" style="display:flex;justify-content:space-between;color:#aaa"><span>Catch up</span><span>Since Fri 17:30</span></div>
+    <div class="num">07</div>
+    <h2>Mentions awaiting you<br>03 need a reply</h2>
+    <div class="card f"><header class="u"><span>Odalys Brenn · # l4-slab-pour</span><span>08:14</span></header><p>@Mireille north-bay pump is 40 min late. Move pour start or hold?</p></div>
+    <div class="card g"><header class="u"><span>Yusra Delacroix · DM</span><span>07:51</span></header><p>I can cover tests until 13:00 only. Who takes the afternoon?</p></div>
+    <div class="card"><header class="u"><span>Priya Okonkwo-Lund · # rfi-triage</span><span>Sat 09:02</span></header><p>@Mireille RFI-0418 needs your stamp before it goes to the architect.</p></div>
+    <div class="card"><header class="u"><span>Henrik Maddox · # site-safety</span><span>Fri 19:40</span></header><p>Wind above 40 km/h Thursday pauses crane lifts. Heads up.</p></div>
+  </div>
+  <div class="foot u"><span>▲ Mark all read</span><span>Scale 1:50</span></div>
+</section>
+</body>
+<!-- traits: brutalist, technical, bold, dense, precise, raw, editorial, serious -->
+</html>

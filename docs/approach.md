@@ -21,14 +21,18 @@ git history.
    Instant and free: nothing is generated while you wait. Sides are randomized to cancel position bias,
    and you never see a design twice while there are unseen ones left.
 3. **Learn, then choose the next pair.** Conventional code, no AI.
-4. **Meanwhile**, in the background: the product's screen content is written (one cheap call); after 4
-   choices, six _explorations_ of your product are designed in varied styles that fit your picks so far;
-   after 12, three _concepts_.
-5. **Your product joins the comparisons.** Once two or more designs of your product are ready, rounds
-   alternate between library pairs and pairs of your product. Both kinds of choice teach the same model.
-6. **Reveal.** What your choices revealed (design qualities and observed traits), the closest library
-   designs, and the three designs of your product the model ranks best. Choose one, make new concepts
-   from later choices, rate it, take its tokens, or get a brief for a coding agent.
+4. **Meanwhile**, in the background: the product's screen content is written (one cheap call, which
+   also names the library subjects most like it, so every other library round shows one); after 2
+   choices, your product starts evolving in four _lines_ (below).
+5. **Your product joins the comparisons.** Once designs of two lines are ready, rounds alternate between
+   library pairs and pairs of your product. Every third pair of your product is a _close-up_: both
+   designs zoomed in on the same region of the first screen (the navigation, the headline, the main
+   content), a crop at no generation cost. A close-up teaches the look (type, color, shape, surface),
+   not the page's composition and hierarchy. Both kinds of choice teach the same model. After 20
+   choices, three _concepts_ are designed from what was learned.
+6. **Reveal**, automatically after 30 choices. What your choices revealed (design qualities and observed traits), the closest library
+   designs, and the best designs of your product: the lines' latest and the concepts. Choose one, rate
+   it, take its tokens, get a brief for a coding agent, or make 10 more choices.
 
 ## The specimen library
 
@@ -98,24 +102,41 @@ The pair whose outcome the model can't predict, on the features it's least sure 
 information, scored as `sd × (1 − |2p − 1|)` of the utility difference, among designs you haven't seen
 yet. The first pair is simply the two most different designs. No pair is ever shown twice.
 
-## Designs of your product
+## Designs of your product: evolution
 
 Judging only the library leaves two gaps: the person never sees their own product until the end, and
-it's untested whether taste judged on sample content transfers. So the product joins the comparisons.
+it's untested whether taste judged on other products transfers. So the product joins the comparisons,
+and evolves (`src/lib/evolution.ts`). An earlier single-population version converged on one look and
+showed near-twins. Two versions avoid that; new sessions use the archive.
 
-- **Explorations** (after 4 choices, 6 of them): Thompson samples from the model, each at least 4 genes
-  from the others. Plausible given the picks so far, but varied, so comparing them still teaches
-  something. They're prompted like library specimens (genes only), on the product's own content.
-- **Concepts** (after 12 choices, 3 of them): the best level of every gene (the model's best guess),
-  then two Thompson samples at least 3 genes from it and from every design already made. Prompted with
-  the learned leanings and traits.
+**Archive (default).** No design dies, and none becomes "the" basis: every design of the product stays
+in an archive the model scores. After 2 choices, four seeds start far apart (Thompson samples at least
+5 genes apart). Product rounds compare any two archived designs that differ in at least 3 genes,
+unseen ones first. After each choice on the product, a planner (conventional code) makes one new design
+in one of four modes, weighted among those that apply:
 
-Every ready design is measured for traits like a specimen, so it has the same features. Product pairs
-are chosen like library pairs, among the ready designs; concepts join them too. The reveal shows the
-three ready designs the model ranks best, whatever their kind.
+- **Explore** (50%): a design far from everything in the archive, to discover unknown preferences.
+- **Exploit** (20%): the best-scoring design, edited in 1-2 genes where a Thompson sample differs from
+  it (what the model is unsure of).
+- **Recombine** (15%): the two best-scoring designs that differ, combined: the structure of one with
+  the look of the other, whichever combination the model prefers.
+- **Disambiguate** (15%): after a pick between designs that differ in several genes, the winner with the
+  one gene the model is least sure decided it taken from the loser. It's compared with the winner as
+  soon as it's ready: a near-twin on purpose, to learn which difference mattered.
 
-Generation takes a while and people choose in a few seconds, so explorations typically arrive around
-choice 10-15. Until then rounds are all library.
+Edits and combinations rework the parents' actual HTML rather than generating from scratch.
+
+**Lines.** Four separate lineages (an island model). Product rounds compare the latest designs of two
+lines; a winning line gets an edit or a combination with another line; a line whose design loses twice
+is retired and a newcomer far from the others replaces it.
+
+**Concepts** (after 10 choices on the product, 3 of them): the best level of every gene (the model's
+best guess), then two Thompson samples at least 3 genes from it and every design made. They join the
+comparisons too. At most 16 designs per session plus concepts, which bounds the cost.
+
+Every ready design is measured for traits like a specimen, so it has the same features. The reveal
+shows the best-scoring designs. Generation takes 20-60 seconds and people choose in a few seconds, so
+designs arrive while the person keeps choosing in the library. Nobody waits on a generation.
 
 ## Does it work? Simulation
 
@@ -129,15 +150,28 @@ of code, so the strategy can be tested over hundreds of sessions at no AI cost. 
 - A per-specimen "execution quality" the genes can't see, and noise in every choice.
 
 - Designs of the product, requested on the real schedule and shown 6 rounds after they're requested.
+  Edits keep how their parent rendered what they don't change, including most of its execution
+  quality; only changed genes can drift.
 
 The metric is the taste match of the best of the 3 concepts made from what was learned: 0 = an average
 random design, 1 = the best design local search can find for that user.
 
-| Strategy                         | Round 5 | Round 10 | Round 15 | Round 20 |
-| -------------------------------- | ------- | -------- | -------- | -------- |
-| Phenotype (library + product)    | 0.29    | 0.35     | 0.40     | 0.45     |
-| Library only (informative pairs) | 0.30    | 0.35     | 0.41     | 0.44     |
-| Random pairs of unseen specimens | 0.29    | 0.33     | 0.37     | 0.42     |
+Two metrics, over 30 rounds (a session's length, library and product rounds interleaved):
+_concepts_, the best of 3 concepts made from what was learned, and _best design_, the best design of
+the product actually made so far (library-only and random make none).
+
+| Strategy                         | Metric      | Round 10 | Round 20 | Round 30 |
+| -------------------------------- | ----------- | -------- | -------- | -------- |
+| Archive (library + product)      | concepts    | 0.35     | 0.42     | 0.47     |
+|                                  | best design | 0.25     | 0.32     | 0.41     |
+| Lines (library + product)        | concepts    | 0.34     | 0.41     | 0.46     |
+|                                  | best design | 0.24     | 0.31     | 0.39     |
+| Library only (informative pairs) | concepts    | 0.35     | 0.42     | 0.47     |
+| Random pairs of unseen specimens | concepts    | 0.35     | 0.41     | 0.46     |
+
+Archive mixes (500 users each), best design at round 30: explore only 0.45, explore-heavy (the
+default) 0.43, explore plus disambiguate 0.43, equal-ish weights 0.40. Concepts were 0.47-0.48 for
+every mix.
 
 Honest reading:
 
@@ -148,21 +182,34 @@ Honest reading:
   in the library and the model, not the pair selection. Keep the selection simple unless live sessions
   show otherwise.
 - A 25-design library does worse than 50; 100 is no better than 50.
-- Product rounds are at least as informative as library rounds, but not clearly more (+0.01 at round
-  20, within noise). That's expected: the simulation can't model their real purpose, which is letting
-  the person judge their own product and testing whether library taste transfers to it.
+- Product rounds teach the model about as much as library rounds (within noise). The simulation can't
+  model their real purpose: letting the person judge their own product, and testing whether library
+  taste transfers to it.
+- **Evolution doesn't beat designing from the model, in simulation.** Concepts from the model's best
+  guess (0.47) beat the best design evolution made (0.41) by round 30, so the reveal shows both. Fresh
+  designs informed by the model beat edits: exploring only made the best designs. Whether edits and
+  combinations of a design the person liked _look_ better than fresh ones is exactly what the
+  simulation can't tell (it has no notion of rendered quality), so that's for live sessions.
+- **Disambiguation doesn't speed up learning**, in simulation (within noise). Pairs that differ in
+  several genes already separate their effects over a session, as in choice-based conjoint.
+- **Archive vs. lines**: the archive is slightly better on both metrics (within noise), and is simpler
+  to reason about: nothing is thrown away.
+- **Concepts should use the best guess even where it's weak.** Anchoring concepts on the best design
+  made so far and applying only confidently learned genes scored 0.30 vs. 0.43: a weak preference is
+  still better evidence than none.
 
 ## Cost and latency
 
 Every call is metered (model, tokens, estimated cost, latency) and shown in Lab notes and on the reveal
-page. Library comparisons cost nothing. A session costs the screen content (one cheap call), six
-explorations, three concepts, and the brief if asked for: nine designs. The library is a one-time cost
-per form factor: about 50 designs.
+page. Library comparisons cost nothing. A session costs the screen content (one cheap call), up to 16
+designs of the product (seeds, edits, combinations and newcomers), three concepts, and the brief if
+asked for. On Sonnet that's about $0.07 per design, so up to about $1.30 per session. The library is
+a one-time cost per form factor: about 100 designs.
 
 Measured earlier, per design via `claude -p`: Opus 5.5 about 100s and $0.30-0.45; Sonnet 5.5 about
-50-90s and $0.10-0.19. Designs generate in parallel in the background, so at a normal pace
-explorations join the comparisons partway through and concepts are ready or nearly ready at the
-reveal.
+50-90s and $0.10-0.19 (later library builds: 30-45s and $0.06-0.07). Haiku 5.5 is about $0.003 per
+design and faster, but visibly weaker than the Sonnet-built library. Designs generate in parallel in
+the background.
 
 ## Evaluating it
 

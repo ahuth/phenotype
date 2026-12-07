@@ -2,10 +2,13 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {FORM_FACTORS, type FormFactor} from '@/lib/form-factors'
+import type {Crop} from '@/lib/session/types'
 
 type Props = {
   /** Render at real size instead of a scaled-down preview. */
   actualSize?: boolean
+  /** Zoom in on this region of the first screen. */
+  crop?: Crop
   formFactor: FormFactor
   src: string
   title: string
@@ -13,15 +16,16 @@ type Props = {
 
 /**
  * Renders untrusted generated HTML in a fully sandboxed iframe (no scripts, opaque origin), scaled
- * so the form factor's whole viewport fits its container.
+ * so the form factor's whole viewport fits its container (or, with a crop, a zoomed-in part of it).
  */
 export default function DesignFrame({
   actualSize,
+  crop,
   formFactor,
   src,
   title,
 }: Props) {
-  const {height, width} = FORM_FACTORS[formFactor]
+  const {closeUpZoom, height, width} = FORM_FACTORS[formFactor]
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
 
@@ -49,6 +53,13 @@ export default function DesignFrame({
     )
   }
 
+  // A close-up shows a window 1/zoom of the screen's size, centered on the crop but kept inside it.
+  const zoom = crop ? closeUpZoom : 1
+  const clamp = (center: number, size: number) =>
+    Math.min(Math.max(center * size - size / zoom / 2, 0), size - size / zoom)
+  const left = crop ? clamp(crop.x, width) : 0
+  const top = crop ? clamp(crop.y, height) : 0
+
   return (
     <div
       className="relative w-full overflow-hidden bg-white"
@@ -63,7 +74,7 @@ export default function DesignFrame({
           src={src}
           style={{
             height,
-            transform: `scale(${scale})`,
+            transform: `scale(${scale * zoom}) translate(${-left}px, ${-top}px)`,
             width,
           }}
           title={title}

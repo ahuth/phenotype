@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glazebook command palette</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1426;--paper:#f7f4ee;--lav:#e9e0fb;--vio:#6a35f2;--mag:#f0409b;--mute:#7b7088;--f:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);font-family:var(--f);color:var(--ink);position:relative}
+.app{position:absolute;inset:0;background:
+radial-gradient(circle at 1px 1px,#c9bfdc 1.5px,transparent 2px) 0 0/28px 28px,var(--paper)}
+.p{position:absolute;border:3px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.big{font-weight:800;letter-spacing:-.06em;line-height:.8}
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(48,28,88,.5)}
+.pal{position:absolute;left:300px;top:92px;width:720px;background:var(--paper);border:4px solid var(--ink);border-radius:44px;box-shadow:14px 14px 0 var(--vio);padding:28px 28px 0}
+.sf{display:flex;align-items:center;gap:16px;height:76px;border:3px solid var(--ink);border-radius:999px;background:#fff;padding:0 14px 0 18px;box-shadow:4px 4px 0 var(--ink)}
+.sf svg{flex:none}
+.q{font-size:30px;font-weight:700;letter-spacing:-.03em;flex:1}
+.q i{display:inline-block;width:14px;height:32px;background:var(--mag);vertical-align:-6px;margin-left:2px}
+.k{font-size:12px;font-weight:700;border:2px solid var(--ink);border-bottom-width:4px;border-radius:8px;padding:2px 7px;background:#fff;margin-left:4px}
+.esc{border-radius:999px;padding:6px 14px}
+.g{display:flex;justify-content:space-between;margin:30px 14px 10px;color:var(--mute)}
+.r{display:flex;align-items:center;gap:16px;height:60px;padding:0 12px 0 10px;border-radius:999px;font-size:17px;font-weight:500;border:3px solid transparent}
+.r .ic{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--lav);flex:none}
+.r b{flex:1;font-weight:500}
+.r small{font-size:12px;color:var(--mute)}
+mark{background:var(--mag);color:#fff;padding:0 1px;border-radius:4px}
+.r.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--mag);transform:translateX(-4px);margin-right:6px}
+.r.on .ic{background:var(--mag);border-color:var(--paper);color:#fff}
+.r.on .k{background:var(--vio);color:#fff;border-color:var(--paper)}
+.r.on small{color:#cdbff0}
+.av{font-size:12px;font-weight:800;background:#fff}
+.ft{display:flex;gap:26px;align-items:center;margin:22px -28px 0;padding:16px 36px;border-top:3px solid var(--ink);font-size:12px;color:var(--mute);background:var(--lav);border-radius:0 0 40px 40px}
+.ft span:last-child{margin-left:auto;color:var(--ink);font-weight:700}
+.pv{position:absolute;left:1000px;top:250px;width:330px;height:380px;background:var(--mag);border:4px solid var(--ink);border-radius:170px 170px 60px 160px;box-shadow:10px 10px 0 var(--ink);transform:rotate(3deg);color:#fff;padding:96px 36px 0;overflow:hidden}
+.pv .big{font-size:96px;color:var(--ink)}
+.pv svg{position:absolute;right:-30px;top:-30px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="p" style="left:60px;top:70px;width:230px;height:760px;border-radius:115px;padding:60px 28px"><div class="lbl">Glazebook</div><div style="margin-top:50px;display:grid;gap:22px;font-size:15px;font-weight:700"><span>Kilns</span><span>Firings</span><span>Members</span><span>Glazes</span><span>Invoices</span></div></div>
+  <div class="p" style="left:350px;top:120px;width:560px;height:330px;padding:34px;background:var(--lav)"><div class="lbl">Kiln 2 · Cone 6</div><div class="big" style="font-size:230px;margin-top:40px">04</div></div>
+  <div class="p" style="left:960px;top:90px;width:380px;height:260px;border-radius:130px;padding:70px 56px"><div class="lbl">Load, Dec 6</div><div class="big" style="font-size:80px;margin-top:14px;color:var(--vio)">86%</div></div>
+  <div class="p" style="left:420px;top:560px;width:900px;height:250px;padding:34px"><div class="lbl">Week 49 · Firing queue</div><div class="big" style="font-size:120px;margin-top:30px">1,222°C</div></div>
+</div>
+<div class="dim"></div>
+
+<div class="pal">
+  <div class="sf">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b1426" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+    <div class="q">fir<i></i></div><span class="k esc">esc</span>
+  </div>
+
+  <div class="g lbl"><span>Actions</span><span>3</span></div>
+  <div class="r on"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg></div><b>Schedule <mark>fir</mark>ing</b><span class="k">⌘</span><span class="k" style="margin:0">F</span></div>
+  <div class="r"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 4v16l12-8z"/></svg></div><b>Start Kiln 2 <mark>fir</mark>e now</b><span class="k">⌥</span><span class="k" style="margin:0">⌘</span><span class="k" style="margin:0">K</span></div>
+  <div class="r"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5 11-11"/></svg></div><b>Log <mark>fir</mark>ing result</b><span class="k">⌘</span><span class="k" style="margin:0">L</span></div>
+
+  <div class="g lbl"><span>Files</span><span>2</span></div>
+  <div class="r"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/></svg></div><b><mark>fir</mark>ing-schedule-dec.csv</b><small>Kilns / 2d ago</small></div>
+  <div class="r"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/></svg></div><b>Cone 6 glaze <mark>fir</mark>e notes.md</b><small>Glazes / Nov 28</small></div>
+
+  <div class="g lbl"><span>People</span><span>2</span></div>
+  <div class="r"><div class="ic av">MO</div><b>Marisol Okonkwo-Reyes</b><small>Kiln tech</small></div>
+  <div class="r"><div class="ic av">TF</div><b>Tobias Fenwick</b><small>Studio manager</small></div>
+
+  <div class="ft"><span><span class="k">↑</span><span class="k">↓</span> move</span><span><span class="k">↵</span> run</span><span>7 results</span></div>
+</div>
+
+<div class="pv">
+  <svg width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#1b1426" stroke-width="3"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/></svg>
+  <div class="lbl">Preview · Kiln 2</div>
+  <div class="big" style="margin-top:20px">1,222°</div>
+  <div style="margin-top:22px;font-size:14px;font-weight:700;line-height:1.5">Cone 6 · 14 pieces<br>Ready 14:40 today</div>
+</div>
+</body>
+<!-- traits: bold, brutalist, technical, crafted, precise, raw, geometric, playful -->
+</html>

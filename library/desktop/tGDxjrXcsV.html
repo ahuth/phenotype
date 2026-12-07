@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161412;--band:#1d1a17;--band2:#efe8dc;--ink:#d9d2c6;--dim:#7d766b;--acc:#ff5a1f;--dark:#161412;--mono:'JetBrains Mono',monospace;--serif:'Newsreader',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:var(--bg);color:var(--ink);font:400 13px/1.7 var(--mono);display:flex;flex-direction:column;overflow:hidden}
+.bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 72px;color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #2a2622}
+.bar b{color:var(--acc);font-weight:500}
+.band{padding:0 72px;display:flex;align-items:center}
+.b1{height:236px;gap:80px;justify-content:space-between}
+h1{font:300 italic 54px/1.05 var(--serif);letter-spacing:-.01em;color:#efe8dc}
+h1 span{color:var(--acc)}
+.sub{color:var(--dim);margin-top:18px;font-size:12px}
+.svcs{display:flex;gap:64px}
+.s{width:150px}.s i{display:block;width:10px;height:10px;background:var(--acc);margin-bottom:16px}
+.s i.o{background:none;border:1px solid var(--dim)}
+.s em{font:400 italic 20px var(--serif);display:block;color:#efe8dc;font-style:normal}
+.s small{color:var(--dim);font-size:11px;display:block}
+.b2{height:268px;background:var(--band);gap:72px;align-items:flex-start;padding-top:34px}
+.lab{width:150px;font:italic 300 24px var(--serif);color:#efe8dc;flex:none}
+.lab small{display:block;font:400 11px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.log{flex:1;font-size:12.5px}
+.log div{display:flex;gap:28px;white-space:nowrap}
+.log t{color:var(--dim);width:72px}.log l{width:64px;color:var(--dim)}.log l.w{color:var(--acc)}.log n{width:110px;color:#efe8dc}
+.b3{flex:1;background:var(--band2);color:var(--dark);align-items:flex-start;gap:72px;padding-top:34px}
+.b3 .lab{color:var(--dark)}.b3 .lab small{color:#8a8071}
+table{flex:1;border-collapse:collapse;font-size:12.5px}
+td{padding:7px 0;border-bottom:1px solid #d3c9b8}
+td:first-child{color:var(--acc);width:90px;font-weight:500}td:nth-child(2){width:200px}td:nth-child(3){width:340px}td:last-child{text-align:right;color:#8a8071}
+.foot{height:40px;background:var(--acc);color:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:0 72px;font-size:11px;letter-spacing:.06em}
+</style></head><body>
+<div class="bar"><span><b>■</b>&nbsp; kiln — deploy console</span><span>prod-eu-west · 06 Dec 2026 · 14:32 UTC</span></div>
+<div class="band b1">
+<div><h1>Five services,<br>one <span>degraded.</span></h1><p class="sub">last deploy 11 minutes ago · 214 deploys this month</p></div>
+<div class="svcs">
+<div class="s"><i></i><em>gateway</em><small>v4.18.2 · 99.99%</small></div>
+<div class="s"><i></i><em>ledger</em><small>v2.7.0 · 99.97%</small></div>
+<div class="s"><i class="o"></i><em>notifier</em><small>degraded · 94.1%</small></div>
+<div class="s"><i></i><em>search</em><small>v1.33.4 · 99.98%</small></div>
+</div></div>
+<div class="band b2">
+<div class="lab">Live log<small>notifier · tail</small></div>
+<div class="log">
+<div><t>14:32:07</t><l>info</l><n>gateway</n>200 POST /v4/charges 41ms</div>
+<div><t>14:32:08</t><l>info</l><n>ledger</n>entry 88213 committed, batch 7</div>
+<div><t>14:32:09</t><l class="w">warn</l><n>notifier</n>queue depth 1,842 exceeds soft limit 1,500</div>
+<div><t>14:32:11</t><l class="w">warn</l><n>notifier</n>smtp relay mx2.kiln.io retry 3/5</div>
+<div><t>14:32:12</t><l>info</l><n>search</n>reindex shard 04 complete in 2.1s</div>
+<div><t>14:32:14</t><l>info</l><n>gateway</n>200 GET /v4/accounts/ac_91f 18ms</div>
+</div></div>
+<div class="band b3">
+<div class="lab">Recent deploys<small>shipped by</small></div>
+<table>
+<tr><td>14:21</td><td>notifier v3.9.1</td><td>Odalys Ferreira</td><td>rolling · 2 of 6 pods</td></tr>
+<tr><td>11:05</td><td>gateway v4.18.2</td><td>Tomasz Kerrigan</td><td>complete · 3m 12s</td></tr>
+<tr><td>Yesterday</td><td>ledger v2.7.0</td><td>Imani Voss</td><td>complete · 5m 48s</td></tr>
+<tr><td>04 Dec</td><td>search v1.33.4</td><td>Henrik Dalgaard</td><td>complete · 2m 30s</td></tr>
+</table></div>
+<div class="foot"><span>d deploy &nbsp; r rollback &nbsp; l logs &nbsp; / filter</span><span>q quit</span></div>
+<!-- traits: editorial, minimal, austere, calm, precise, warm, crafted -->
+</body></html>
